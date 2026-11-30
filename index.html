@@ -208,38 +208,185 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
   .desk-pin.warn,.desk-pin.bad{animation:none}
   .desk-pin.warn .dp-dot,.desk-pin.bad .dp-dot{animation:none}
 }
-/* ④ 대표님 지시 · 업무함 */
-.tadd{display:grid;gap:8px;margin:6px 0 10px}
-.tadd-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}
-.tadd-row.t2{grid-template-columns:minmax(0,1fr) auto}
-@media (max-width:620px){.tadd-row{grid-template-columns:108px minmax(0,1fr)}}
-.tin{font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);min-width:0;width:100%}
-.tin:focus{outline:2px solid var(--accent);outline-offset:1px;background:var(--card)}
-.tin[disabled]{opacity:.6}
-select.tin{cursor:pointer}
-.tflit{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
-.tfl{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap}
-.tfl:hover{border-color:var(--link);color:var(--link)}
-.tfl.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.tgrp-h{font-size:12px;font-weight:700;color:var(--ink2);margin:12px 0 2px;display:flex;align-items:baseline;gap:5px}
+/* ④ 대표님 지시 · 업무함 — 대표실 지시 보드 */
+.sec-ceo{box-shadow:0 1px 2px rgba(var(--shadow),.04),0 18px 40px -32px rgba(30,58,95,.6)}
+.sec-ceo>.sec-h{background:linear-gradient(180deg,rgba(30,58,95,.055),rgba(30,58,95,0));padding:13px 14px}
+.ceo-ht{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ceo-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:800;letter-spacing:.15em;color:#fff;background:linear-gradient(135deg,#24466F,#0F172A);padding:3px 7px;border-radius:5px;line-height:1.5;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#taskN{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.cc{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.cc-open{background:rgba(30,58,95,.09);color:var(--link)}
+.cc-done{background:var(--ok-bg);color:var(--ok)}
+.cc-part{background:var(--warn-bg);color:var(--warn)}
+/* 부서 색 */
+.tt-0{--c:#1E3A5F;--cb:rgba(30,58,95,.10)}
+.tt-1{--c:#1D4ED8;--cb:rgba(37,99,235,.11)}
+.tt-2{--c:#4F46E5;--cb:rgba(99,102,241,.13)}
+.tt-3{--c:#B45309;--cb:rgba(217,119,6,.14)}
+.tt-4{--c:#047857;--cb:rgba(5,150,105,.13)}
+.tt-5{--c:#475569;--cb:rgba(100,116,139,.13)}
+/* 지시 작성 카드 */
+.tcomposer{position:relative;margin:10px 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--soft),var(--card));transition:border-color .15s,box-shadow .2s}
+.tcomposer:focus-within{border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
+.tcomposer.flash{animation:tflash 1.4s ease}
+@keyframes tflash{0%,100%{box-shadow:0 0 0 0 rgba(5,150,105,0)}25%,60%{box-shadow:0 0 0 4px rgba(5,150,105,.16);border-color:#059669}}
+@media (prefers-reduced-motion:reduce){.tcomposer.flash{animation:none}}
+.tc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.tc-label{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--ink3);white-space:nowrap}
+.tsel-a11y{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap}
+.tpill-group{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.tpill{font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.tpill .tdot{width:6px;height:6px;border-radius:50%;background:var(--c,#94A3B8);flex:none}
+.tpill:hover{border-color:var(--c);color:var(--ink)}
+.tpill[aria-pressed="true"]{background:var(--cb);border-color:var(--c);color:var(--c);font-weight:800}
+.tpill[aria-pressed="true"] .tdot{box-shadow:0 0 0 2px var(--cb)}
+.tpill[disabled]{opacity:.55;cursor:default}
+.tpill[disabled]:hover{border-color:var(--line);color:var(--ink2)}
+.tc-field{position:relative}
+.tc-title{width:100%;font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.tc-title::placeholder{font-weight:500;color:var(--ink3)}
+.tc-title:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
+.tc-title[disabled],.tc-note[disabled]{opacity:.62;cursor:default}
+.tc-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:center}
+.tc-note{width:100%;font:inherit;font-size:13px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.tc-note::placeholder{color:var(--ink3)}
+.tc-note:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn.tc-submit{padding:9px 18px;border-radius:10px;font-size:13px;background:linear-gradient(135deg,#2A5079,#1E3A5F);border-color:#1E3A5F;box-shadow:0 8px 16px -10px rgba(30,58,95,.85)}
+.btn.tc-submit:hover{background:linear-gradient(135deg,#31597f,#22406a)}
+.btn.tc-submit[disabled]{background:var(--off-bg);border-color:var(--line);color:var(--ink3);box-shadow:none;opacity:1}
+@media (max-width:520px){.tc-bottom{grid-template-columns:minmax(0,1fr)}.tc-submit{width:100%}}
+.tquick{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.tq-label{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink3);margin-right:2px}
+.tq{font:inherit;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.tq:hover{border-style:solid;border-color:var(--link);color:var(--link);background:var(--accent-soft)}
+.tq[disabled]{opacity:.5;cursor:default}
+.tq[disabled]:hover{background:transparent;border-style:dashed;border-color:var(--line);color:var(--ink2)}
+/* 연결 안내 — 슬림 배너 */
+.tslim{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 2px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:12px;color:var(--ink2)}
+.tslim .tsdot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none;box-shadow:0 0 0 3px rgba(180,83,9,.12)}
+.tslim .ts-txt{flex:1;min-width:150px;line-height:1.5}
+.tslim .ts-txt b{color:var(--ink);font-weight:700}
+.tslim.ok .tsdot{background:var(--ok);box-shadow:0 0 0 3px rgba(21,128,61,.12)}
+.tsmore{margin-left:auto;flex:none}
+.tsmore[open]{flex-basis:100%;margin-left:0}
+.tsmore>summary{cursor:pointer;color:var(--link);font-weight:700;font-size:11.5px;list-style:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 0}
+.tsmore>summary::-webkit-details-marker{display:none}
+.tsmore>summary::after{content:"▾";font-size:9px;transition:transform .15s}
+.tsmore[open]>summary::after{transform:rotate(180deg)}
+.tsmore .md{margin-top:6px;font-size:12px;color:var(--ink2);width:100%;flex-basis:100%}
+/* 부서 필터 */
+.tflit{display:flex;gap:4px;margin:0 0 10px;padding:4px;border-radius:10px;background:var(--soft);border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tflit::-webkit-scrollbar{display:none}
+.tfl{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px;border:0;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap;flex:none}
+.tfl:hover{color:var(--ink);background:var(--accent-soft)}
+.tfl.on{background:var(--card);color:var(--accent);font-weight:800;box-shadow:0 1px 2px rgba(var(--shadow),.14);outline:1px solid var(--line)}
+/* 목록 */
+.tgrp-h{font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.02em;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
 .tgrp-h:first-child{margin-top:2px}
-.tgrp-h .faint{font-weight:600}
-.tlist{display:flex;flex-direction:column}
-.titem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
-.tlist .titem:first-child{border-top:0}
-.tick{width:19px;height:19px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer;flex:none}
+.tgrp-h::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.5;flex:none}
+.tgrp-h .faint{font-weight:800;font-size:10px;padding:0 6px;border-radius:999px;background:var(--off-bg);color:var(--off);line-height:1.6}
+.tlist{display:flex;flex-direction:column;gap:7px}
+.titem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+.titem:hover{border-color:rgba(30,58,95,.28);box-shadow:0 6px 18px -16px rgba(30,58,95,.7)}
 .tmain{min-width:0}
-.tt{font-weight:500;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-.tn{color:var(--ink2);font-size:12.5px;margin-top:2px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-.tm{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:var(--ink3);font-size:11.5px;margin-top:4px}
-.tchip{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--accent-soft);color:var(--link);white-space:nowrap}
-.titem.done .tt{text-decoration:line-through;color:var(--ink3)}
-.titem.done .tchip{background:var(--off-bg);color:var(--off)}
-.tx{font:inherit;font-size:11.5px;color:var(--ink3);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;cursor:pointer;white-space:nowrap}
-.tx:hover{color:var(--bad);border-color:var(--bad)}
+.tick{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid #CBD5E1;border-radius:50%;background:var(--card);cursor:pointer;flex:none;position:relative;transition:border-color .15s,background .15s,box-shadow .15s}
+.tick:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tick:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tick:checked{border-color:transparent;background-color:#0F7A63;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.3 4.3L19 6.8' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,#0E7C66,#1E3A5F);background-size:13px 13px,cover;background-position:center,center;background-repeat:no-repeat}
+.tt{font-weight:600;font-size:13.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.tn{color:var(--ink2);font-size:12.5px;margin-top:3px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink3);font-size:11px;margin-top:6px}
+.tm .tm-d{white-space:nowrap}
+.tchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:1px 8px 1px 6px;border-radius:999px;background:var(--cb,rgba(100,116,139,.13));color:var(--c,#475569);white-space:nowrap;line-height:1.6}
+.tchip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9;flex:none}
+.titem.done{background:var(--soft)}
+.titem.done .tt{text-decoration:line-through;color:var(--ink3);font-weight:500}
+.titem.done .tn{color:var(--ink3)}
+.titem.done .tchip{opacity:.75}
+.tx{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:15px;line-height:1;color:var(--ink3);background:transparent;border:1px solid transparent;border-radius:50%;padding:0;cursor:pointer;flex:none;transition:color .15s,background .15s}
+.tx:hover{color:var(--bad);background:var(--bad-bg)}
+.tx:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+/* 빈 상태 */
+.tempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:22px 12px 20px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.te-ico{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink3);margin-bottom:6px}
+.te-ico svg{width:19px;height:19px}
+.te-t{font-size:13px;font-weight:700;color:var(--ink)}
+.te-p{font-size:12px;color:var(--ink2);margin:0;max-width:360px;line-height:1.55}
 .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
 .tconfirm{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0 4px;background:var(--soft)}
 .tsteps{margin:2px 0 10px}
+/* ⑤ 전체 자동화 현황 */
+.sec-auto>.sec-h{background:linear-gradient(180deg,rgba(5,150,105,.07),rgba(5,150,105,0));padding:13px 14px}
+.auto-badge{background:linear-gradient(135deg,#0B7A63,#1E3A5F)}
+#autoN{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.auto-sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(30,58,95,.06),rgba(5,150,105,.08));margin:10px 0 12px}
+.as-p{display:flex;flex-direction:column;gap:2px;min-width:96px}
+.as-p b{font-size:33px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.as-p b i{font-style:normal;font-size:16px;font-weight:800;margin-left:1px;color:var(--ink2)}
+.as-p span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink3)}
+.as-main{min-width:0;display:flex;flex-direction:column;gap:7px}
+.as-bar{height:10px;border-radius:999px;background:var(--off-bg);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
+.as-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1E3A5F,#1E6E8C 55%,#059669);transition:width .6s ease}
+@media (prefers-reduced-motion:reduce){.as-bar i{transition:none}}
+.as-meta{display:flex;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--ink2);align-items:center}
+.as-meta b{font-weight:800}
+.as-chip{display:inline-flex;align-items:center;gap:4px;padding:1.5px 8px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.as-chip i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.as-chip.c-done{background:var(--ok-bg);color:var(--ok)}
+.as-chip.c-part{background:var(--warn-bg);color:var(--warn)}
+.as-chip.c-wait{background:var(--off-bg);color:var(--off)}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 14px;background:var(--card);position:relative;overflow:hidden;--sc:#94A3B8}
+.acard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc)}
+.acard.st-done{--sc:#059669}
+.acard.st-part{--sc:#D97706}
+.acard.st-wait{--sc:#94A3B8}
+.ac-top{display:flex;align-items:center;gap:6px}
+.ac-n{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ac-badge{margin-left:auto;font-size:10px;font-weight:800;padding:1.5px 8px;border-radius:999px;white-space:nowrap;line-height:1.6;background:var(--off-bg);color:var(--off)}
+.st-done .ac-badge{background:var(--ok-bg);color:var(--ok)}
+.st-part .ac-badge{background:var(--warn-bg);color:var(--warn)}
+.acard h3{font-size:13.5px;margin:0;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+.ac-desc{font-size:11.5px;color:var(--ink2);margin:0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ac-bar{height:5px;border-radius:999px;background:var(--off-bg);overflow:hidden;margin-top:1px}
+.ac-bar i{display:block;height:100%;border-radius:999px;background:var(--sc);opacity:.85}
+.ac-mini{font-size:10.5px;color:var(--ink3);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ac-next{font-size:11px;color:var(--ink2);display:flex;gap:5px;align-items:flex-start;margin-top:auto;padding-top:2px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ac-next span{font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--ink3);padding-top:2px;flex:none}
+.ac-next>span:last-child{font-size:11px;font-weight:400;letter-spacing:0;color:var(--ink2);padding-top:0;flex:1;min-width:0}
+.ac-btn{align-self:flex-start;font:inherit;font-size:11px;font-weight:700;color:var(--link);background:transparent;border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer;margin-top:3px;white-space:nowrap}
+.ac-btn:hover{background:var(--accent-soft);border-color:var(--link)}
+.auto-note{font-size:11px;color:var(--ink3);margin-top:10px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:560px){
+  .auto-grid{grid-template-columns:minmax(0,1fr)}
+  .auto-sum{grid-template-columns:minmax(0,1fr);gap:8px}
+  .as-p{flex-direction:row;align-items:baseline;gap:7px;min-width:0}
+  .as-p b{font-size:30px}
+  .sec-ceo>.sec-h,.sec-auto>.sec-h{flex-wrap:wrap;align-items:flex-start}
+  #taskN,#autoN{justify-content:flex-start;flex-wrap:nowrap;width:100%;text-align:left}
+  .tflit{flex-wrap:wrap}
+}
+@media (prefers-color-scheme:dark){
+  .sec-ceo>.sec-h{background:linear-gradient(180deg,rgba(125,178,245,.07),rgba(125,178,245,0))}
+  .sec-auto>.sec-h{background:linear-gradient(180deg,rgba(74,222,128,.07),rgba(74,222,128,0))}
+  .tt-0{--c:#9DBBE0;--cb:rgba(157,187,224,.16)}
+  .tt-1{--c:#8AB4FF;--cb:rgba(138,180,255,.15)}
+  .tt-2{--c:#A5B4FC;--cb:rgba(165,180,252,.16)}
+  .tt-3{--c:#FBBF24;--cb:rgba(251,191,36,.15)}
+  .tt-4{--c:#6EE7B7;--cb:rgba(110,231,183,.15)}
+  .tt-5{--c:#A8B6C8;--cb:rgba(168,182,200,.15)}
+  .tcomposer{background:linear-gradient(180deg,var(--soft),var(--card))}
+  .titem:hover{border-color:rgba(125,178,245,.35);box-shadow:0 6px 18px -16px rgba(0,0,0,.9)}
+  .tick{border-color:#3B4A5C}
+  .tick:checked{background-color:#0E7C66}
+  .auto-sum{background:linear-gradient(135deg,rgba(125,178,245,.10),rgba(74,222,128,.08))}
+  .as-bar i{background:linear-gradient(90deg,#3B6FA8,#2E8FA8 55%,#34D399)}
+  .acard.st-done{--sc:#34D399}
+  .acard.st-part{--sc:#FBBF24}
+  .acard.st-wait{--sc:#64748B}
+  .ceo-badge{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .btn.tc-submit{background:linear-gradient(135deg,#2C5B87,#1D3E68);border-color:#2C5B87}
+}
 footer{color:var(--ink3);font-size:12px;text-align:center;line-height:1.7}
 footer .acts{justify-content:center;margin-top:4px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;font-size:13px;border-radius:8px;z-index:20;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.24)}
@@ -297,22 +444,47 @@ footer .acts{justify-content:center;margin-top:4px}
     <div class="sec-b" id="chans"></div>
   </section>
 
-  <section class="sec" id="sec-tasks" aria-labelledby="taskHead">
-    <div class="sec-h"><h2 id="taskHead">④ 대표님 지시 · 업무함</h2><small id="taskN"></small></div>
+  <section class="sec sec-ceo" id="sec-tasks" aria-labelledby="taskHead">
+    <div class="sec-h">
+      <div class="ceo-ht"><h2 id="taskHead">④ 대표님 지시 · 업무함</h2><span class="ceo-badge">CEO DIRECTIVE</span></div>
+      <small id="taskN"></small>
+    </div>
     <div class="sec-b">
       <div id="taskNotice"></div>
-      <div class="tadd">
-        <div class="tadd-row">
-          <select id="taskTeam" class="tin" aria-label="맡길 부서"><option value="대표실">대표실</option></select>
-          <input id="taskTitle" class="tin" type="text" maxlength="200" autocomplete="off" placeholder="지시 내용 (예: 겨울 니트 재고 실사)" aria-label="지시 내용">
+      <div class="tcomposer" id="taskComposer">
+        <div class="tc-top">
+          <span class="tc-label">맡길 부서</span>
+          <div class="tpill-group" id="taskTeamPills" role="group" aria-label="맡길 부서 선택"></div>
+          <select id="taskTeam" class="tsel-a11y" tabindex="-1" aria-hidden="true"><option value="대표실">대표실</option></select>
         </div>
-        <div class="tadd-row t2">
-          <input id="taskNote" class="tin" type="text" maxlength="500" autocomplete="off" placeholder="메모 (선택) — 마감·요청사항" aria-label="메모">
-          <button class="btn pri" id="taskSubmit" type="button">추가</button>
+        <div class="tc-field">
+          <input id="taskTitle" class="tc-title" type="text" maxlength="200" autocomplete="off" placeholder="지시 내용 (예: 겨울 니트 재고 실사)" aria-label="지시 내용">
+        </div>
+        <div class="tc-bottom">
+          <input id="taskNote" class="tc-note" type="text" maxlength="500" autocomplete="off" placeholder="메모 (선택) — 마감·요청사항" aria-label="메모">
+          <button class="btn pri tc-submit" id="taskSubmit" type="button">지시 등록</button>
+        </div>
+        <div class="tquick" id="taskQuick" aria-label="빠른 지시">
+          <span class="tq-label">빠른 지시</span>
+          <button class="tq" type="button" data-tquick="미발송 건 확인" data-tt="물류·주문">미발송 건 확인</button>
+          <button class="tq" type="button" data-tquick="마이너스 재고 실사" data-tt="재고관리">마이너스 재고 실사</button>
+          <button class="tq" type="button" data-tquick="원가 누락 입력" data-tt="매출·재무">원가 누락 입력</button>
         </div>
       </div>
       <div class="tflit" id="taskFilter"></div>
       <div id="taskLists"><div class="skel"></div></div>
+    </div>
+  </section>
+
+  <section class="sec sec-auto" id="sec-auto" aria-labelledby="autoHead">
+    <div class="sec-h">
+      <div class="ceo-ht"><h2 id="autoHead">⑤ 전체 자동화 현황</h2><span class="ceo-badge auto-badge">AUTOMATION ROADMAP</span></div>
+      <small id="autoN"></small>
+    </div>
+    <div class="sec-b">
+      <div id="autoSummary"><div class="skel" style="height:64px"></div></div>
+      <div class="auto-grid" id="autoStages"><div class="skel" style="height:120px"></div></div>
+      <div class="auto-note" id="autoNote"></div>
     </div>
   </section>
 
@@ -657,6 +829,8 @@ function buildModel(j){
   });
   return {sales:sales,stock:stock,cost:cost,calc:calc,today:t,orders:orders,
     tasks:Array.isArray(j.tasks)?normalizeTasks(j.tasks):null,
+    hasTaskTab:Array.isArray(j.tasks),
+    tabs:(j.tabs&&typeof j.tabs==="object")?j.tabs:{},
     taskTeams:(Array.isArray(j.taskTeams)&&j.taskTeams.length)?j.taskTeams:TASK_TEAMS_DEFAULT,
     generatedAt:s(j.generatedAt),sheet:j.sheet||{},tz:s(j.tz)};
 }
@@ -1025,7 +1199,7 @@ function renderFoot(){
 
 function render(){
   try{
-    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderTasks();renderFoot();
+    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderTasks();renderAutomation();renderFoot();
   }catch(e){
     console.error(e);
     $("note").innerHTML='<div class="note err">화면을 그리지 못했어요: '+esc(e&&e.message||e)+"</div>";
@@ -1052,20 +1226,21 @@ function normalizeTasks(v){
   return out;
 }
 
-function teamChip(team){return '<span class="tchip">'+esc(team||"부서 없음")+"</span>"}
+function teamIdx(team){const i=taskTeams().indexOf(team);return i<0?5:i%6}
+function teamChip(team){return '<span class="tchip tt-'+teamIdx(team)+'">'+esc(team||"부서 없음")+"</span>"}
 
 function taskItem(t){
   const done=t.status==="done";
-  return '<div class="titem'+(done?" done":"")+'">'+
+  return '<div class="titem tt-'+teamIdx(t.team)+(done?" done":"")+'">'+
     '<input class="tick" type="checkbox" data-task-toggle="'+escAttr(t.id)+'"'+(done?" checked":"")+
       ' aria-label="'+escAttr((done?"진행 중으로 되돌리기: ":"완료로 표시: ")+t.title)+'">'+
     '<div class="tmain"><div class="tt">'+esc(t.title)+"</div>"+
       (t.note?'<div class="tn">'+esc(t.note)+"</div>":"")+
       '<div class="tm">'+teamChip(t.team)+
-        (t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+
-        (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+
+        (t.created_at?'<span class="tm-d">'+esc(fmtDT(t.created_at))+" 등록</span>":"")+
+        (done&&t.done_at?'<span class="tm-d">'+esc(fmtDT(t.done_at))+" 완료</span>":"")+
       "</div></div>"+
-    '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'">삭제</button></div>';
+    '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("지시 삭제: "+t.title)+'" title="삭제">×</button></div>';
 }
 
 function taskGroup(label,list){
@@ -1080,20 +1255,38 @@ function renderTaskTeams(){
   const cur=sel.value;
   sel.innerHTML=teams.map(t=>'<option value="'+escAttr(t)+'">'+esc(t)+"</option>").join("");
   if(cur&&teams.indexOf(cur)>=0)sel.value=cur;
+  const box=$("taskTeamPills");
+  if(box){
+    box.innerHTML=teams.map((t,i)=>'<button type="button" class="tpill tt-'+(i%6)+'" data-tteam="'+escAttr(t)+
+      '" aria-pressed="'+(t===sel.value?"true":"false")+'"><i class="tdot" aria-hidden="true"></i>'+esc(t)+"</button>").join("");
+  }
+}
+
+function syncTeamPills(){
+  const sel=$("taskTeam"),box=$("taskTeamPills");if(!sel||!box)return;
+  Array.prototype.forEach.call(box.querySelectorAll(".tpill"),b=>{
+    b.setAttribute("aria-pressed",b.getAttribute("data-tteam")===sel.value?"true":"false");
+  });
 }
 
 function renderTaskFilter(){
   const box=$("taskFilter");if(!box)return;
   const items=[["","전체"]].concat(taskTeams().map(t=>[t,t]));
-  box.innerHTML=items.map(p=>'<button type="button" class="tfl'+((p[0]===TASK_FILTER)?" on":"")+'" data-tfilter="'+escAttr(p[0])+'">'+esc(p[1])+"</button>").join("");
+  box.innerHTML=items.map(p=>'<button type="button" class="tfl'+((p[0]===TASK_FILTER)?" on":"")+'" data-tfilter="'+escAttr(p[0])+'" aria-pressed="'+((p[0]===TASK_FILTER)?"true":"false")+'">'+esc(p[1])+"</button>").join("");
 }
 
 function taskDeployHelp(){
-  return '<details class="more tsteps"><summary>시트에 연결하는 3단계 (한 번만)</summary><div class="md"><ol>'+
+  return '<details class="more tsteps tsmore"><summary>방법 보기</summary><div class="md"><ol>'+
     "<li>시트를 열고 <code>확장 프로그램 &gt; Apps Script</code> → 안의 코드를 모두 지우고 새 <code>Code.gs</code> 내용을 붙여넣습니다.</li>"+
     "<li><code>배포 &gt; 배포 관리</code> → 연필(수정) → 버전에서 <code>새 버전</code> 선택 → <b>배포</b>.</li>"+
     "<li>이 화면에서 <b>새로고침</b> — 업무함이 바로 열립니다.</li></ol>"+
     '<div class="hint">이미 쓰던 웹앱 주소·비밀키는 그대로예요. 연결 설정을 다시 하지 않아도 됩니다.</div></div></details>';
+}
+
+/** 업무함 빈 상태 */
+function emptyTasks(title,text){
+  return '<div class="empty tempty"><div class="te-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h7"/><path d="M3.6 6.3l1 1 1.7-1.9"/><path d="M3.6 11.8l1 1 1.7-1.9"/><circle cx="4.7" cy="17.3" r="1.1"/></svg></div>'+
+    '<div class="te-t">'+esc(title)+'</div><p class="te-p">'+esc(text)+"</p></div>";
 }
 
 function renderTasks(){
@@ -1101,29 +1294,182 @@ function renderTasks(){
   if(!box||!notice)return;
   const list=MODEL?(Array.isArray(MODEL.tasks)?MODEL.tasks:null):null;
   const ok=!!list, hasCfg=!!CFG, busy=TASKS_BUSY;
-  ["taskTeam","taskTitle","taskNote"].forEach(function(id){const el=$(id);if(el)el.disabled=!ok||busy});
-  const sb=$("taskSubmit");
-  if(sb){sb.disabled=!ok||busy;sb.textContent=busy?"저장 중…":"추가"}
   renderTaskTeams();
   renderTaskFilter();
+  ["taskTeam","taskTitle","taskNote"].forEach(function(id){const el=$(id);if(el)el.disabled=!ok||busy});
+  const pills=$("taskTeamPills");
+  if(pills)Array.prototype.forEach.call(pills.querySelectorAll(".tpill"),b=>{b.disabled=!ok||busy});
+  const quick=$("taskQuick");
+  if(quick)Array.prototype.forEach.call(quick.querySelectorAll(".tq"),b=>{b.disabled=!ok||busy});
+  const sb=$("taskSubmit");
+  if(sb){sb.disabled=!ok||busy;sb.textContent=busy?"저장 중…":"지시 등록"}
   if(!ok){
     let msg;
     if(!hasCfg)msg="<b>연결 설정</b>을 하면 대표님 지시를 시트 <code>업무</code> 탭에 기록하고 여기서 같이 볼 수 있어요.";
     else if(!MODEL)msg="시트를 불러오는 중이에요. 불러오면 업무함이 채워집니다.";
-    else msg="앱이 시트의 <code>업무</code> 탭을 아직 읽지 못했어요. <b>새 Code.gs를 배포한 뒤</b> 새로고침하면 바로 연결됩니다.";
-    notice.innerHTML='<div class="note info"><span class="nb">'+msg+"</span></div>"+(MODEL&&hasCfg?taskDeployHelp():"");
-    cnt.textContent="";
-    box.innerHTML='<div class="empty">'+(hasCfg&&MODEL?"지시는 시트 연동 후에 저장돼요.":"시트를 불러오면 업무함이 채워져요.")+"</div>";
+    else msg="시트 <code>업무</code> 탭 연결 필요 · <b>새 Code.gs</b> 배포 후 새로고침하면 바로 연결됩니다.";
+    notice.innerHTML='<div class="tslim"><span class="tsdot" aria-hidden="true"></span><span class="ts-txt">'+msg+"</span>"+
+      (MODEL&&hasCfg?taskDeployHelp():"")+"</div>";
+    cnt.innerHTML="";
+    box.innerHTML=emptyTasks(hasCfg&&MODEL?"업무함을 열 준비가 됐어요":"업무함이 비어 있어요",
+      hasCfg&&MODEL?"지시는 시트 업무 탭을 연결하면 저장·공유돼요. 위 안내의 3단계만 하면 됩니다.":"시트를 불러오면 대표님 지시가 여기에 쌓입니다.");
     return;
   }
   notice.innerHTML="";
   const open=list.filter(t=>t.status!=="done").sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
   const done=list.filter(t=>t.status==="done").sort((a,b)=>String(b.done_at||b.created_at).localeCompare(String(a.done_at||a.created_at)));
-  cnt.textContent=list.length?("진행 "+open.length+" · 완료 "+done.length):"";
-  if(!list.length){box.innerHTML='<div class="empty">아직 지시가 없어요. 위에서 부서를 고르고 첫 지시를 남겨 보세요.</div>';return}
+  cnt.innerHTML='<span class="cc cc-open">진행 '+open.length+'</span><span class="cc cc-done">완료 '+done.length+'</span>';
+  if(!list.length){box.innerHTML=emptyTasks("아직 지시가 없어요","위에서 부서를 고르고 첫 지시를 남겨 보세요. 빠른 지시 칩으로 바로 시작할 수도 있어요.");return}
   const pick=arr=>TASK_FILTER?arr.filter(t=>t.team===TASK_FILTER):arr;
   const html=taskGroup("진행 중",pick(open))+taskGroup("완료",pick(done));
-  box.innerHTML=html||'<div class="empty">이 부서에 해당하는 지시가 없어요.</div>';
+  box.innerHTML=html||emptyTasks("이 부서에 해당하는 지시가 없어요","다른 부서 필터를 눌러 보거나, 위에서 이 부서로 새 지시를 남겨 보세요.");
+}
+
+/* ---------- 9-c. ⑤ 전체 자동화 현황 ---------- */
+const AUTO_WEIGHT={orders:26,stock:20,sales:20,tasks:19,cs:15};
+const AUTO_BADGE={done:"완료 · 자동",part:"부분 자동",wait:"예정"};
+
+function agoText(ms){return ms?ago(Date.now()-ms):"기록 없음"}
+
+/** 자동화 5단계 — 실제 시트 상태로 계산한다 */
+function automationStages(m){
+  const d=m&&m.calc, tabs=(m&&m.tabs)||{}, now=Date.now();
+  const ch=m?channelRows(m):[];
+  const costN=m?Object.keys(m.cost||{}).length:0;
+  const stockN=d?d.stockN:0;
+  const out=[];
+
+  /* 1. 주문 수집 */
+  if(!m){
+    out.push({key:"orders",n:"01",title:"주문 수집",team:"물류·주문",status:"wait",progress:0,
+      desc:"쿠팡·스마트스토어·지그재그·에이블리 4개 채널",mini:"시트를 연결하면 채널별 수집 상태를 읽어요",
+      next:"시트 연결 후 자동 계산",taskTitle:"채널 주문 수집 점검",taskNote:""});
+  }else{
+    const okCh=ch.filter(r=>r.state==="ok"), rest=ch.filter(r=>r.state!=="ok");
+    const st=!ch.length?"wait":(okCh.length===ch.length?"done":(okCh.length?"part":"wait"));
+    out.push({key:"orders",n:"01",title:"주문 수집",team:"물류·주문",status:st,
+      progress:ch.length?okCh.length/ch.length:0,
+      desc:!ch.length?"채널 주문 시트를 읽지 못했어요":
+        (okCh.length===ch.length?ch.length+"개 채널 모두 자동 수집 중":
+          (okCh.length?okCh.map(r=>r.ch).join("·")+" 자동 수집 · ":"")+rest.length+"곳 점검 필요"),
+      mini:rest.length?rest.map(r=>r.ch+" "+agoText(r.ms)).join(" · "):"마지막 수집이 모두 최근이에요",
+      next:rest.length?rest.map(r=>r.ch).join("·")+" 주문 수집기 점검":"수집 안정화 유지 · 채널 추가 시 자동 반영",
+      taskTitle:rest.length?rest.map(r=>r.ch).join("·")+" 주문 수집기 점검":"채널 주문 수집 상태 점검",
+      taskNote:rest.map(r=>r.ch+" 마지막 수집 "+(r.last||"—")).join(" / ")});
+  }
+
+  /* 2. 재고·발주 감지 */
+  const hasStock=!!(m&&tabs["재고"]&&stockN>0);
+  out.push({key:"stock",n:"02",title:"재고·발주 감지",team:"재고관리",
+    status:hasStock?"part":"wait",progress:hasStock?0.7:(m?0.15:0),
+    desc:hasStock?"부족·마이너스 재고를 실시간으로 감시":"재고 탭을 읽지 못했어요",
+    mini:hasStock?("재고 "+stockN+"종 · 마이너스 "+d.neg.length+"종 · 부족 "+d.waitList.length+"종"):"재고 탭이 연결되면 바로 감지합니다",
+    next:"자동 발주서 생성·매입 요청은 다음 단계",
+    taskTitle:hasStock&&d.neg.length?"마이너스 재고 실사":"부족 재고 발주 기준 정리",
+    taskNote:hasStock&&d.neg.length?("마이너스 "+d.neg.length+"종 · 부족 "+d.waitList.length+"종"):""});
+
+  /* 3. 매출·순이익 정산 */
+  const hasSales=!!(m&&d.total>0);
+  out.push({key:"sales",n:"03",title:"매출·순이익 정산",team:"매출·재무",
+    status:hasSales?(costN>0?"done":"part"):"wait",
+    progress:hasSales?(costN>0?1:0.6):(tabs["판매내역"]?0.2:0),
+    desc:hasSales?"취소·수수료·택배비 반영 실시간 자동 집계":"판매내역을 기다리는 중",
+    mini:hasSales?("판매 "+d.total.toLocaleString()+"행 · 원가 "+costN+"종 · 7일 순이익 "+won(d.net7)):"판매내역 탭이 연결되면 자동 집계합니다",
+    next:hasSales&&costN===0?"매입내역 원가를 입력하면 순이익이 정확해져요":
+      (hasSales&&d.missCost?"원가 누락 "+d.missCost+"종 입력 → 정산 정확도 향상":"월 마감 정산표·세무 자료는 다음 단계"),
+    taskTitle:hasSales&&d.missCost?"원가 누락 상품 원가 입력":"월 마감 정산표 점검",
+    taskNote:hasSales&&d.missCost?("원가 누락 "+d.missCost+"종"):""});
+
+  /* 4. 대표실 지시·업무함 */
+  const hasTask=!!(m&&(m.hasTaskTab||Array.isArray(m.tasks)));
+  const tl=(m&&Array.isArray(m.tasks))?m.tasks:[];
+  const op=tl.filter(t=>t.status!=="done").length, dn=tl.length-op;
+  out.push({key:"tasks",n:"04",title:"대표실 지시·업무함",team:"대표실",
+    status:hasTask?"done":"wait",progress:hasTask?1:(m?0.1:0),
+    desc:hasTask?"웹앱 ↔ 구글 시트 양방향 연동 완료":"Code.gs 배포 대기 — 지시·완료가 시트에 기록",
+    mini:hasTask?("지시 "+tl.length+"건 · 진행 "+op+" · 완료 "+dn):"업무 탭 준비됨 · 새 Code.gs 배포만 남음",
+    next:hasTask?"지시 → 완료 → 시트 기록까지 자동":"새 Code.gs를 배포하면 바로 연결",
+    taskTitle:hasTask?"지시 이행 점검":"새 Code.gs 배포 후 업무 탭 연결",
+    taskNote:hasTask&&op?("진행 "+op+"건 점검"):""});
+
+  /* 5. 발송·CS 자동화 */
+  out.push({key:"cs",n:"05",title:"발송·CS 자동화",team:"물류·주문",
+    status:"wait",progress:0,
+    desc:"송장 등록·고객 안내 자동화 예정",
+    mini:(m&&tabs["안내발송로그"]?"안내발송로그 탭 준비됨 · 아직 수동 기록":"다음 목표"),
+    next:"운송장 일괄 등록 → 발송 안내 문자 자동화",
+    taskTitle:"송장·고객 안내 자동화 설계",taskNote:"운송장 일괄 등록부터"});
+
+  return out;
+}
+
+function automationScore(stages){
+  let sum=0,w=0;
+  (stages||[]).forEach(s=>{const k=AUTO_WEIGHT[s.key]||0;sum+=k*(s.progress||0);w+=k});
+  return w?Math.round(sum/w*100):0;
+}
+
+function autoCard(s,i){
+  const p=Math.round((s.progress||0)*100);
+  return '<article class="acard st-'+s.status+'" data-auto="'+escAttr(s.key)+'">'+
+    '<div class="ac-top"><span class="ac-n">'+esc(s.n)+'</span><span class="ac-badge">'+esc(AUTO_BADGE[s.status]||"")+"</span></div>"+
+    '<h3>'+esc(s.title)+"</h3>"+
+    '<p class="ac-desc">'+esc(s.desc)+"</p>"+
+    '<div class="ac-bar" aria-hidden="true"><i style="width:'+p+'%"></i></div>'+
+    (s.mini?'<div class="ac-mini">'+esc(s.mini)+"</div>":"")+
+    '<div class="ac-next"><span>다음</span><span>'+esc(s.next)+"</span></div>"+
+    '<button class="ac-btn" type="button" data-auto-task="'+i+'">이 항목 지시하기 →</button></article>';
+}
+
+function renderAutomation(){
+  const sum=$("autoSummary"), grid=$("autoStages"), cnt=$("autoN"), note=$("autoNote");
+  if(!sum||!grid)return;
+  const stages=automationStages(MODEL);
+  const pct=automationScore(stages);
+  const cDone=stages.filter(s=>s.status==="done").length;
+  const cPart=stages.filter(s=>s.status==="part").length;
+  const cWait=stages.filter(s=>s.status==="wait").length;
+  if(cnt)cnt.innerHTML='<span class="cc cc-done">'+cDone+'단계 완료</span>'+(cPart?'<span class="cc cc-part">'+cPart+'단계 진행 중</span>':'');
+  sum.innerHTML='<div class="as-p"><b>'+pct+'<i>%</i></b><span>'+(MODEL?(pct>=100?"전체 자동화 완료":"전체 자동화"):"시트 연결 전")+'</span></div>'+
+    '<div class="as-main"><div class="as-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="전체 자동화 진행률"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="as-meta"><span class="as-chip c-done"><i></i>완료 '+cDone+'</span><span class="as-chip c-part"><i></i>부분 자동 '+cPart+'</span><span class="as-chip c-wait"><i></i>예정 '+cWait+'</span><span>5단계 로드맵 · 실제 시트 상태로 계산</span></div></div>';
+  grid.innerHTML=stages.map(autoCard).join("");
+  if(note)note.innerHTML="달성률은 ① 주문 수집(채널 4곳 정상 수집 비율) ② 재고 감지 ③ 매출·순이익 정산 ④ 업무함 시트 연동 ⑤ 발송·CS 자동화에 가중치를 두고 계산해요. 시트 상태가 바뀌면 새로고침할 때마다 숫자도 바뀝니다.";
+}
+
+/* 부서 필 · 빠른 지시 · 자동화 카드 → 지시란 연결 */
+function useTeamPill(btn){
+  const sel=$("taskTeam");if(!sel||!btn)return;
+  const v=btn.getAttribute("data-tteam")||"";
+  if(v&&sel.value!==v){sel.value=v;syncTeamPills()}
+}
+
+function applyQuick(btn){
+  const titleEl=$("taskTitle"), teamEl=$("taskTeam");
+  if(!titleEl||!teamEl)return;
+  if(titleEl.disabled){toast("시트 업무 탭을 연동하면 지시를 저장할 수 있어요.");return}
+  const txt=btn.getAttribute("data-tquick")||"", team=btn.getAttribute("data-tt")||"";
+  if(team&&Array.prototype.some.call(teamEl.options,o=>o.value===team)){teamEl.value=team;syncTeamPills()}
+  const cur=s(titleEl.value);
+  titleEl.value=cur?(cur.indexOf(txt)>=0?cur:cur+" "+txt):txt;
+  try{titleEl.focus({preventScroll:true});titleEl.setSelectionRange(titleEl.value.length,titleEl.value.length)}catch(e){}
+}
+
+function useAutomationTask(idx){
+  const stages=automationStages(MODEL);
+  const st=stages[Number(idx)];
+  if(!st)return;
+  const teamEl=$("taskTeam"), titleEl=$("taskTitle"), noteEl=$("taskNote");
+  if(teamEl&&Array.prototype.some.call(teamEl.options,o=>o.value===st.team)){teamEl.value=st.team;syncTeamPills()}
+  if(titleEl)titleEl.value=st.taskTitle||st.title;
+  if(noteEl)noteEl.value=st.taskNote||"";
+  const sec=$("sec-tasks");
+  if(sec)sec.scrollIntoView({behavior:REDUCE_MOTION?"auto":"smooth",block:"start"});
+  const c=$("taskComposer");
+  if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
+  const blocked=!!(titleEl&&titleEl.disabled);
+  if(titleEl&&!blocked)setTimeout(()=>{try{titleEl.focus({preventScroll:true})}catch(e){}},REDUCE_MOTION?0:380);
+  toast(blocked?"업무 탭을 연동하면 바로 등록할 수 있어요. 지시 내용은 채워 뒀어요.":"지시 내용을 채웠어요. 확인하고 등록하세요.");
 }
 
 /** action 을 붙인 요청 주소 */
@@ -1204,7 +1550,7 @@ async function submitTask(){
   }catch(e){
     toast((e&&e.message)||"저장하지 못했어요.");
   }finally{
-    TASKS_BUSY=false;renderTasks();
+    TASKS_BUSY=false;renderTasks();renderAutomation();
   }
 }
 
@@ -1218,7 +1564,7 @@ async function toggleTask(id,checked){
   }catch(e){
     toast((e&&e.message)||"바꾸지 못했어요.");
   }finally{
-    TASKS_BUSY=false;renderTasks();
+    TASKS_BUSY=false;renderTasks();renderAutomation();
   }
 }
 
@@ -1248,7 +1594,7 @@ async function doDeleteTask(id){
   }catch(e){
     toast((e&&e.message)||"삭제하지 못했어요.");
   }finally{
-    TASKS_BUSY=false;renderTasks();
+    TASKS_BUSY=false;renderTasks();renderAutomation();
   }
 }
 
@@ -1558,18 +1904,25 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-detail]");
   if(t){e.preventDefault();openDetail(t.getAttribute("data-detail"));return}
 });
-/* ④ 업무함: 삭제·부서 필터·추가 */
+/* ④ 업무함: 삭제·부서 필터·추가 / ⑤ 자동화 카드 → 지시 */
 document.addEventListener("click",e=>{
   const del=e.target.closest("[data-task-del]");
   if(del){e.preventDefault();askDeleteTask(del.getAttribute("data-task-del"));return}
   const fl=e.target.closest("[data-tfilter]");
   if(fl){e.preventDefault();TASK_FILTER=fl.getAttribute("data-tfilter")||"";renderTasks();return}
+  const tp=e.target.closest("[data-tteam]");
+  if(tp){e.preventDefault();useTeamPill(tp);return}
+  const tq=e.target.closest("[data-tquick]");
+  if(tq){e.preventDefault();applyQuick(tq);return}
+  const at=e.target.closest("[data-auto-task]");
+  if(at){e.preventDefault();useAutomationTask(at.getAttribute("data-auto-task"));return}
 });
 document.addEventListener("change",e=>{
   const tg=e.target.closest("[data-task-toggle]");
   if(tg){toggleTask(tg.getAttribute("data-task-toggle"),tg.checked)}
 });
 $("taskSubmit").onclick=submitTask;
+if($("taskTeam"))$("taskTeam").addEventListener("change",syncTeamPills);
 ["taskTitle","taskNote"].forEach(id=>{
   const el=$(id);
   if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitTask()}});
