@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="앤드마치 본부">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="앤드마치 판매·발주·재고·매출 현황을 구글 시트에서 실시간으로 읽어 보여주는 사무실 화면">
 <title>앤드마치 본부 사무실</title>
@@ -1194,6 +1196,11 @@ document.addEventListener("visibilitychange",()=>{
   render();
   if(CFG)load();
 })();
+
+/* 홈 화면 설치(설치형 앱)용 서비스 워커 — 캐시 없이 그대로 넘기는 역할만 합니다 */
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
+}
 </script>
 </body>
 </html>
