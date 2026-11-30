@@ -2,6 +2,8 @@
 
 앤드마치 본부 대시보드의 정적 페이지입니다. `index.html` 한 파일로 동작하며, 외부 라이브러리나 빌드 과정이 없습니다.
 
+공개 주소: https://mironuna.github.io/andmarch-office/
+
 ## 사용법
 
 1. 아래 주소로 접속합니다.
