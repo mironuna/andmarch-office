@@ -1508,7 +1508,7 @@ function openSettings(){
         return;
       }
       const sales=(j.sales||[]).length, stock=(j.stock||[]).length;
-      const tasks=Array.isArray(j.tasks)?"; 업무 "+j.tasks.length+"건":"; 업무 탭은 새 Code.gs 배포 후";
+      const tasks=Array.isArray(j.tasks)?" · 업무 "+j.tasks.length+"건":" · 업무 탭은 새 Code.gs 배포 후";
       msg('<span style="color:var(--ok)">연결 성공! 판매내역 '+sales+"행 · 재고 "+stock+"행"+tasks+" · 시트 읽음 "+esc(fmtDT(j.generatedAt||""))+"</span>");
     }catch(e){
       msg('<span style="color:var(--bad)">연결 실패 — '+esc(e&&e.message?e.message:"주소를 확인해 주세요")+"</span>");
