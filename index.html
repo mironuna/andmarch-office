@@ -208,6 +208,38 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
   .desk-pin.warn,.desk-pin.bad{animation:none}
   .desk-pin.warn .dp-dot,.desk-pin.bad .dp-dot{animation:none}
 }
+/* ④ 대표님 지시 · 업무함 */
+.tadd{display:grid;gap:8px;margin:6px 0 10px}
+.tadd-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}
+.tadd-row.t2{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:620px){.tadd-row{grid-template-columns:108px minmax(0,1fr)}}
+.tin{font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);min-width:0;width:100%}
+.tin:focus{outline:2px solid var(--accent);outline-offset:1px;background:var(--card)}
+.tin[disabled]{opacity:.6}
+select.tin{cursor:pointer}
+.tflit{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.tfl{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tfl:hover{border-color:var(--link);color:var(--link)}
+.tfl.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.tgrp-h{font-size:12px;font-weight:700;color:var(--ink2);margin:12px 0 2px;display:flex;align-items:baseline;gap:5px}
+.tgrp-h:first-child{margin-top:2px}
+.tgrp-h .faint{font-weight:600}
+.tlist{display:flex;flex-direction:column}
+.titem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.tlist .titem:first-child{border-top:0}
+.tick{width:19px;height:19px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer;flex:none}
+.tmain{min-width:0}
+.tt{font-weight:500;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.tn{color:var(--ink2);font-size:12.5px;margin-top:2px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tm{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:var(--ink3);font-size:11.5px;margin-top:4px}
+.tchip{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--accent-soft);color:var(--link);white-space:nowrap}
+.titem.done .tt{text-decoration:line-through;color:var(--ink3)}
+.titem.done .tchip{background:var(--off-bg);color:var(--off)}
+.tx{font:inherit;font-size:11.5px;color:var(--ink3);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;cursor:pointer;white-space:nowrap}
+.tx:hover{color:var(--bad);border-color:var(--bad)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+.tconfirm{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0 4px;background:var(--soft)}
+.tsteps{margin:2px 0 10px}
 footer{color:var(--ink3);font-size:12px;text-align:center;line-height:1.7}
 footer .acts{justify-content:center;margin-top:4px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;font-size:13px;border-radius:8px;z-index:20;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.24)}
@@ -263,6 +295,25 @@ footer .acts{justify-content:center;margin-top:4px}
   <section class="sec" id="sec-ch">
     <div class="sec-h"><h2>③ 채널별 수집 현황</h2><small id="chN"></small></div>
     <div class="sec-b" id="chans"></div>
+  </section>
+
+  <section class="sec" id="sec-tasks" aria-labelledby="taskHead">
+    <div class="sec-h"><h2 id="taskHead">④ 대표님 지시 · 업무함</h2><small id="taskN"></small></div>
+    <div class="sec-b">
+      <div id="taskNotice"></div>
+      <div class="tadd">
+        <div class="tadd-row">
+          <select id="taskTeam" class="tin" aria-label="맡길 부서"><option value="대표실">대표실</option></select>
+          <input id="taskTitle" class="tin" type="text" maxlength="200" autocomplete="off" placeholder="지시 내용 (예: 겨울 니트 재고 실사)" aria-label="지시 내용">
+        </div>
+        <div class="tadd-row t2">
+          <input id="taskNote" class="tin" type="text" maxlength="500" autocomplete="off" placeholder="메모 (선택) — 마감·요청사항" aria-label="메모">
+          <button class="btn pri" id="taskSubmit" type="button">추가</button>
+        </div>
+      </div>
+      <div class="tflit" id="taskFilter"></div>
+      <div id="taskLists"><div class="skel"></div></div>
+    </div>
   </section>
 
   <footer>
@@ -605,6 +656,8 @@ function buildModel(j){
     orders[tab]={exists:!!o.exists,rows:Number(o.rows||0),last:s(o.last),ms:isFinite(ms)?ms:0};
   });
   return {sales:sales,stock:stock,cost:cost,calc:calc,today:t,orders:orders,
+    tasks:Array.isArray(j.tasks)?normalizeTasks(j.tasks):null,
+    taskTeams:(Array.isArray(j.taskTeams)&&j.taskTeams.length)?j.taskTeams:TASK_TEAMS_DEFAULT,
     generatedAt:s(j.generatedAt),sheet:j.sheet||{},tz:s(j.tz)};
 }
 
@@ -972,10 +1025,230 @@ function renderFoot(){
 
 function render(){
   try{
-    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderFoot();
+    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderTasks();renderFoot();
   }catch(e){
     console.error(e);
     $("note").innerHTML='<div class="note err">화면을 그리지 못했어요: '+esc(e&&e.message||e)+"</div>";
+  }
+}
+
+/* ---------- 9-b. ④ 대표님 지시 · 업무함 ---------- */
+const TASK_TEAMS_DEFAULT=["대표실","물류·주문","발주·MD","재고관리","매출·재무"];
+let TASK_FILTER="", TASKS_BUSY=false;
+
+function taskTeams(){return (MODEL&&Array.isArray(MODEL.taskTeams)&&MODEL.taskTeams.length)?MODEL.taskTeams:TASK_TEAMS_DEFAULT}
+
+/** 서버가 준 tasks 를 화면용 객체로. 배열이 아니면 null (연동 전) */
+function normalizeTasks(v){
+  if(!Array.isArray(v))return null;
+  const out=[];
+  v.forEach(function(t){
+    if(!t)return;
+    const o={id:s(t.id),team:s(t.team),title:s(t.title),note:s(t.note),
+      status:s(t.status).toLowerCase()==="done"?"done":"open",
+      created_at:s(t.created_at),done_at:s(t.done_at)};
+    if(o.id||o.title)out.push(o);
+  });
+  return out;
+}
+
+function teamChip(team){return '<span class="tchip">'+esc(team||"부서 없음")+"</span>"}
+
+function taskItem(t){
+  const done=t.status==="done";
+  return '<div class="titem'+(done?" done":"")+'">'+
+    '<input class="tick" type="checkbox" data-task-toggle="'+escAttr(t.id)+'"'+(done?" checked":"")+
+      ' aria-label="'+escAttr((done?"진행 중으로 되돌리기: ":"완료로 표시: ")+t.title)+'">'+
+    '<div class="tmain"><div class="tt">'+esc(t.title)+"</div>"+
+      (t.note?'<div class="tn">'+esc(t.note)+"</div>":"")+
+      '<div class="tm">'+teamChip(t.team)+
+        (t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+
+        (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+
+      "</div></div>"+
+    '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'">삭제</button></div>';
+}
+
+function taskGroup(label,list){
+  if(!list.length)return "";
+  return '<div class="tgrp-h">'+esc(label)+'<span class="faint">'+list.length+"</span></div>"+
+    '<div class="tlist">'+list.map(taskItem).join("")+"</div>";
+}
+
+function renderTaskTeams(){
+  const sel=$("taskTeam");if(!sel)return;
+  const teams=taskTeams();
+  const cur=sel.value;
+  sel.innerHTML=teams.map(t=>'<option value="'+escAttr(t)+'">'+esc(t)+"</option>").join("");
+  if(cur&&teams.indexOf(cur)>=0)sel.value=cur;
+}
+
+function renderTaskFilter(){
+  const box=$("taskFilter");if(!box)return;
+  const items=[["","전체"]].concat(taskTeams().map(t=>[t,t]));
+  box.innerHTML=items.map(p=>'<button type="button" class="tfl'+((p[0]===TASK_FILTER)?" on":"")+'" data-tfilter="'+escAttr(p[0])+'">'+esc(p[1])+"</button>").join("");
+}
+
+function taskDeployHelp(){
+  return '<details class="more tsteps"><summary>시트에 연결하는 3단계 (한 번만)</summary><div class="md"><ol>'+
+    "<li>시트를 열고 <code>확장 프로그램 &gt; Apps Script</code> → 안의 코드를 모두 지우고 새 <code>Code.gs</code> 내용을 붙여넣습니다.</li>"+
+    "<li><code>배포 &gt; 배포 관리</code> → 연필(수정) → 버전에서 <code>새 버전</code> 선택 → <b>배포</b>.</li>"+
+    "<li>이 화면에서 <b>새로고침</b> — 업무함이 바로 열립니다.</li></ol>"+
+    '<div class="hint">이미 쓰던 웹앱 주소·비밀키는 그대로예요. 연결 설정을 다시 하지 않아도 됩니다.</div></div></details>';
+}
+
+function renderTasks(){
+  const box=$("taskLists"), cnt=$("taskN"), notice=$("taskNotice");
+  if(!box||!notice)return;
+  const list=MODEL?(Array.isArray(MODEL.tasks)?MODEL.tasks:null):null;
+  const ok=!!list, hasCfg=!!CFG, busy=TASKS_BUSY;
+  ["taskTeam","taskTitle","taskNote"].forEach(function(id){const el=$(id);if(el)el.disabled=!ok||busy});
+  const sb=$("taskSubmit");
+  if(sb){sb.disabled=!ok||busy;sb.textContent=busy?"저장 중…":"추가"}
+  renderTaskTeams();
+  renderTaskFilter();
+  if(!ok){
+    let msg;
+    if(!hasCfg)msg="<b>연결 설정</b>을 하면 대표님 지시를 시트 <code>업무</code> 탭에 기록하고 여기서 같이 볼 수 있어요.";
+    else if(!MODEL)msg="시트를 불러오는 중이에요. 불러오면 업무함이 채워집니다.";
+    else msg="앱이 시트의 <code>업무</code> 탭을 아직 읽지 못했어요. <b>새 Code.gs를 배포한 뒤</b> 새로고침하면 바로 연결됩니다.";
+    notice.innerHTML='<div class="note info"><span class="nb">'+msg+"</span></div>"+(MODEL&&hasCfg?taskDeployHelp():"");
+    cnt.textContent="";
+    box.innerHTML='<div class="empty">'+(hasCfg&&MODEL?"지시는 시트 연동 후에 저장돼요.":"시트를 불러오면 업무함이 채워져요.")+"</div>";
+    return;
+  }
+  notice.innerHTML="";
+  const open=list.filter(t=>t.status!=="done").sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+  const done=list.filter(t=>t.status==="done").sort((a,b)=>String(b.done_at||b.created_at).localeCompare(String(a.done_at||a.created_at)));
+  cnt.textContent=list.length?("진행 "+open.length+" · 완료 "+done.length):"";
+  if(!list.length){box.innerHTML='<div class="empty">아직 지시가 없어요. 위에서 부서를 고르고 첫 지시를 남겨 보세요.</div>';return}
+  const pick=arr=>TASK_FILTER?arr.filter(t=>t.team===TASK_FILTER):arr;
+  const html=taskGroup("진행 중",pick(open))+taskGroup("완료",pick(done));
+  box.innerHTML=html||'<div class="empty">이 부서에 해당하는 지시가 없어요.</div>';
+}
+
+/** action 을 붙인 요청 주소 */
+function buildActionUrl(base,key,action,params){
+  const u=normUrl(base);
+  const sep=u.indexOf("?")>=0?"&":"?";
+  let out=u+sep+"key="+encodeURIComponent(key)+"&action="+encodeURIComponent(action);
+  const p=params||{};
+  Object.keys(p).forEach(function(k){
+    if(p[k]==null||p[k]==="")return;
+    out+="&"+encodeURIComponent(k)+"="+encodeURIComponent(p[k]);
+  });
+  return out;
+}
+
+/** fetch 가 막힐 때 쓰는 JSONP 쓰기 경로 */
+function jsonpAction(action,params){
+  return new Promise((resolve,reject)=>{
+    const name="__amact"+Math.random().toString(36).slice(2);
+    const sc=document.createElement("script");
+    let done=false;
+    const timer=setTimeout(()=>{finish();reject({kind:"network",message:"시간이 너무 오래 걸려요"})},20000);
+    function finish(){if(done)return;done=true;clearTimeout(timer);try{delete window[name]}catch(e){}if(sc.parentNode)sc.parentNode.removeChild(sc)}
+    window[name]=function(data){finish();resolve(data)};
+    sc.onerror=function(){finish();reject({kind:"network",message:"저장하지 못했어요"})};
+    sc.async=true;
+    sc.src=buildActionUrl(CFG.url,CFG.key,action,params)+"&callback="+encodeURIComponent(name)+"&_="+Date.now();
+    document.head.appendChild(sc);
+  });
+}
+
+/** 업무 탭 쓰기 요청 — GET(?action=) 으로 보내고, 막히면 JSONP 로 다시 시도 */
+async function callAction(action,params){
+  if(!CFG)throw {kind:"nocfg",message:"먼저 연결 설정을 해 주세요."};
+  const url=buildActionUrl(CFG.url,CFG.key,action,params)+"&_="+Date.now();
+  let j=null;
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),20000);
+    let res,text;
+    try{
+      res=await fetch(url,{method:"GET",redirect:"follow",cache:"no-store",signal:ctrl.signal});
+      if(!res.ok)throw {kind:"http",message:"HTTP "+res.status};
+      text=await res.text();
+    }finally{clearTimeout(timer)}
+    try{j=JSON.parse(text)}catch(e){throw {kind:"notjson",message:"웹앱이 JSON 대신 페이지를 돌려줬어요."}}
+  }catch(err){
+    if(err&&err.kind==="notjson")throw {kind:"notjson",message:"웹앱이 JSON 대신 페이지를 돌려줬어요. 배포 액세스가 '모든 사용자'인지 확인해 주세요."};
+    j=await jsonpAction(action,params);
+  }
+  if(!j||j.ok===false){
+    const kind=(j&&j.error)||"error";
+    let msg=(j&&j.message)||"저장하지 못했어요.";
+    if(kind==="unauthorized")msg="비밀키가 맞지 않아요. 연결 설정에서 다시 확인해 주세요.";
+    if(kind==="no_tasks_tab")msg="시트에 `업무` 탭이 없어요. 새 Code.gs를 붙여넣고 새 버전으로 배포해 주세요.";
+    if(kind==="not_found")msg="이미 지워진 지시예요. 새로고침해 주세요.";
+    throw {kind:kind,message:msg};
+  }
+  return j;
+}
+
+function applyTasks(j){
+  if(MODEL&&j&&Array.isArray(j.tasks))MODEL.tasks=normalizeTasks(j.tasks);
+}
+
+async function submitTask(){
+  if(!MODEL||!Array.isArray(MODEL.tasks)){toast("새 Code.gs를 배포하면 시트에 저장할 수 있어요.");return}
+  if(TASKS_BUSY)return;
+  const titleEl=$("taskTitle"), noteEl=$("taskNote"), teamEl=$("taskTeam");
+  const title=s(titleEl.value), note=s(noteEl.value), team=s(teamEl.value)||taskTeams()[0];
+  if(!title){toast("지시 내용을 먼저 적어 주세요.");titleEl.focus();return}
+  TASKS_BUSY=true;renderTasks();
+  try{
+    const j=await callAction("addTask",{team:team,title:title,note:note});
+    applyTasks(j);
+    titleEl.value="";noteEl.value="";
+    toast("지시를 `업무` 탭에 저장했어요.");
+  }catch(e){
+    toast((e&&e.message)||"저장하지 못했어요.");
+  }finally{
+    TASKS_BUSY=false;renderTasks();
+  }
+}
+
+async function toggleTask(id,checked){
+  if(TASKS_BUSY)return;
+  TASKS_BUSY=true;renderTasks();
+  try{
+    const j=await callAction("toggleTask",{id:id});
+    applyTasks(j);
+    toast(checked?"완료로 옮겼어요.":"다시 진행 중으로 옮겼어요.");
+  }catch(e){
+    toast((e&&e.message)||"바꾸지 못했어요.");
+  }finally{
+    TASKS_BUSY=false;renderTasks();
+  }
+}
+
+function askDeleteTask(id){
+  const t=(MODEL&&Array.isArray(MODEL.tasks))?MODEL.tasks.filter(x=>x.id===id)[0]:null;
+  if(!t)return;
+  openSheet("지시 삭제",
+    '<p class="muted">시트 <code>업무</code> 탭에서 이 지시를 지웁니다. 되돌릴 수 없어요.</p>'+
+    '<div class="tconfirm"><div class="tt">'+esc(t.title)+"</div>"+
+      (t.note?'<div class="tn">'+esc(t.note)+"</div>":"")+
+      '<div class="tm">'+teamChip(t.team)+(t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+"</div></div>"+
+    '<div class="acts"><button class="btn danger" id="taskDelYes" type="button">삭제</button>'+
+    '<button class="btn" id="taskDelNo" type="button">취소</button></div>');
+  const yes=$("taskDelYes");
+  if(yes)yes.onclick=()=>{closeSheet();doDeleteTask(id)};
+  const no=$("taskDelNo");
+  if(no)no.onclick=closeSheet;
+}
+
+async function doDeleteTask(id){
+  if(TASKS_BUSY)return;
+  TASKS_BUSY=true;renderTasks();
+  try{
+    const j=await callAction("deleteTask",{id:id});
+    applyTasks(j);
+    toast("지시를 삭제했어요.");
+  }catch(e){
+    toast((e&&e.message)||"삭제하지 못했어요.");
+  }finally{
+    TASKS_BUSY=false;renderTasks();
   }
 }
 
@@ -1235,7 +1508,8 @@ function openSettings(){
         return;
       }
       const sales=(j.sales||[]).length, stock=(j.stock||[]).length;
-      msg('<span style="color:var(--ok)">연결 성공! 판매내역 '+sales+"행 · 재고 "+stock+"행 · 시트 읽음 "+esc(fmtDT(j.generatedAt||""))+"</span>");
+      const tasks=Array.isArray(j.tasks)?"; 업무 "+j.tasks.length+"건":"; 업무 탭은 새 Code.gs 배포 후";
+      msg('<span style="color:var(--ok)">연결 성공! 판매내역 '+sales+"행 · 재고 "+stock+"행"+tasks+" · 시트 읽음 "+esc(fmtDT(j.generatedAt||""))+"</span>");
     }catch(e){
       msg('<span style="color:var(--bad)">연결 실패 — '+esc(e&&e.message?e.message:"주소를 확인해 주세요")+"</span>");
     }
@@ -1283,6 +1557,22 @@ async function load(opts){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-detail]");
   if(t){e.preventDefault();openDetail(t.getAttribute("data-detail"));return}
+});
+/* ④ 업무함: 삭제·부서 필터·추가 */
+document.addEventListener("click",e=>{
+  const del=e.target.closest("[data-task-del]");
+  if(del){e.preventDefault();askDeleteTask(del.getAttribute("data-task-del"));return}
+  const fl=e.target.closest("[data-tfilter]");
+  if(fl){e.preventDefault();TASK_FILTER=fl.getAttribute("data-tfilter")||"";renderTasks();return}
+});
+document.addEventListener("change",e=>{
+  const tg=e.target.closest("[data-task-toggle]");
+  if(tg){toggleTask(tg.getAttribute("data-task-toggle"),tg.checked)}
+});
+$("taskSubmit").onclick=submitTask;
+["taskTitle","taskNote"].forEach(id=>{
+  const el=$(id);
+  if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitTask()}});
 });
 $("btnRefresh").onclick=()=>{if(!CFG){openSettings();return}load()};
 $("btnCfg").onclick=openSettings;
