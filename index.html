@@ -829,6 +829,7 @@ function buildModel(j){
   });
   return {sales:sales,stock:stock,cost:cost,calc:calc,today:t,orders:orders,
     tasks:Array.isArray(j.tasks)?normalizeTasks(j.tasks):null,
+    version:Number(j.version||0),
     hasTaskTab:Array.isArray(j.tasks),
     tabs:(j.tabs&&typeof j.tabs==="object")?j.tabs:{},
     taskTeams:(Array.isArray(j.taskTeams)&&j.taskTeams.length)?j.taskTeams:TASK_TEAMS_DEFAULT,
@@ -1212,6 +1213,9 @@ let TASK_FILTER="", TASKS_BUSY=false;
 
 function taskTeams(){return (MODEL&&Array.isArray(MODEL.taskTeams)&&MODEL.taskTeams.length)?MODEL.taskTeams:TASK_TEAMS_DEFAULT}
 
+/** 업무 탭(v2) 이 살아 있는지 — MODEL.version 2 이상이거나 tasks 배열이 와야 한다 */
+function tasksOk(m){return !!(m&&(Number(m.version||0)>=2||Array.isArray(m.tasks)))}
+
 /** 서버가 준 tasks 를 화면용 객체로. 배열이 아니면 null (연동 전) */
 function normalizeTasks(v){
   if(!Array.isArray(v))return null;
@@ -1381,7 +1385,7 @@ function automationStages(m){
     taskNote:hasSales&&d.missCost?("원가 누락 "+d.missCost+"종"):""});
 
   /* 4. 대표실 지시·업무함 */
-  const hasTask=!!(m&&(m.hasTaskTab||Array.isArray(m.tasks)));
+  const hasTask=!!(m&&tasksOk(m));
   const tl=(m&&Array.isArray(m.tasks))?m.tasks:[];
   const op=tl.filter(t=>t.status!=="done").length, dn=tl.length-op;
   out.push({key:"tasks",n:"04",title:"대표실 지시·업무함",team:"대표실",
