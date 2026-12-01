@@ -1866,11 +1866,12 @@ async function toggleTask(id,checked){
 function askDeleteTask(id){
   const t=(MODEL&&Array.isArray(MODEL.tasks))?MODEL.tasks.filter(x=>x.id===id)[0]:null;
   if(!t)return;
-  openSheet("지시 삭제",
-    '<p class="muted">시트 <code>업무</code> 탭에서 이 지시를 지웁니다. 되돌릴 수 없어요.</p>'+
-    '<div class="tconfirm"><div class="tt">'+esc(t.title)+"</div>"+
+  const mt=meetingOf(t);
+  openSheet(mt?"안건 삭제":"지시 삭제",
+    '<p class="muted">시트 <code>업무</code> 탭에서 이 '+(mt?"안건":"지시")+'를 지웁니다. 되돌릴 수 없어요.</p>'+
+    '<div class="tconfirm"><div class="tt">'+esc(mt?mt.title:t.title)+"</div>"+
       (t.note?'<div class="tn">'+esc(t.note)+"</div>":"")+
-      '<div class="tm">'+teamChip(t.team)+(t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+"</div></div>"+
+      '<div class="tm">'+teamChip(taskVTeam(t))+(t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+"</div></div>"+
     '<div class="acts"><button class="btn danger" id="taskDelYes" type="button">삭제</button>'+
     '<button class="btn" id="taskDelNo" type="button">취소</button></div>');
   const yes=$("taskDelYes");
