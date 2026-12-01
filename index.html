@@ -30,7 +30,12 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-.wrap{max-width:880px;margin:0 auto;padding:18px 14px 40px}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 40px;display:flex;flex-direction:column}
+/* 모바일(≤1023px)은 지금과 같은 한 줄 순서 그대로 — 두 열 묶음은 display:contents 로 자리만 잡는다 */
+.col{display:contents}
+header{order:0}
+#sec-hero{order:1}#note{order:2}#sec-inbox{order:3}#sec-areas{order:4}#sec-ch{order:5}#sec-tasks{order:6}#sec-auto{order:7}
+footer{order:8}
 header{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 header .ht{min-width:0}
 .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--link);line-height:1.2}
@@ -393,6 +398,31 @@ footer .acts{justify-content:center;margin-top:4px}
 .skel{height:14px;border-radius:6px;background:var(--off-bg);margin:8px 0;animation:sk 1.2s ease-in-out infinite}
 @keyframes sk{0%,100%{opacity:.55}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
+/* ===== 데스크톱(≥1024px) 2열 상황실 ===== */
+@media (min-width:1024px){
+  .wrap{max-width:1360px;padding:20px 24px 40px;display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:20px;align-items:start}
+  header,#note,.col,footer{order:0}
+  header{grid-column:1/-1;margin-bottom:0}
+  #note{grid-column:1/-1}
+  #note:empty{display:none}
+  #note .note{margin-bottom:0}
+  .col{display:flex;flex-direction:column;min-width:0}
+  .col-main{grid-column:1}
+  .col-side{grid-column:2}
+  .col>:last-child{margin-bottom:0}
+  footer{grid-column:1/-1}
+  /* 오른쪽 열 폭(~540px) 안에서 좁아 보이지 않게 */
+  .col-side .tflit{flex-wrap:wrap;overflow-x:visible}
+  .col-side .auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col-side .auto-note{margin-top:8px}
+}
+@media (min-width:1024px) and (max-width:1259px){
+  .col-side .auto-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .col-main .staff{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
 </style>
 </head>
 <body>
@@ -409,6 +439,9 @@ footer .acts{justify-content:center;margin-top:4px}
     </div>
   </header>
 
+  <div id="note"></div>
+
+  <div class="col col-main">
   <section class="hero" id="sec-hero" aria-labelledby="heroTitle">
     <div class="hero-h">
       <div class="hero-ht">
@@ -427,13 +460,6 @@ footer .acts{justify-content:center;margin-top:4px}
     <div class="staff" id="staff" aria-label="부서별 실시간 브리핑"></div>
   </section>
 
-  <div id="note"></div>
-
-  <section class="sec" id="sec-inbox">
-    <div class="sec-h"><h2>① 확인할 것</h2><small id="inboxN"></small></div>
-    <div class="sec-b"><div id="inbox"><div class="skel"></div><div class="skel" style="width:70%"></div></div></div>
-  </section>
-
   <section class="sec" id="sec-areas">
     <div class="sec-h"><h2>② 업무별 현황</h2><small id="areasN"></small></div>
     <div class="areas" id="areas"><div class="skel" style="height:120px"></div><div class="skel" style="height:120px"></div></div>
@@ -442,6 +468,13 @@ footer .acts{justify-content:center;margin-top:4px}
   <section class="sec" id="sec-ch">
     <div class="sec-h"><h2>③ 채널별 수집 현황</h2><small id="chN"></small></div>
     <div class="sec-b" id="chans"></div>
+  </section>
+  </div><!-- /col-main -->
+
+  <div class="col col-side">
+  <section class="sec" id="sec-inbox">
+    <div class="sec-h"><h2>① 확인할 것</h2><small id="inboxN"></small></div>
+    <div class="sec-b"><div id="inbox"><div class="skel"></div><div class="skel" style="width:70%"></div></div></div>
   </section>
 
   <section class="sec sec-ceo" id="sec-tasks" aria-labelledby="taskHead">
@@ -487,6 +520,7 @@ footer .acts{justify-content:center;margin-top:4px}
       <div class="auto-note" id="autoNote"></div>
     </div>
   </section>
+  </div><!-- /col-side -->
 
   <footer>
     <div id="footInfo"></div>
