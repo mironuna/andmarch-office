@@ -1677,10 +1677,10 @@ function automationStages(m){
   /* 8. AI 회의실 */
   const meetN=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !!meetingOf(t)}).length;
   out.push({key:"meet",n:"08",title:"AI 회의실",team:"대표실",
-    status:hasTask?"done":"wait",progress:hasTask?1:(m?0.1:0),
+    status:!hasTask?"wait":(meetN?"done":"part"),progress:!hasTask?(m?0.1:0):(meetN?1:0.5),
     desc:hasTask?"대표님·삐끌·클로드·GPT 안건을 시트에 기록":"업무 탭 연결 후 회의실이 열립니다",
-    mini:hasTask?("안건 "+meetN+"건 · 업무함과 같은 `업무` 탭"):"새 Code.gs 배포만 남음",
-    next:hasTask?"안건 → 의견 → 결론을 한 줄씩 쌓기":"새 Code.gs를 배포하면 바로 연결",
+    mini:!hasTask?"새 Code.gs 배포만 남음":(meetN?("안건 "+meetN+"건 · 업무함과 같은 `업무` 탭"):"회의실은 열렸어요 · 안건 0건"),
+    next:!hasTask?"새 Code.gs를 배포하면 바로 연결":(meetN?"안건 → 의견 → 결론을 한 줄씩 쌓기":"첫 안건을 올려 보세요"),
     taskTitle:"AI 회의실 안건 정리",taskNote:""});
 
   /* 9. 발송·CS 자동화 */
