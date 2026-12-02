@@ -289,7 +289,7 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .hero-frame:not(.idle) .hero-live{opacity:1}
 .hero-live>i{position:absolute}
 .hero-live img{width:100%;height:100%;border:0;border-radius:0;background:none}
-.hero-actor{inset:0;display:block;transform-origin:var(--ox) var(--oy);
+.hero-actor{inset:0;display:block;--amp:1;transform-origin:var(--ox) var(--oy);
   -webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--ox) var(--oy),#000 44%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.3) 80%,rgba(0,0,0,0) 100%);
   mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--ox) var(--oy),#000 44%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.3) 80%,rgba(0,0,0,0) 100%)}
 .hero-actor.a-breath{animation:heroBreath var(--dur) cubic-bezier(.42,.03,.58,.97) var(--delay) infinite}
@@ -297,27 +297,28 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .hero-actor.a-mascot{animation:heroMascot var(--dur) cubic-bezier(.37,.02,.63,.98) var(--delay) infinite}
 .hero-actor.hot{animation-duration:calc(var(--dur) * .72)}
 .hero-live.paused>i{animation-play-state:paused}
+/* --amp: 화면이 작을수록 그림 속 캐릭터도 작아지므로 움직임 폭을 키워 눈에 보이게 맞춘다 */
 @keyframes heroBreath{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale3d(1,1,1)}
-  22%{transform:translate3d(.018%,-.115%,0) rotate(-.34deg) scale3d(1.001,1.01,1)}
-  46%{transform:translate3d(-.02%,.055%,0) rotate(.14deg) scale3d(.999,1.001,1)}
-  64%{transform:translate3d(.012%,-.14%,0) rotate(.4deg) scale3d(1.002,1.015,1)}
-  82%{transform:translate3d(-.014%,.04%,0) rotate(-.16deg) scale3d(1,1.003,1)}
+  22%{transform:translate3d(calc(.018% * var(--amp)),calc(-.115% * var(--amp)),0) rotate(calc(-.34deg * var(--amp))) scale3d(1,calc(1 + .01 * var(--amp)),1)}
+  46%{transform:translate3d(calc(-.02% * var(--amp)),calc(.055% * var(--amp)),0) rotate(calc(.14deg * var(--amp))) scale3d(1,calc(1 + .001 * var(--amp)),1)}
+  64%{transform:translate3d(calc(.012% * var(--amp)),calc(-.14% * var(--amp)),0) rotate(calc(.4deg * var(--amp))) scale3d(calc(1 + .002 * var(--amp)),calc(1 + .015 * var(--amp)),1)}
+  82%{transform:translate3d(calc(-.014% * var(--amp)),calc(.04% * var(--amp)),0) rotate(calc(-.16deg * var(--amp))) scale3d(1,calc(1 + .003 * var(--amp)),1)}
 }
 @keyframes heroType{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale3d(1,1,1)}
-  14%{transform:translate3d(.008%,-.085%,0) rotate(-.24deg) scale3d(1,1.008,1)}
-  28%{transform:translate3d(-.006%,.07%,0) rotate(.1deg) scale3d(1,1,1)}
-  42%{transform:translate3d(.014%,-.105%,0) rotate(.3deg) scale3d(1.002,1.013,1)}
-  58%{transform:translate3d(-.008%,.05%,0) rotate(-.12deg) scale3d(1,1.002,1)}
-  74%{transform:translate3d(.006%,-.07%,0) rotate(-.02deg) scale3d(1,1.006,1)}
-  88%{transform:translate3d(-.004%,.03%,0) rotate(.08deg) scale3d(1,1,1)}
+  14%{transform:translate3d(calc(.008% * var(--amp)),calc(-.085% * var(--amp)),0) rotate(calc(-.24deg * var(--amp))) scale3d(1,calc(1 + .008 * var(--amp)),1)}
+  28%{transform:translate3d(calc(-.006% * var(--amp)),calc(.07% * var(--amp)),0) rotate(calc(.1deg * var(--amp))) scale3d(1,1,1)}
+  42%{transform:translate3d(calc(.014% * var(--amp)),calc(-.105% * var(--amp)),0) rotate(calc(.3deg * var(--amp))) scale3d(calc(1 + .002 * var(--amp)),calc(1 + .013 * var(--amp)),1)}
+  58%{transform:translate3d(calc(-.008% * var(--amp)),calc(.05% * var(--amp)),0) rotate(calc(-.12deg * var(--amp))) scale3d(1,calc(1 + .002 * var(--amp)),1)}
+  74%{transform:translate3d(calc(.006% * var(--amp)),calc(-.07% * var(--amp)),0) rotate(calc(-.02deg * var(--amp))) scale3d(1,calc(1 + .006 * var(--amp)),1)}
+  88%{transform:translate3d(calc(-.004% * var(--amp)),calc(.03% * var(--amp)),0) rotate(calc(.08deg * var(--amp))) scale3d(1,1,1)}
 }
 @keyframes heroMascot{
   0%,100%{transform:translate3d(0,0,0) scale3d(1,1,1)}
-  35%{transform:translate3d(0,-.09%,0) scale3d(.996,1.016,1)}
-  60%{transform:translate3d(0,.04%,0) scale3d(1.003,.998,1)}
-  80%{transform:translate3d(0,-.04%,0) scale3d(.999,1.007,1)}
+  35%{transform:translate3d(0,calc(-.09% * var(--amp)),0) scale3d(calc(1 - .004 * var(--amp)),calc(1 + .016 * var(--amp)),1)}
+  60%{transform:translate3d(0,calc(.04% * var(--amp)),0) scale3d(calc(1 + .003 * var(--amp)),calc(1 - .002 * var(--amp)),1)}
+  80%{transform:translate3d(0,calc(-.04% * var(--amp)),0) scale3d(calc(1 - .001 * var(--amp)),calc(1 + .007 * var(--amp)),1)}
 }
 .hero-glow{display:block;left:var(--gx);top:var(--gy);width:var(--gw);height:var(--gh);transform:translate(-50%,-50%);
   border-radius:50%;mix-blend-mode:screen;opacity:.46;
@@ -336,8 +337,12 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 @media (prefers-color-scheme:dark){
   .hero-bubble{background:rgba(26,36,50,.86);border-color:rgba(255,255,255,.16);box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
 }
+@media (max-width:1023px){
+  .hero-actor{--amp:1.7}
+}
 @media (max-width:600px){
   .hero-live>i.hero-bubble{display:none}
+  .hero-actor{--amp:2.7}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-live{display:none}
