@@ -31,17 +31,37 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:880px;margin:0 auto;padding:18px 14px 40px;display:flex;flex-direction:column}
-/* 모바일(≤1023px)은 지금과 같은 한 줄 순서 그대로 — 두 열 묶음은 display:contents 로 자리만 잡는다 */
+/* 모바일(≤1023px)은 한 줄 순서 — 두 열 묶음은 display:contents 로 자리만 잡는다.
+   탭마다 보이는 구역이 다르므로 순서도 탭별로 잡는다 (숨긴 섹션은 순서와 무관) */
 .col{display:contents}
 header{order:0}
 .scope{order:1}
 #note{order:2}
-.zone-and>.zone-h{order:3}
-#sec-hero{order:4}#sec-inbox{order:5}#sec-areas{order:6}#sec-ch{order:7}#sec-tasks{order:8}
-.zone-mkt>.zone-h{order:9}#sec-market{order:10}
-.zone-chat>.zone-h{order:11}#sec-meet{order:12}
-#sec-auto{order:13}
-footer{order:14}
+footer{order:99}
+@media (max-width:1023px){
+body[data-scope="all"] #zoneSumH{order:3}
+body[data-scope="all"] #sec-hero{order:4}
+body[data-scope="all"] #zoneMidH{order:5}
+body[data-scope="all"] #sec-inbox{order:6}
+body[data-scope="all"] #sec-tasks{order:7}
+body[data-scope="all"] #sec-auto{order:8}
+body[data-scope="all"] #zone-chat>.zone-h{order:9}
+body[data-scope="all"] #sec-meet{order:10}
+body[data-scope="andmarch"] #zoneSumH{order:3}
+body[data-scope="andmarch"] #sec-hero{order:4}
+body[data-scope="andmarch"] #sec-inbox{order:5}
+body[data-scope="andmarch"] #sec-areas{order:6}
+body[data-scope="andmarch"] #sec-ch{order:7}
+body[data-scope="andmarch"] #sec-tasks{order:8}
+body[data-scope="andmarch"] #sec-auto{order:9}
+body[data-scope="market"] #zone-market>.zone-h{order:3}
+body[data-scope="market"] #sec-market{order:4}
+body[data-scope="market"] #sec-tasks{order:5}
+body[data-scope="market"] #sec-auto{order:6}
+body[data-scope="chat"] #zone-chat>.zone-h{order:3}
+body[data-scope="chat"] #sec-meet{order:4}
+body[data-scope="chat"] #sec-auto{order:5}
+}
 header{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 header .ht{min-width:0}
 .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--link);line-height:1.2}
@@ -163,8 +183,26 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .hero-frame{position:relative;line-height:0}
 .hero-fig img{display:block;width:100%;height:auto;border-radius:10px;background:#E9EDF3;border:1px solid var(--line);transition:opacity .3s ease}
 @media (prefers-color-scheme:dark){.hero-fig img{filter:brightness(.94) saturate(.96)}}
-.staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 16px;align-items:stretch}
-@media (max-width:720px){.staff{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+/* 6개 구역 카드 — 앤드마치 4팀과 마치마켓·AI 회의실 2개를 소그룹으로 나눠 보여 준다 */
+.staff{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;padding:14px 16px 16px;align-items:stretch}
+.sgrp{display:flex;flex-direction:column;gap:7px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 9px 9px;background:rgba(30,58,95,.035)}
+.sgrp.g-mkt{background:linear-gradient(100deg,rgba(15,118,110,.065),rgba(79,70,229,.065))}
+.sgrp-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--link)}
+.sgrp.g-mkt .sgrp-h{color:#0F766E}
+.sgrp-h .sg-k{font-size:11.5px;flex:none}
+.sgrp-h .sg-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgrp-h .sg-n{margin-left:auto;font-size:10px;font-weight:800;padding:0 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink3);line-height:1.7}
+.sgrp-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sgrp.g-mkt .sgrp-b{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1023px){
+  .staff{grid-template-columns:minmax(0,1fr);gap:9px}
+  .sgrp-b{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-color-scheme:dark){
+  .sgrp{background:rgba(125,178,245,.05)}
+  .sgrp.g-mkt{background:linear-gradient(100deg,rgba(45,212,191,.07),rgba(165,180,252,.07))}
+  .sgrp.g-mkt .sgrp-h{color:#5EEAD4}
+}
 .dept{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px 12px;cursor:pointer;min-width:0;box-shadow:inset 2px 0 0 var(--st);transition:border-color .15s,box-shadow .15s,transform .15s}
 .dept:hover{border-color:var(--link);box-shadow:inset 2px 0 0 var(--st),0 6px 18px -10px rgba(var(--shadow),.28);transform:translateY(-1px)}
 .dept:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -442,9 +480,12 @@ footer .acts{justify-content:center;margin-top:4px}
 .zone-h .zh-n{margin-left:auto;font-size:11px;font-weight:700;color:var(--zc);background:var(--zb);padding:2px 8px;border-radius:999px;white-space:nowrap}
 .zone-mkt>.zone-h{--zc:#0F766E;--zb:rgba(15,118,110,.10)}
 .zone-chat>.zone-h{--zc:#4F46E5;--zb:rgba(79,70,229,.10)}
+.zone-h-mid{--zc:#334155;--zb:rgba(51,65,85,.07)}
+.zone-h-mid .zh-k{font-size:11px}
 @media (prefers-color-scheme:dark){
   .zone-mkt>.zone-h{--zc:#2DD4BF;--zb:rgba(45,212,191,.10)}
   .zone-chat>.zone-h{--zc:#A5B4FC;--zb:rgba(165,180,252,.12)}
+  .zone-h-mid{--zc:#A9B7CC;--zb:rgba(169,183,204,.10)}
 }
 @media (max-width:1023px){.zone-h{margin:0 0 10px}}
 @media (max-width:480px){.zone-h .zh-sub{display:none}.zone-h .zh-n{margin-left:auto}}
@@ -536,19 +577,31 @@ footer .acts{justify-content:center;margin-top:4px}
 @media (min-width:1024px){
   .wrap{max-width:1360px;padding:20px 24px 40px;display:grid;
     grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
-  header,#note,.scope,.col,.zone-h,#sec-hero,#sec-areas,#sec-ch,#sec-inbox,#sec-tasks,#sec-auto,#sec-market,#sec-meet,footer{order:0}
+  header,#note,.scope,.col,.zone-h,#sec-hero,#sec-areas,#sec-ch,#sec-inbox,#sec-tasks,#sec-auto,#sec-market,#sec-meet{order:0}
+  footer{order:99}
   header{margin-bottom:0}
   #note:empty{display:none}
   #note .note{margin-bottom:0}
   .scope{margin-bottom:0}
   .zone-and{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:20px;align-items:start}
   .zone-and>.zone-h{order:0;grid-column:1/-1;margin:0}
+  #sec-hero{order:0;grid-column:1/-1;margin:0}
+  #zoneMidH{order:0;grid-column:1/-1;margin:0}
   .zone-mkt>.zone-h,.zone-chat>.zone-h{order:0}
   .zone-mkt,.zone-chat{display:block}
+  /* 마치마켓 탭: 본부 현황을 먼저, 그 아래에 지시·자동화 */
+  body[data-scope="market"] #zone-market{order:0}
+  body[data-scope="market"] #zone-and{order:1}
   .zone-h{margin:0 0 10px}
   .col{display:flex;flex-direction:column;min-width:0}
   .col-main{grid-column:1}
   .col-side{grid-column:2}
+  /* 전체 본부: 두 열 묶음을 풀고 확인할 것 · 지시를 나란히, 자동화는 전체 폭 */
+  body[data-scope="all"] .zone-and .col{display:contents}
+  body[data-scope="all"] #sec-inbox{grid-column:1}
+  body[data-scope="all"] #sec-tasks{grid-column:2}
+  body[data-scope="all"] #sec-auto{grid-column:1/-1}
+  body[data-scope="all"] .auto-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .col>:last-child{margin-bottom:0}
   /* 오른쪽 열 폭(~540px) 안에서 좁아 보이지 않게 */
   .col-side .tflit{flex-wrap:wrap;overflow-x:visible}
@@ -572,11 +625,13 @@ footer .acts{justify-content:center;margin-top:4px}
   .col-side .auto-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:1024px) and (max-width:1279px){
-  .col-main .staff{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #sec-hero .staff{grid-template-columns:minmax(0,1fr);gap:9px}
+  #sec-hero .sgrp-b{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #sec-hero .g-mkt .sgrp-b{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
-<body>
+<body data-scope="all">
 <div class="wrap">
   <header>
     <div class="ht">
@@ -599,15 +654,14 @@ footer .acts{justify-content:center;margin-top:4px}
 
   <div id="note"></div>
 
-  <section class="zone zone-and" id="zone-and" aria-label="앤드마치 본부">
-  <div class="zone-h" data-tabs="all andmarch">
-    <span class="zh-k" aria-hidden="true">🛍️</span>
-    <h2>앤드마치 본부</h2>
-    <span class="zh-sub">물류·주문 · 발주·MD · 재고관리 · 매출·재무</span>
+  <section class="zone zone-and" id="zone-and" aria-label="전사 상황실">
+  <div class="zone-h zone-h-sum" id="zoneSumH" data-tabs="all andmarch">
+    <span class="zh-k" id="zoneAndK" aria-hidden="true">🛍️</span>
+    <h2 id="zoneAndT">앤드마치 본부</h2>
+    <span class="zh-sub" id="zoneAndS">물류·주문 · 발주·MD · 재고관리 · 매출·재무</span>
     <span class="zh-n" id="zoneAndN">–</span>
   </div>
 
-  <div class="col col-main">
   <section class="hero" id="sec-hero" data-tabs="all andmarch" aria-labelledby="heroTitle">
     <div class="hero-h">
       <div class="hero-ht">
@@ -626,17 +680,25 @@ footer .acts{justify-content:center;margin-top:4px}
     <div class="staff" id="staff" aria-label="부서별 실시간 브리핑"></div>
   </section>
 
+  <div class="zone-h zone-h-mid" id="zoneMidH" data-tabs="all" aria-label="보고 · 지시 · 전체 자동화">
+    <span class="zh-k" aria-hidden="true">📋</span>
+    <h2>보고 · 지시 · 전체 자동화</h2>
+    <span class="zh-sub">확인할 것 · 대표님 지시 · 9단계 자동화</span>
+    <span class="zh-n" id="zoneMidN">–</span>
+  </div>
+
+  <div class="col col-main">
   <section class="sec" id="sec-inbox" data-tabs="all andmarch">
     <div class="sec-h"><h2>① 확인할 것</h2><small id="inboxN"></small></div>
     <div class="sec-b"><div id="inbox"><div class="skel"></div><div class="skel" style="width:70%"></div></div></div>
   </section>
 
-  <section class="sec" id="sec-areas" data-tabs="all andmarch">
+  <section class="sec" id="sec-areas" data-tabs="andmarch">
     <div class="sec-h"><h2>② 업무별 현황</h2><small id="areasN"></small></div>
     <div class="areas" id="areas"><div class="skel" style="height:120px"></div><div class="skel" style="height:120px"></div></div>
   </section>
 
-  <section class="sec" id="sec-ch" data-tabs="all andmarch">
+  <section class="sec" id="sec-ch" data-tabs="andmarch">
     <div class="sec-h"><h2>③ 채널별 수집 현황</h2><small id="chN"></small></div>
     <div class="sec-b" id="chans"></div>
   </section>
@@ -675,7 +737,7 @@ footer .acts{justify-content:center;margin-top:4px}
     </div>
   </section>
 
-  <section class="sec sec-auto" id="sec-auto" data-tabs="all andmarch market chat" aria-labelledby="autoHead">
+  <section class="sec sec-auto" id="sec-auto" data-tabs="all andmarch market" aria-labelledby="autoHead">
     <div class="sec-h">
       <div class="ceo-ht"><h2 id="autoHead">⑤ 전체 자동화 현황</h2><span class="ceo-badge auto-badge">AUTOMATION ROADMAP</span></div>
       <small id="autoN"></small>
@@ -689,7 +751,7 @@ footer .acts{justify-content:center;margin-top:4px}
   </div><!-- /col-side -->
   </section><!-- /zone-and -->
 
-  <section class="zone zone-mkt" id="zone-market" data-tabs="all market" aria-label="마치마켓 본부">
+  <section class="zone zone-mkt" id="zone-market" data-tabs="market" aria-label="마치마켓 본부">
   <div class="zone-h">
     <span class="zh-k" aria-hidden="true">📈</span>
     <h2>마치마켓 본부</h2>
@@ -1497,10 +1559,18 @@ function staffCardHtml(it){
   return '<button type="button" class="'+cls+'"'+attr+' aria-label="'+escAttr(aria)+'">'+head+num+mid+foot+"</button>";
 }
 
+function staffGroupHtml(cls,k,label,list){
+  return '<div class="sgrp '+cls+'"><div class="sgrp-h"><span class="sg-k" aria-hidden="true">'+esc(k)+"</span>"+
+    '<span class="sg-t">'+esc(label)+'</span><span class="sg-n">'+list.length+"</span></div>"+
+    '<div class="sgrp-b">'+list.map(staffCardHtml).join("")+"</div></div>";
+}
+
 function renderStaff(){
   const box=$("staff"), live=$("heroLive"), lt=$("heroLiveTxt");
   if(!box)return;
-  box.innerHTML=staffItems(MODEL).map(staffCardHtml).join("");
+  const items=staffItems(MODEL);
+  box.innerHTML=staffGroupHtml("g-and","🛍️","앤드마치 팀",items.slice(0,4))+
+    staffGroupHtml("g-mkt","📈","마치마켓 · AI 회의실",items.slice(4));
   if(live&&lt){
     let cls="off", txt="연결 전";
     if(MODEL&&LASTERR){cls="off";txt="지난 데이터"}
@@ -1539,6 +1609,20 @@ const VTEAM_MARKET="투자·매매";
 const VTEAM_CHAT="AI 회의실";
 const MARKET_PREFIX="[마치마켓]";
 function taskTeamsAll(){return taskTeams().concat([VTEAM_MARKET])}
+/** 탭별 업무함 부서 — 마치마켓 탭은 투자·매매만, 앤드마치 탭은 앤드마치 부서만 */
+function teamsForScope(){
+  if(SCOPE==="market")return [VTEAM_MARKET];
+  if(SCOPE==="andmarch")return taskTeams();
+  return taskTeamsAll();
+}
+/** 탭별 업무함 목록 — 회의 안건은 빼고, 탭에 맞는 부서 지시만 */
+function scopedTasks(){
+  const list=taskList();
+  if(!list)return null;
+  if(SCOPE==="market")return list.filter(function(t){return taskVTeam(t)===VTEAM_MARKET});
+  if(SCOPE==="andmarch")return list.filter(function(t){return taskVTeam(t)!==VTEAM_MARKET});
+  return list;
+}
 /** 화면에 보일 부서 — 마치마켓 접두사는 투자·매매, 회의 안건은 AI 회의실 */
 function taskVTeam(t){
   if(!t)return "";
@@ -1602,10 +1686,11 @@ function taskGroup(label,list){
 
 function renderTaskTeams(){
   const sel=$("taskTeam");if(!sel)return;
-  const teams=taskTeamsAll();
+  const teams=teamsForScope();
   const cur=sel.value;
   sel.innerHTML=teams.map(t=>'<option value="'+escAttr(t)+'">'+esc(t)+"</option>").join("");
   if(cur&&teams.indexOf(cur)>=0)sel.value=cur;
+  else if(teams.length)sel.value=teams[0];
   const box=$("taskTeamPills");
   if(box){
     box.innerHTML=teams.map((t,i)=>'<button type="button" class="tpill tt-'+teamIdx(t)+'" data-tteam="'+escAttr(t)+
@@ -1622,7 +1707,9 @@ function syncTeamPills(){
 
 function renderTaskFilter(){
   const box=$("taskFilter");if(!box)return;
-  const items=[["","전체"]].concat(taskTeamsAll().map(t=>[t,t]));
+  const teams=teamsForScope();
+  if(TASK_FILTER&&teams.indexOf(TASK_FILTER)<0)TASK_FILTER="";
+  const items=[["","전체"]].concat(teams.map(t=>[t,t]));
   box.innerHTML=items.map(p=>'<button type="button" class="tfl'+((p[0]===TASK_FILTER)?" on":"")+'" data-tfilter="'+escAttr(p[0])+'" aria-pressed="'+((p[0]===TASK_FILTER)?"true":"false")+'">'+esc(p[1])+"</button>").join("");
 }
 
@@ -1648,7 +1735,7 @@ function taskList(){
 function renderTasks(){
   const box=$("taskLists"), cnt=$("taskN"), notice=$("taskNotice");
   if(!box||!notice)return;
-  const list=taskList();
+  const list=scopedTasks();
   const ok=!!list, hasCfg=!!CFG, busy=TASKS_BUSY;
   renderTaskTeams();
   renderTaskFilter();
@@ -1675,7 +1762,8 @@ function renderTasks(){
   const open=list.filter(t=>t.status!=="done").sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
   const done=list.filter(t=>t.status==="done").sort((a,b)=>String(b.done_at||b.created_at).localeCompare(String(a.done_at||a.created_at)));
   cnt.innerHTML='<span class="cc cc-open">진행 '+open.length+'</span><span class="cc cc-done">완료 '+done.length+'</span>';
-  if(!list.length){box.innerHTML=emptyTasks("아직 지시가 없어요","위에서 부서를 고르고 첫 지시를 남겨 보세요. 빠른 지시 칩으로 바로 시작할 수도 있어요.");return}
+  if(!list.length){box.innerHTML=emptyTasks(SCOPE==="market"?"마치마켓 지시가 없어요":"아직 지시가 없어요",
+    SCOPE==="market"?"위에서 마치마켓(투자·매매) 부서로 첫 지시를 남겨 보세요.":"위에서 부서를 고르고 첫 지시를 남겨 보세요. 빠른 지시 칩으로 바로 시작할 수도 있어요.");return}
   const pick=arr=>TASK_FILTER?arr.filter(t=>taskVTeam(t)===TASK_FILTER):arr;
   const html=taskGroup("진행 중",pick(open))+taskGroup("완료",pick(done));
   box.innerHTML=html||emptyTasks("이 부서에 해당하는 지시가 없어요","다른 부서 필터를 눌러 보거나, 위에서 이 부서로 새 지시를 남겨 보세요.");
@@ -1738,7 +1826,10 @@ function automationStages(m){
 
   /* 4. 대표실 지시·업무함 */
   const hasTask=!!(m&&tasksOk(m));
-  const tl=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !meetingOf(t)});
+  const tlAll=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !meetingOf(t)});
+  /* 업무함 단계 수는 지금 탭의 업무함과 맞춘다 (마치마켓 탭이면 투자·매매 지시만) */
+  const tl=SCOPE==="market"?tlAll.filter(function(t){return taskVTeam(t)===VTEAM_MARKET}):
+    (SCOPE==="andmarch"?tlAll.filter(function(t){return taskVTeam(t)!==VTEAM_MARKET}):tlAll);
   const op=tl.filter(t=>t.status!=="done").length, dn=tl.length-op;
   out.push({key:"tasks",n:"04",title:"대표실 지시·업무함",team:"대표실",
     status:hasTask?"done":"wait",progress:hasTask?1:(m?0.1:0),
@@ -1837,23 +1928,39 @@ function autoCard(s,i){
     '<div class="ac-bar" aria-hidden="true"><i style="width:'+p+'%"></i></div>'+
     (s.mini?'<div class="ac-mini">'+esc(s.mini)+"</div>":"")+
     '<div class="ac-next"><span>다음</span><span>'+esc(s.next)+"</span></div>"+
-    '<button class="ac-btn" type="button" data-auto-task="'+i+'">이 항목 지시하기 →</button></article>';
+    '<button class="ac-btn" type="button" data-auto-task="'+escAttr(s.key)+'">이 항목 지시하기 →</button></article>';
+}
+
+/* 탭별 자동화 항목 — 앤드마치 5단계 / 마치마켓 3단계 / AI 회의실 1단계 */
+const AUTO_SCOPE={andmarch:["orders","stock","sales","tasks","cs"],market:["scan","paper","grid"],chat:["meet"]};
+const AUTO_LABEL={all:"전체 자동화",andmarch:"앤드마치 자동화",market:"마치마켓 자동화",chat:"AI 회의실 자동화"};
+function automationFor(scope){
+  const all=automationStages(MODEL);
+  const keys=scope==="all"?null:AUTO_SCOPE[scope];
+  return all.filter(function(s){return !keys||keys.indexOf(s.key)>=0})
+    .map(function(s,i){return Object.assign({},s,{n:String(i+1).padStart(2,"0")})});
 }
 
 function renderAutomation(){
   const sum=$("autoSummary"), grid=$("autoStages"), cnt=$("autoN"), note=$("autoNote");
   if(!sum||!grid)return;
-  const stages=automationStages(MODEL);
+  const stages=automationFor(SCOPE);
   const pct=automationScore(stages);
   const cDone=stages.filter(s=>s.status==="done").length;
   const cPart=stages.filter(s=>s.status==="part").length;
   const cWait=stages.filter(s=>s.status==="wait").length;
+  const label=AUTO_LABEL[SCOPE]||AUTO_LABEL.all;
   if(cnt)cnt.innerHTML='<span class="cc cc-done">'+cDone+'단계 완료</span>'+(cPart?'<span class="cc cc-part">'+cPart+'단계 진행 중</span>':'');
-  sum.innerHTML='<div class="as-p"><b>'+pct+'<i>%</i></b><span>'+(MODEL?(pct>=100?"전체 자동화 완료":"전체 자동화"):"시트 연결 전")+'</span></div>'+
-    '<div class="as-main"><div class="as-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="전체 자동화 진행률"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="as-meta"><span class="as-chip c-done"><i></i>완료 '+cDone+'</span><span class="as-chip c-part"><i></i>부분 자동 '+cPart+'</span><span class="as-chip c-wait"><i></i>예정 '+cWait+'</span><span>9단계 로드맵 · 실제 시트·마치마켓 상태로 계산</span></div></div>';
+  sum.innerHTML='<div class="as-p"><b>'+pct+'<i>%</i></b><span>'+(MODEL?(pct>=100?label+" 완료":label):"시트 연결 전")+'</span></div>'+
+    '<div class="as-main"><div class="as-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="'+escAttr(label+" 진행률")+'"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="as-meta"><span class="as-chip c-done"><i></i>완료 '+cDone+'</span><span class="as-chip c-part"><i></i>부분 자동 '+cPart+'</span><span class="as-chip c-wait"><i></i>예정 '+cWait+'</span><span>'+stages.length+'단계 로드맵 · 실제 시트·마치마켓 상태로 계산</span></div></div>';
   grid.innerHTML=stages.map(autoCard).join("");
-  if(note)note.innerHTML="달성률은 앤드마치 4단계(주문 수집·재고 감지·매출 정산·업무함)와 마치마켓 3단계(서버 스캔·모의매매·그리드), AI 회의실, 발송·CS까지 <b>9단계</b>에 가중치를 두고 계산해요. 시트와 마치마켓 상태가 바뀌면 새로고침할 때마다 숫자도 바뀝니다.";
+  if(note)note.innerHTML={
+    all:"달성률은 앤드마치 4단계(주문 수집·재고 감지·매출 정산·업무함)와 마치마켓 3단계(서버 스캔·모의매매·그리드), AI 회의실, 발송·CS까지 <b>9단계</b>에 가중치를 두고 계산해요. 시트와 마치마켓 상태가 바뀌면 새로고침할 때마다 숫자도 바뀝니다.",
+    andmarch:"앤드마치 <b>5단계</b>(주문 수집·재고 감지·매출 정산·업무함·발송·CS)만 보고 있어요. 마치마켓 3단계는 <b>📈 마치마켓</b> 탭에서 따로 봅니다.",
+    market:"마치마켓 <b>3단계</b>(서버 스캔·모의매매·업비트 그리드)만 보고 있어요. 앤드마치 5단계는 <b>🛍️ 앤드마치</b> 탭에서 따로 봅니다.",
+    chat:"AI 회의실 <b>1단계</b>(안건 기록·의견 축적)만 보고 있어요. 나머지 자동화는 전체 본부나 각 탭에서 봅니다."
+  }[SCOPE]||"";
 }
 
 /* 부서 필 · 빠른 지시 · 자동화 카드 → 지시란 연결 */
@@ -1874,9 +1981,9 @@ function applyQuick(btn){
   try{titleEl.focus({preventScroll:true});titleEl.setSelectionRange(titleEl.value.length,titleEl.value.length)}catch(e){}
 }
 
-function useAutomationTask(idx){
-  const stages=automationStages(MODEL);
-  const st=stages[Number(idx)];
+function useAutomationTask(key){
+  const stages=automationFor(SCOPE);
+  const st=stages.filter(function(x){return x.key===key})[0];
   if(!st)return;
   const teamEl=$("taskTeam"), titleEl=$("taskTitle"), noteEl=$("taskNote");
   if(teamEl&&Array.prototype.some.call(teamEl.options,o=>o.value===st.team)){teamEl.value=st.team;syncTeamPills()}
@@ -2026,6 +2133,17 @@ async function doDeleteTask(id){
 const SCOPE_KEY="andmarch.office.scope.v1";
 const SCOPES=["all","andmarch","market","chat"];
 let SCOPE="all";
+/* 탭별 구역 헤더·섹션 제목 — 같은 화면을 탭에 맞는 이름으로 보여 준다 */
+const SCOPE_UI={
+  all:{k:"🏢",t:"전사 직원 · 요약 현황",s:"앤드마치 4팀 · 마치마켓 · AI 회의실 — 6개 구역 실시간 브리핑 · 카드를 누르면 이동",
+    task:"④ 대표님 지시 · 업무함",auto:"⑤ 전체 자동화 현황"},
+  andmarch:{k:"🛍️",t:"앤드마치 본부",s:"물류·주문 · 발주·MD · 재고관리 · 매출·재무",
+    task:"④ 앤드마치 지시 · 업무함",auto:"⑤ 앤드마치 자동화 현황"},
+  market:{k:"📈",t:"마치마켓 본부",s:"조건 충족 스캔 · 모의매매 · 업비트 그리드",
+    task:"④ 마치마켓 지시 · 업무함",auto:"⑤ 마치마켓 자동화 현황"},
+  chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 클로드 · GPT",
+    task:"④ 대표님 지시 · 업무함",auto:"⑤ AI 회의실 자동화"}
+};
 
 function readScope(){
   let v="";
@@ -2042,9 +2160,22 @@ function setScope(v,opts){
     try{history.replaceState(null,"",location.pathname+location.search+(v==="all"?"":"#"+v))}catch(e){}
   }
   applyScope();
+  renderTasks();renderAutomation();renderScopeCounts();
   if(v==="market"&&!MARCH_JSON&&!MARCH_LOADING)fetchMarch();
 }
+function syncScopeUI(){
+  const m=SCOPE_UI[SCOPE]||SCOPE_UI.all;
+  try{document.body.setAttribute("data-scope",SCOPE)}catch(e){}
+  const set=function(id,txt){const el=$(id);if(el)el.textContent=txt};
+  set("zoneAndK",m.k);set("zoneAndT",m.t);set("zoneAndS",m.s);
+  set("taskHead",m.task);set("autoHead",m.auto);
+  const sum=$("zoneSumH");
+  if(sum)sum.setAttribute("aria-label",m.t);
+  const fast=$("taskQuick");
+  if(fast)fast.style.display=SCOPE==="market"?"none":"";
+}
 function applyScope(){
+  syncScopeUI();
   const secs=document.querySelectorAll("[data-tabs]");
   Array.prototype.forEach.call(secs,function(el){
     const list=String(el.getAttribute("data-tabs")||"").split(/\s+/);
@@ -2079,12 +2210,19 @@ function renderScopeCounts(){
   set("zoneAndN",MODEL?("미발송 "+MODEL.calc.unshipped+" · 확인 "+inboxItems(MODEL).length):"–");
   set("zoneMktN",q===null?"데이터 없음":("조건 충족 "+q+"종"));
   set("zoneChatN",openN===null?"데이터 없음":("안건 "+items.length+"건"));
+  const openTaskN=(MODEL&&Array.isArray(MODEL.tasks))?MODEL.tasks.filter(function(t){return !meetingOf(t)&&t.status!=="done"}).length:null;
+  set("zoneMidN",MODEL?("확인 "+inboxItems(MODEL).length+" · 진행 "+openTaskN+" · 자동화 "+automationScore(automationFor("all"))+"%"):"–");
   if($("staff"))renderStaff();
 }
 /** 카드·핀에서 구역으로 이동 — 전체 본부면 그 구역으로 스크롤, 다른 탭이면 탭을 바꾼다 */
 function goZone(v){
   if(v!=="market"&&v!=="chat"&&v!=="andmarch")v="all";
-  if(SCOPE!=="all"&&SCOPE!==v)setScope(v);
+  /* 그 구역이 지금 탭에 없으면 그 구역의 탭으로 바꾼다 (전체 본부에는 마치마켓 상세가 없다) */
+  if(v!=="all"&&SCOPE!==v){
+    if(v==="market")setScope("market");
+    else if(v==="chat"&&SCOPE!=="all")setScope("chat");
+    else if(v==="andmarch"&&SCOPE!=="all")setScope("andmarch");
+  }
   const el=$(v==="market"?"zone-market":v==="chat"?"zone-chat":"zone-and");
   if(!el)return;
   const bar=document.querySelector(".scope");
@@ -2706,7 +2844,7 @@ document.addEventListener("click",e=>{
   if(tq){e.preventDefault();applyQuick(tq);return}
   const at=e.target.closest("[data-auto-task]");
   if(at){e.preventDefault();useAutomationTask(at.getAttribute("data-auto-task"));return}
-  const sc=e.target.closest("[data-scope]");
+  const sc=e.target.closest("#scopeBar [data-scope]");
   if(sc){e.preventDefault();setScope(sc.getAttribute("data-scope"));return}
   const gz=e.target.closest("[data-goscope]");
   if(gz){e.preventDefault();goZone(gz.getAttribute("data-goscope"));return}
