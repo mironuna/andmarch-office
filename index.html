@@ -2173,6 +2173,8 @@ function syncScopeUI(){
   if(sum)sum.setAttribute("aria-label",m.t);
   const fast=$("taskQuick");
   if(fast)fast.style.display=SCOPE==="market"?"none":"";
+  const ti=$("taskTitle");
+  if(ti)ti.placeholder=SCOPE==="market"?"지시 내용 (예: 그리드 B 판통 기준 확인)":"지시 내용 (예: 겨울 니트 재고 실사)";
 }
 function applyScope(){
   syncScopeUI();
