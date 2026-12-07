@@ -431,13 +431,15 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .tlist{display:flex;flex-direction:column;gap:7px}
 .titem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);transition:border-color .15s,box-shadow .15s}
 .titem:hover{border-color:rgba(30,58,95,.28);box-shadow:0 6px 18px -16px rgba(30,58,95,.7)}
-.tmain{min-width:0}
+.tmain{min-width:0;cursor:pointer}
 .tick{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid #CBD5E1;border-radius:50%;background:var(--card);cursor:pointer;flex:none;position:relative;transition:border-color .15s,background .15s,box-shadow .15s}
 .tick:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .tick:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .tick:checked{border-color:transparent;background-color:#0F7A63;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.3 4.3L19 6.8' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,#0E7C66,#1E3A5F);background-size:13px 13px,cover;background-position:center,center;background-repeat:no-repeat}
 .tt{font-weight:600;font-size:13.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-.tn{color:var(--ink2);font-size:12.5px;margin-top:3px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tn{color:var(--ink2);font-size:12.5px;margin-top:3px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.titem.expanded .tn{display:block;-webkit-line-clamp:unset;overflow:visible}
+#taskLists{max-height:460px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 .tm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink3);font-size:11px;margin-top:6px}
 .tm .tm-d{white-space:nowrap}
 .tchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:1px 8px 1px 6px;border-radius:999px;background:var(--cb,rgba(100,116,139,.13));color:var(--c,#475569);white-space:nowrap;line-height:1.6}
@@ -742,6 +744,9 @@ footer .acts{justify-content:center;margin-top:4px}
   #sec-hero .sgrp-b{grid-template-columns:repeat(4,minmax(0,1fr))}
   #sec-hero .g-mkt .sgrp-b{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (min-width:1280px){
+  .wrap{max-width:min(1660px,95vw);padding:22px 28px 44px}
+}
 /* ===== 📊 주간보고 (weekly) — A4 보고서 느낌 ===== */
 #zone-week>.zone-h{--zc:#1E3A5F;--zb:rgba(30,58,95,.08)}
 .sec-week>.sec-h{background:linear-gradient(180deg,rgba(20,36,61,.07),rgba(20,36,61,0));padding:13px 14px}
@@ -1037,7 +1042,7 @@ footer .acts{justify-content:center;margin-top:4px}
     <div id="footInfo"></div>
     <div class="acts">
       <a class="btn" id="lnkSheet" href="#" target="_blank" rel="noopener">시트 열기</a>
-      <a class="btn" id="lnkDash" href="#" target="_blank" rel="noopener">판매 대시보드(웹앱)</a>
+      <a class="btn" id="lnkDash" href="#" target="_blank" rel="noopener">판매 대시보드</a>
     </div>
   </footer>
 </div>
@@ -1208,7 +1213,7 @@ const CORE=(function(){
 const SHEET_ID="1wVcD_Hf4Kk-dnjysbvCADpYWCf6iLOuOw20ITNz9ZGg";
 const LINKS={
   sheet:"https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit#gid=90699505",
-  webapp:"https://andmarch-app-production.up.railway.app/dash"
+  webapp:"https://script.google.com/macros/s/AKfycbyyZgLgltQGULRsbbuErJxW1Qe73VuB-jbil-ASGDyqAxDKAnhJdDCEMeYPwTU-NG3jHQ/exec"
 };
 const TABS=[["쿠팡주문","쿠팡"],["스마트스토어주문","스마트스토어"],["지그재그주문","지그재그"],["에이블리주문","에이블리"]];
 const DELAY_HOURS=48;
@@ -3488,6 +3493,8 @@ document.addEventListener("click",e=>{
   if(sd){e.preventDefault();TASK_SHOW_DONE=!TASK_SHOW_DONE;renderTasks();return}
   const tm=e.target.closest("[data-tmore]");
   if(tm){e.preventDefault();bumpMore(tm.getAttribute("data-tmore"));renderTasks();return}
+  const tmain=e.target.closest(".titem .tmain");
+  if(tmain&&!e.target.closest("a,button,input")){const ti=tmain.closest(".titem");if(ti)ti.classList.toggle("expanded");return}
   const fl=e.target.closest("[data-tfilter]");
   if(fl){e.preventDefault();TASK_FILTER=fl.getAttribute("data-tfilter")||"";
     TASK_OPEN_N=TASK_PAGE;TASK_DONE_N=TASK_PAGE;TASK_PAST_N=TASK_PAGE;renderTasks();return}
