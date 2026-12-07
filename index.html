@@ -2037,20 +2037,20 @@ function automationStages(m){
   /* 5. 마치마켓 서버 예약 스캔 */
   const mm=marchModel(MARCH_JSON);
   if(!mm){
-    out.push({key:"scan",n:"05",title:"마치마켓 서버 스캔",team:VTEAM_MARKET,status:"wait",progress:0,
+    out.push({key:"scan",n:"05",title:"마치마켓 예약 스캔",team:VTEAM_MARKET,status:"wait",progress:0,
       desc:"나스닥·코스피·코스닥·업비트 자동 스캔",
       mini:MARCH_ERR?"API 응답 없음 — 마치마켓 새로고침 필요":"마치마켓 API를 기다리는 중",
       next:"마치마켓 현황에서 새로고침하면 바로 반영돼요",
-      taskTitle:"마치마켓 서버 스캔 상태 점검",taskNote:""});
+      taskTitle:"마치마켓 예약 스캔 상태 점검",taskNote:""});
   }else{
     const sched=mm.scheduler||"", on=/켜짐/.test(sched);
     const fresh=mm.markets.filter(function(x){const j=mm.jobs[x.market];return j&&j.updatedAt&&(Date.now()-Date.parse(j.updatedAt))<30*3600e3}).length;
     const q=mm.markets.reduce((a,x)=>a+x.qualified,0);
-    out.push({key:"scan",n:"05",title:"마치마켓 서버 스캔",team:VTEAM_MARKET,
+    out.push({key:"scan",n:"05",title:"마치마켓 예약 스캔",team:VTEAM_MARKET,
       status:on?(fresh>=3?"done":"part"):"wait",progress:on?(fresh>=3?1:0.75):0.2,
-      desc:on?"서버 예약으로 4개 시장을 자동 스캔":"서버 예약이 꺼져 있어 수동 스캔만 돼요",
+      desc:on?"예약으로 4개 시장을 자동 스캔":"예약이 꺼져 있어 수동 스캔만 돼요",
       mini:"최근 30시간 스캔 "+fresh+"/4곳 · 조건 충족 "+q+"종",
-      next:on?"예약 시각 유지 · 실패 시장은 서버 로그 확인":"ENABLE_SCHEDULER=true 로 서버 예약 켜기",
+      next:on?"예약 시각 유지 · 실패한 시장은 실행 로그 확인":"예약 켜기 — GitHub Actions 워크플로(0원) 또는 서버 ENABLE_SCHEDULER=true",
       taskTitle:"마치마켓 스캔 실패 시장 점검",taskNote:""});
   }
 
