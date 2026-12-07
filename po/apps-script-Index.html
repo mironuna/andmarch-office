@@ -876,7 +876,7 @@ function poRender(){
     g.items.forEach(function(x){
       no++;
       rows+='<tr><td class="c" data-l="No">'+no+'</td>'
-        +'<td class="ph">'+(x.img?'<img src="'+esc(x.img)+'" alt="" referrerpolicy="no-referrer" loading="lazy">':'<span class="nop">사진없음</span>')+'</td>'
+        +'<td class="ph">'+(x.img?'<img src="'+esc(x.img)+'" alt="" referrerpolicy="no-referrer">':'<span class="nop">사진없음</span>')+'</td>'
         +'<td class="cd" data-l="상품코드">'+esc(x.code)+'</td>'
         +'<td class="nm" data-l="상품명">'+esc(x.name)+'</td>'
         +'<td data-l="거래처상품명">'+esc(x.vendorName||'–')+'</td>'
