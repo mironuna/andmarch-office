@@ -1,0 +1,69 @@
+/* ============================================================
+   아리오 HR — 화면 가독성 개선 (UI 전용)
+   데이터·기능·스크립트는 전혀 건드리지 않습니다. 스타일만 덮어씁니다.
+   되돌리려면 이 블록 전체를 지우면 원래대로 돌아갑니다.
+   ============================================================ */
+
+/* 1. 표 — 글자 키우고 행 높이 넉넉하게 */
+table { font-size: 14px !important; border-collapse: separate !important; border-spacing: 0 !important; }
+table th {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #37416a !important;
+  padding: 9px 10px !important;
+  white-space: nowrap !important;
+}
+table td {
+  font-size: 14px !important;
+  padding: 8px 10px !important;
+  line-height: 1.4 !important;
+  vertical-align: middle !important;
+}
+table td input, table td select, table td textarea {
+  font-size: 13.5px !important;
+  padding: 5px 8px !important;
+  min-height: 30px !important;
+  border-radius: 6px !important;
+}
+table tr:hover td { background: #f7f9fd !important; }
+
+/* 2. 버튼 — 손가락으로도 눌리게 */
+button, [role="button"], a.btn, .btn {
+  font-size: 13.5px !important;
+  min-height: 36px !important;
+  padding: 7px 13px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+}
+button:disabled { opacity: .45 !important; }
+
+/* 3. 입력칸·검색·셀렉트 */
+input, select, textarea {
+  font-size: 14px !important;
+  min-height: 36px !important;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+}
+
+/* 4. 본문 — 안내문·라벨이 너무 작던 문제 */
+body { font-size: 14px !important; line-height: 1.55 !important; -webkit-font-smoothing: antialiased; }
+small, .muted, .hint, .text-xs { font-size: 12.5px !important; }
+h1 { font-size: 22px !important; }
+h2 { font-size: 17px !important; }
+
+/* 5. 흐린 회색 글자는 조금 진하게 (대비 확보) */
+.text-gray-400, .text-gray-500, .text-slate-400, .text-slate-500, .muted, small { color: #59637a !important; }
+
+/* 6. 표가 화면보다 넓을 때: 가로 스크롤 영역을 확실히 */
+.table-wrap, .table-responsive, [class*="overflow-x"] { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+
+/* 7. 폰 — 버튼 40px, 표는 살짝 작게 */
+@media (max-width: 820px) {
+  table { font-size: 13px !important; }
+  table td { padding: 8px 8px !important; }
+  button, [role="button"], a.btn, .btn { min-height: 40px !important; font-size: 14px !important; }
+  input, select, textarea { min-height: 40px !important; font-size: 16px !important; } /* 폰 자동확대 방지 */
+}
+
+/* 8. (선택) 표 헤더 고정 — 거슬리면 이 블록만 지우세요 */
+/* thead th, .table-wrap thead th { position: sticky; top: 0; z-index: 3; background: #f4f6fb !important; } */
