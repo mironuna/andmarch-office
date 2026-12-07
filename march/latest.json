@@ -1,42 +1,10 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T00:02:35.769Z",
+ "generatedAt": "2026-12-07T00:22:24.395Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
-  {
-   "market": "KOSDAQ",
-   "saved": 891,
-   "lecture": 1,
-   "support": 464,
-   "retest": 811,
-   "presurge": 49,
-   "pattern": 820,
-   "patternbuy": 41,
-   "patterncore": 519,
-   "qualified_ind": 0,
-   "qualified": 0,
-   "priority": null,
-   "recommended": null,
-   "stale": 0
-  },
-  {
-   "market": "KOSPI",
-   "saved": 700,
-   "lecture": 9,
-   "support": 459,
-   "retest": 658,
-   "presurge": 60,
-   "pattern": 682,
-   "patternbuy": 139,
-   "patterncore": 525,
-   "qualified_ind": 1,
-   "qualified": 3,
-   "priority": 3,
-   "recommended": 3,
-   "stale": 0
-  },
   {
    "market": "NASDAQ",
    "saved": 3000,
@@ -51,6 +19,38 @@
    "qualified": 8,
    "priority": 6,
    "recommended": 8,
+   "stale": 0
+  },
+  {
+   "market": "KOSPI",
+   "saved": 700,
+   "lecture": 9,
+   "support": 460,
+   "retest": 658,
+   "presurge": 60,
+   "pattern": 682,
+   "patternbuy": 139,
+   "patterncore": 525,
+   "qualified_ind": 1,
+   "qualified": 3,
+   "priority": 3,
+   "recommended": 3,
+   "stale": 0
+  },
+  {
+   "market": "KOSDAQ",
+   "saved": 887,
+   "lecture": 1,
+   "support": 461,
+   "retest": 807,
+   "presurge": 49,
+   "pattern": 818,
+   "patternbuy": 42,
+   "patterncore": 521,
+   "qualified_ind": 0,
+   "qualified": 0,
+   "priority": null,
+   "recommended": null,
    "stale": 0
   },
   {
@@ -123,8 +123,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-06T23:57:58.426Z",
-   "updatedAt": "2026-12-06T23:58:42.438Z",
+   "startedAt": "2026-12-07T00:20:41.122Z",
+   "updatedAt": "2026-12-07T00:21:24.928Z",
    "trigger": "close",
    "total": 700,
    "universeNote": "시가총액 상위 700종목"
@@ -132,8 +132,8 @@
   {
    "market": "KOSDAQ",
    "reportedTotal": 1837,
-   "processed": 900,
-   "success": 891,
+   "processed": 896,
+   "success": 887,
    "errors": 9,
    "errorSamples": [
     {
@@ -174,10 +174,10 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-06T23:58:46.573Z",
-   "updatedAt": "2026-12-06T23:59:39.171Z",
+   "startedAt": "2026-12-07T00:21:29.051Z",
+   "updatedAt": "2026-12-07T00:22:21.601Z",
    "trigger": "close",
-   "total": 900,
+   "total": 896,
    "universeNote": "시가총액 상위 900종목"
   },
   {
@@ -202,7 +202,7 @@
    "name": "KODEX 단기채권PLUS",
    "score": 81,
    "grade": "A",
-   "price": 114720,
+   "price": 114740,
    "qualified": true,
    "entryLow": 114258,
    "entryHigh": 117685,
@@ -355,7 +355,7 @@
    "name": "TIGER 종합채권(AA-이상)액티브",
    "score": 50,
    "grade": "A",
-   "price": 52885,
+   "price": 53005,
    "qualified": true,
    "entryLow": 52584,
    "entryHigh": 53317.5,
@@ -372,7 +372,7 @@
    "name": "롯데웰푸드",
    "score": 48,
    "grade": "A",
-   "price": 133300,
+   "price": 136400,
    "qualified": true,
    "entryLow": 126803,
    "entryHigh": 130607,
@@ -389,12 +389,27 @@
  "paper": null,
  "runs": [
   {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 108,
-   "success": 108,
-   "errors": 0,
-   "seconds": 45
+   "market": "KOSPI",
+   "status": "partial",
+   "total": 700,
+   "success": 699,
+   "errors": 1,
+   "seconds": 48
+  },
+  {
+   "market": "KOSDAQ",
+   "status": "partial",
+   "total": 896,
+   "success": 887,
+   "errors": 9,
+   "seconds": 57
   }
- ]
+ ],
+ "lastSuccess": {
+  "at": "2026-12-07T00:22:24.395Z",
+  "markets": [
+   "KOSPI",
+   "KOSDAQ"
+  ]
+ }
 }
