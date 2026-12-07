@@ -428,7 +428,7 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .tgrp-h::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.5;flex:none}
 .tgrp-h .faint{font-weight:800;font-size:10px;padding:0 6px;border-radius:999px;background:var(--off-bg);color:var(--off);line-height:1.6}
 .tlist{display:flex;flex-direction:column;gap:7px}
-.titem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+.titem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);transition:border-color .15s,box-shadow .15s}
 .titem:hover{border-color:rgba(30,58,95,.28);box-shadow:0 6px 18px -16px rgba(30,58,95,.7)}
 .tmain{min-width:0}
 .tick{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid #CBD5E1;border-radius:50%;background:var(--card);cursor:pointer;flex:none;position:relative;transition:border-color .15s,background .15s,box-shadow .15s}
@@ -457,6 +457,34 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
 .tconfirm{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0 4px;background:var(--soft)}
 .tsteps{margin:2px 0 10px}
+/* 업무함 — 완료 숨김 · 완료/되돌리기 버튼 · 더 보기 · 지난 지시 */
+.tgbtn{font:inherit;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;line-height:1.5;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:24px}
+.tgbtn:hover{border-color:var(--link);color:var(--link);background:var(--accent-soft)}
+.tgbtn[aria-pressed="true"]{background:var(--ok-bg);border-color:rgba(5,150,105,.4);color:var(--ok)}
+.tacts{display:flex;align-items:center;gap:5px;flex:none}
+.tcmp,.tundo{font:inherit;font-size:12px;font-weight:700;line-height:1.2;padding:5px 10px;min-height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:background .15s,border-color .15s,color .15s}
+.tcmp::before{content:"";width:8px;height:8px;border-radius:50%;border:1.6px solid currentColor;flex:none;opacity:.75}
+.tcmp:hover{border-color:#0E7C66;color:#0E7C66;background:rgba(5,150,105,.08)}
+.tundo{color:var(--warn);border-color:rgba(180,83,9,.3);background:var(--warn-bg)}
+.tundo:hover{border-color:var(--warn);color:var(--warn)}
+.tcmp:focus-visible,.tundo:focus-visible,.tmore:focus-visible,.tgbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tmore{display:block;width:100%;margin-top:7px;font:inherit;font-size:12.5px;font-weight:700;padding:8px 10px;min-height:34px;border-radius:9px;border:1px dashed var(--line);background:var(--soft);color:var(--link);cursor:pointer}
+.tmore:hover{border-style:solid;border-color:var(--link);background:var(--accent-soft)}
+.tpast{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+.tpast>summary{cursor:pointer;font-size:11.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:6px;list-style:none;padding:4px 0}
+.tpast>summary::-webkit-details-marker{display:none}
+.tpast>summary::before{content:"▸";font-size:9px;color:var(--ink3);transition:transform .15s}
+.tpast[open]>summary::before{transform:rotate(90deg)}
+.tpast>summary .faint{font-weight:700;font-size:10px;color:var(--ink3)}
+.tpast .tlist{margin-top:7px}
+.tg-empty{font-size:12px;color:var(--ink3);line-height:1.6;padding:9px 11px;border:1px dashed var(--line);border-radius:10px;background:var(--soft);margin-top:8px}
+@media (max-width:560px){
+  .tcmp,.tundo{font-size:14px;min-height:40px;padding:8px 14px}
+  .tmore{font-size:14px;min-height:40px}
+  .tgbtn{font-size:14px;min-height:40px;padding:6px 12px}
+  .tacts .tx{width:40px;height:40px;font-size:19px}
+  .tpast>summary{font-size:14px;min-height:40px}
+}
 /* ⑤ 전체 자동화 현황 */
 .sec-auto>.sec-h{background:linear-gradient(180deg,rgba(5,150,105,.07),rgba(5,150,105,0));padding:13px 14px}
 .auto-badge{background:linear-gradient(135deg,#0B7A63,#1E3A5F)}
@@ -533,7 +561,10 @@ details.more>summary:before{content:"▸ "}details.more[open]>summary:before{con
 }
 footer{color:var(--ink3);font-size:12px;text-align:center;line-height:1.7}
 footer .acts{justify-content:center;margin-top:4px}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;font-size:13px;border-radius:8px;z-index:20;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.24)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;font-size:13px;border-radius:8px;z-index:20;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.24);display:flex;align-items:center;gap:12px}
+.toast-act{font:inherit;font-size:13px;font-weight:800;color:#7DD3FC;background:transparent;border:0;border-bottom:1px solid rgba(125,211,252,.6);padding:2px 0;cursor:pointer;white-space:nowrap;min-height:26px}
+.toast-act:hover{color:#BAE6FD}
+@media (max-width:560px){#toast{font-size:14px}.toast-act{font-size:14px;min-height:40px}}
 .skel{height:14px;border-radius:6px;background:var(--off-bg);margin:8px 0;animation:sk 1.2s ease-in-out infinite}
 @keyframes sk{0%,100%{opacity:.55}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
@@ -1115,10 +1146,18 @@ function fmtDT(k){
   if(!m)return String(k);
   return m[2]+"/"+m[3]+(m[4]?" "+m[4]+":"+m[5]:"");
 }
-function toast(m){
-  const t=$("toast");t.textContent=m;t.classList.remove("hidden");
-  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add("hidden"),3200);
+function toast(m,act){
+  const t=$("toast");
+  t.innerHTML=esc(m)+(act&&act.label?'<button class="toast-act" type="button">'+esc(act.label)+"</button>":"");
+  t.classList.remove("hidden");
+  clearTimeout(toast.t);
+  if(act&&act.label){
+    const b=t.querySelector(".toast-act");
+    if(b)b.onclick=function(){hideToast();if(act.on)act.on()};
+  }
+  toast.t=setTimeout(hideToast,act&&act.label?6000:3200);
 }
+function hideToast(){const t=$("toast");if(t)t.classList.add("hidden")}
 
 /* ---------- 3. 연결 설정 ---------- */
 function normUrl(u){
@@ -1794,6 +1833,9 @@ function render(){
 /* ---------- 9-b. ④ 대표님 지시 · 업무함 ---------- */
 const TASK_TEAMS_DEFAULT=["대표실","물류·주문","발주·MD","재고관리","매출·재무"];
 let TASK_FILTER="", TASKS_BUSY=false;
+/* 업무함 보기 상태 — 완료는 기본 숨김, 최근 20건씩 끊어 보여 준다 (2026-12-07) */
+const TASK_PAGE=20, TASK_PAST_DAYS=30;
+let TASK_SHOW_DONE=false, TASK_OPEN_N=TASK_PAGE, TASK_DONE_N=TASK_PAGE, TASK_PAST_N=TASK_PAGE, TASK_PAST_OPEN=false;
 /* v2 시트 호환 — 서버는 5개 부서만 받으므로 화면 전용 부서는 제목 접두어·회의 형식으로 구분한다 */
 const VTEAM_MARKET="투자·매매";
 const VTEAM_CHAT="AI 회의실";
@@ -1862,21 +1904,55 @@ function taskItem(t){
   const done=t.status==="done";
   const vt=taskVTeam(t), title=taskTitleText(t);
   return '<div class="titem tt-'+teamIdx(vt)+(done?" done":"")+'">'+
-    '<input class="tick" type="checkbox" data-task-toggle="'+escAttr(t.id)+'"'+(done?" checked":"")+
-      ' aria-label="'+escAttr((done?"진행 중으로 되돌리기: ":"완료로 표시: ")+title)+'">'+
     '<div class="tmain"><div class="tt">'+esc(title)+"</div>"+
       (t.note?'<div class="tn">'+esc(t.note)+"</div>":"")+
       '<div class="tm">'+teamChip(vt)+
         (t.created_at?'<span class="tm-d">'+esc(fmtDT(t.created_at))+" 등록</span>":"")+
         (done&&t.done_at?'<span class="tm-d">'+esc(fmtDT(t.done_at))+" 완료</span>":"")+
       "</div></div>"+
-    '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("지시 삭제: "+t.title)+'" title="삭제">×</button></div>';
+    '<div class="tacts">'+
+      (done
+        ? '<button class="tundo" type="button" data-task-undo="'+escAttr(t.id)+'" aria-label="'+escAttr("진행 중으로 되돌리기: "+title)+'">되돌리기</button>'
+        : '<button class="tcmp" type="button" data-task-done="'+escAttr(t.id)+'" aria-label="'+escAttr("완료로 표시: "+title)+'">완료</button>')+
+      '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("지시 삭제: "+t.title)+'" title="삭제">×</button>'+
+    "</div></div>";
 }
 
-function taskGroup(label,list){
+/** 지시 목록 한 묶음 — shown 개까지만 보이고 남으면 `더 보기` */
+function taskGroup(label,list,shown,key){
   if(!list.length)return "";
+  const n=Math.max(1,shown||TASK_PAGE), view=list.slice(0,n);
   return '<div class="tgrp-h">'+esc(label)+'<span class="faint">'+list.length+"</span></div>"+
-    '<div class="tlist">'+list.map(taskItem).join("")+"</div>";
+    '<div class="tlist">'+view.map(taskItem).join("")+"</div>"+
+    (list.length>n?'<button class="tmore" type="button" data-tmore="'+escAttr(key)+'">'+(list.length-n)+"건 더 보기</button>":"");
+}
+
+/** 완료 30일 지난 지시 — 목록 본문에서 빼서 접기 영역에 모은다 (시트는 그대로) */
+function taskPastBlock(list){
+  if(!list.length)return "";
+  const n=Math.max(1,TASK_PAST_N), view=list.slice(0,n);
+  return '<details class="tpast" id="taskPast"'+(TASK_PAST_OPEN?" open":"")+">"+
+    '<summary>지난 지시 ('+list.length+') <span class="faint">완료 '+TASK_PAST_DAYS+'일 지남 · 화면에서만 접힘</span></summary>'+
+    '<div class="tlist">'+view.map(taskItem).join("")+"</div>"+
+    (list.length>n?'<button class="tmore" type="button" data-tmore="past">'+(list.length-n)+"건 더 보기</button>":"")+
+    "</details>";
+}
+
+/** KST 기준 날짜(연·월·일)를 1970-01-01 부터의 일수로 */
+function dayNumOf(str){
+  const m=String(str||"").match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(!m)return null;
+  return Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000);
+}
+function todayKstNum(){
+  const d=new Date(Date.now()+9*3600*1000);
+  return Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/86400000);
+}
+function taskIsPast(t){
+  if(!t||t.status!=="done")return false;
+  const d=dayNumOf(t.done_at||t.created_at);
+  if(d==null)return false;
+  return todayKstNum()-d>=TASK_PAST_DAYS;
 }
 
 function renderTaskTeams(){
@@ -1954,14 +2030,33 @@ function renderTasks(){
     return;
   }
   notice.innerHTML="";
-  const open=list.filter(t=>t.status!=="done").sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
-  const done=list.filter(t=>t.status==="done").sort((a,b)=>String(b.done_at||b.created_at).localeCompare(String(a.done_at||a.created_at)));
-  cnt.innerHTML='<span class="cc cc-open">진행 '+open.length+'</span><span class="cc cc-done">완료 '+done.length+'</span>';
+  const openAll=list.filter(t=>t.status!=="done").sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+  const doneAll=list.filter(t=>t.status==="done").sort((a,b)=>String(b.done_at||b.created_at).localeCompare(String(a.done_at||a.created_at)));
+  const pastAll=doneAll.filter(taskIsPast), recentDone=doneAll.filter(t=>!taskIsPast(t));
+  cnt.innerHTML='<span class="cc cc-open">진행중 '+openAll.length+'</span><span class="cc cc-done">완료 '+doneAll.length+'</span>'+
+    '<button type="button" class="tgbtn" id="taskDoneToggle" data-tshowdone aria-pressed="'+(TASK_SHOW_DONE?"true":"false")+'" aria-label="완료 지시 '+(TASK_SHOW_DONE?"숨기기":"보기")+'">'+
+    (TASK_SHOW_DONE?"완료 숨기기":"완료 보기")+"</button>";
   if(!list.length){box.innerHTML=emptyTasks(SCOPE==="market"?"마치마켓 지시가 없어요":"아직 지시가 없어요",
     SCOPE==="market"?"위에서 마치마켓(투자·매매) 부서로 첫 지시를 남겨 보세요.":"위에서 부서를 고르고 첫 지시를 남겨 보세요. 빠른 지시 칩으로 바로 시작할 수도 있어요.");return}
   const pick=arr=>TASK_FILTER?arr.filter(t=>taskVTeam(t)===TASK_FILTER):arr;
-  const html=taskGroup("진행 중",pick(open))+taskGroup("완료",pick(done));
+  const openView=pick(openAll), doneView=pick(recentDone), pastView=pick(pastAll);
+  let html=taskGroup("진행 중",openView,TASK_OPEN_N,"open");
+  if(TASK_SHOW_DONE){
+    html+=taskGroup("완료 · 최근 "+TASK_PAST_DAYS+"일",doneView,TASK_DONE_N,"done");
+    if(!doneView.length&&pastView.length)
+      html+='<div class="tg-empty">최근 '+TASK_PAST_DAYS+'일 안에 완료된 지시는 없어요. 더 오래된 지시는 아래 <b>지난 지시</b>에 모아 두었습니다.</div>';
+  }else if(!openView.length&&doneView.length){
+    html+='<div class="tg-empty">진행 중인 지시는 없어요. 완료된 지시는 위 <b>완료 보기</b>를 누르면 '+doneView.length+'건 보입니다.</div>';
+  }
+  html+=taskPastBlock(pastView);
   box.innerHTML=html||emptyTasks("이 부서에 해당하는 지시가 없어요","다른 부서 필터를 눌러 보거나, 위에서 이 부서로 새 지시를 남겨 보세요.");
+}
+
+/** `더 보기` — 묶음별로 20건씩 늘린다 */
+function bumpMore(key){
+  if(key==="open")TASK_OPEN_N+=TASK_PAGE;
+  else if(key==="done")TASK_DONE_N+=TASK_PAGE;
+  else if(key==="past")TASK_PAST_N+=TASK_PAGE;
 }
 
 /* ---------- 9-c. ⑤ 전체 자동화 현황 ---------- */
@@ -2286,7 +2381,9 @@ async function toggleTask(id,checked){
   try{
     const j=await callAction("toggleTask",{id:id});
     applyTasks(j);
-    toast(checked?"완료로 옮겼어요.":"다시 진행 중으로 옮겼어요.");
+    const got=(j&&j.task&&j.task.status)||(checked?"done":"open");
+    if(got==="done")toast("완료로 옮겼어요.",{label:"되돌리기",on:function(){toggleTask(id,false)}});
+    else toast("진행 중으로 되돌렸어요.");
   }catch(e){
     toast((e&&e.message)||"바꾸지 못했어요.");
   }finally{
@@ -2433,6 +2530,7 @@ function goZone(v){
 function goTaskFilter(team){
   if(SCOPE!=="all")setScope("all");
   TASK_FILTER=team||"";
+  TASK_OPEN_N=TASK_PAGE;TASK_DONE_N=TASK_PAGE;TASK_PAST_N=TASK_PAGE;
   renderTasks();
   const el=$("sec-tasks");
   if(!el)return;
@@ -3057,8 +3155,17 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{
   const del=e.target.closest("[data-task-del]");
   if(del){e.preventDefault();askDeleteTask(del.getAttribute("data-task-del"));return}
+  const dn=e.target.closest("[data-task-done]");
+  if(dn){e.preventDefault();toggleTask(dn.getAttribute("data-task-done"),true);return}
+  const un=e.target.closest("[data-task-undo]");
+  if(un){e.preventDefault();toggleTask(un.getAttribute("data-task-undo"),false);return}
+  const sd=e.target.closest("[data-tshowdone]");
+  if(sd){e.preventDefault();TASK_SHOW_DONE=!TASK_SHOW_DONE;renderTasks();return}
+  const tm=e.target.closest("[data-tmore]");
+  if(tm){e.preventDefault();bumpMore(tm.getAttribute("data-tmore"));renderTasks();return}
   const fl=e.target.closest("[data-tfilter]");
-  if(fl){e.preventDefault();TASK_FILTER=fl.getAttribute("data-tfilter")||"";renderTasks();return}
+  if(fl){e.preventDefault();TASK_FILTER=fl.getAttribute("data-tfilter")||"";
+    TASK_OPEN_N=TASK_PAGE;TASK_DONE_N=TASK_PAGE;TASK_PAST_N=TASK_PAGE;renderTasks();return}
   const tp=e.target.closest("[data-tteam]");
   if(tp){e.preventDefault();useTeamPill(tp);return}
   const tq=e.target.closest("[data-tquick]");
@@ -3080,6 +3187,10 @@ document.addEventListener("change",e=>{
   const tg=e.target.closest("[data-task-toggle]");
   if(tg){toggleTask(tg.getAttribute("data-task-toggle"),tg.checked)}
 });
+/* 지난 지시 접기 상태 기억 (다시 그려도 펼침 유지) */
+document.addEventListener("toggle",e=>{
+  if(e.target&&e.target.id==="taskPast")TASK_PAST_OPEN=!!e.target.open;
+},true);
 $("taskSubmit").onclick=submitTask;
 if($("taskTeam"))$("taskTeam").addEventListener("change",syncTeamPills);
 ["taskTitle","taskNote"].forEach(id=>{
