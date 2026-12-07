@@ -2443,8 +2443,8 @@ function goTaskFilter(team){
 }
 
 /* ---------- 9-e. 📈 마치마켓 현황 ---------- */
-const MARCH_LINK="https://web-production-d771b.up.railway.app";
-const MARCH_API=MARCH_LINK+"/api/scanner?category=paper";
+/* 마치마켓 — 서버 없이 돌린다. GitHub Actions 가 하루 세 번 스캔해 이 주소에 결과를 올린다(0원). */
+const MARCH_API="https://mironuna.github.io/andmarch-office/march/latest.json";
 const MARCH_CACHE="andmarch.office.march.v1";
 const MKT_NAMES={NASDAQ:"나스닥",KOSPI:"코스피",KOSDAQ:"코스닥",UPBIT:"업비트"};
 let MARCH_JSON=null, MARCH_AT=0, MARCH_ERR=null, MARCH_LOADING=false;
@@ -2555,7 +2555,7 @@ function renderMarch(){
   if(note){
     if(MARCH_ERR){
       const msg=MARCH_JSON?("방금 갱신에 실패해 지난 데이터를 보여 줘요 — "+short(MARCH_ERR.message,80)+(MARCH_AT?" ("+ago(Date.now()-MARCH_AT)+" 데이터)":""))
-        :("마치마켓 서버에서 데이터를 받지 못했어요 — "+short(MARCH_ERR.message,90));
+        :("마치마켓 스캔 결과를 받지 못했어요 — "+short(MARCH_ERR.message,90));
       note.innerHTML='<div class="note'+(MARCH_JSON?"":" err")+'"><span class="nb">'+esc(msg)+"</span>"+
         '<button class="btn" id="mktRetry" type="button">다시 시도</button></div>';
       const r=$("mktRetry");if(r)r.onclick=function(){fetchMarch()};
@@ -2563,22 +2563,25 @@ function renderMarch(){
   }
   const mm=marchModel(MARCH_JSON);
   if(!mm){
-    body.innerHTML='<div class="empty">'+(MARCH_LOADING?"마치마켓 서버에서 지금 상태를 불러오고 있어요…":"아직 마치마켓 데이터가 없어요. <b>새로고침</b>을 눌러 주세요.")+"</div>";
+    body.innerHTML='<div class="empty">'+(MARCH_LOADING?"마치마켓 스캔 결과를 불러오고 있어요…":"아직 마치마켓 데이터가 없어요. <b>새로고침</b>을 눌러 주세요.")+"</div>";
     return;
   }
   const q=mm.markets.reduce(function(a,x){return a+x.qualified},0);
   const st2=mm.stats||{};
+  const hasPaper=!!(MARCH_JSON&&MARCH_JSON.paper&&Array.isArray(MARCH_JSON.paper.totals));
   body.innerHTML=
     (mm.scheduler?'<div class="hint" style="margin:2px 0 0">'+esc(mm.scheduler)+"</div>":"")+
     '<div class="sub-h">시장별 조건 충족 종목</div>'+
     '<div class="mkt-grid">'+mm.markets.map(function(m){return mktMarketCard(m,mm)}).join("")+"</div>"+
-    '<div class="hint">4개 시장 합계 '+q+"종 · 조건 충족은 서버 스캔 결과이고 매수 추천이 아니에요.</div>"+
-    '<div class="sub-h">모의매매 총손익 <span class="faint" style="font-weight:600">· 가상 주문</span></div>'+
-    '<div class="mkt-money">'+mktPaperCard("KRW",mm.totals.krw)+mktPaperCard("USD",mm.totals.usd)+"</div>"+
-    '<div class="hint">'+(mm.enabled?"모의매매 켜짐":"모의매매 꺼짐")+" · 보유 "+Number(st2.open||0)+" · 종료 "+Number(st2.closed||0)+" · 실제 주문·잔고 API는 호출하지 않아요.</div>"+
-    '<div class="sub-h">업비트 그리드 A·B·C</div>'+
-    '<div class="mkt-grid">'+["A","B","C"].map(function(k){return mktGridCard(k,mm.grids[k])}).join("")+"</div>"+
-    '<div class="hint">같은 코인·같은 범위를 세 방식으로 나란히 돌린 결과예요 · 왕복은 매수→매도가 끝난 횟수</div>'+
+    '<div class="hint">4개 시장 합계 '+q+"종 · 조건 충족은 스캔 결과이고 매수 추천이 아니에요.</div>"+
+    (hasPaper?
+     ('<div class="sub-h">모의매매 총손익 <span class="faint" style="font-weight:600">· 가상 주문</span></div>'+
+      '<div class="mkt-money">'+mktPaperCard("KRW",mm.totals.krw)+mktPaperCard("USD",mm.totals.usd)+"</div>"+
+      '<div class="hint">'+(mm.enabled?"모의매매 켜짐":"모의매매 꺼짐")+" · 보유 "+Number(st2.open||0)+" · 종료 "+Number(st2.closed||0)+" · 실제 주문·잔고 API는 호출하지 않아요.</div>"+
+      '<div class="sub-h">업비트 그리드 A·B·C</div>'+
+      '<div class="mkt-grid">'+["A","B","C"].map(function(k){return mktGridCard(k,mm.grids[k])}).join("")+"</div>"+
+      '<div class="hint">같은 코인·같은 범위를 세 방식으로 나란히 돌린 결과예요 · 왕복은 매수→매도가 끝난 횟수</div>')
+     :'<div class="hint">모의매매·그리드는 상주 서버가 있어야 갱신돼요. 서버 없이 돌 때는 위 스캔 결과만 하루 세 번 갱신됩니다.</div>')+
     ((mm.meta&&mm.meta.lastCheck)?'<div class="hint">서버 시세 확인 '+esc(fmtDT(new Date(Number(mm.meta.lastCheck)+9*3600e3).toISOString()))+" · 실패 "+Number(mm.meta.fails||0)+"회</div>":"");
 }
 

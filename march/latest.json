@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-07T00:02:35.769Z",
+ "source": "마치마켓 1회 스캔 (서버 없이 실행)",
+ "scheduler": "서버 없이 1회 실행",
+ "configVersion": "2026-11-19.track",
+ "counts": [
+  {
+   "market": "KOSDAQ",
+   "saved": 891,
+   "lecture": 1,
+   "support": 464,
+   "retest": 811,
+   "presurge": 49,
+   "pattern": 820,
+   "patternbuy": 41,
+   "patterncore": 519,
+   "qualified_ind": 0,
+   "qualified": 0,
+   "priority": null,
+   "recommended": null,
+   "stale": 0
+  },
+  {
+   "market": "KOSPI",
+   "saved": 700,
+   "lecture": 9,
+   "support": 459,
+   "retest": 658,
+   "presurge": 60,
+   "pattern": 682,
+   "patternbuy": 139,
+   "patterncore": 525,
+   "qualified_ind": 1,
+   "qualified": 3,
+   "priority": 3,
+   "recommended": 3,
+   "stale": 0
+  },
+  {
+   "market": "NASDAQ",
+   "saved": 3000,
+   "lecture": 33,
+   "support": 1816,
+   "retest": 2611,
+   "presurge": 151,
+   "pattern": 2656,
+   "patternbuy": 556,
+   "patterncore": 2085,
+   "qualified_ind": 8,
+   "qualified": 8,
+   "priority": 6,
+   "recommended": 8,
+   "stale": 0
+  },
+  {
+   "market": "UPBIT",
+   "saved": 108,
+   "lecture": 0,
+   "support": 18,
+   "retest": 85,
+   "presurge": 5,
+   "pattern": 88,
+   "patternbuy": 2,
+   "patterncore": 28,
+   "qualified_ind": 0,
+   "qualified": 0,
+   "priority": null,
+   "recommended": null,
+   "stale": 0
+  }
+ ],
+ "jobs": [
+  {
+   "market": "NASDAQ",
+   "reportedTotal": 5596,
+   "processed": 3006,
+   "success": 3000,
+   "errors": 6,
+   "errorSamples": [
+    {
+     "symbol": "CORZW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "DJTWW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "KYIVW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "RGTIW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "RVMDW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "SVREW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    }
+   ],
+   "status": "partial",
+   "startedAt": "2026-12-06T23:55:10.450Z",
+   "updatedAt": "2026-12-06T23:57:49.530Z",
+   "trigger": "close",
+   "total": 3006,
+   "universeNote": "시가총액 $300M 이상"
+  },
+  {
+   "market": "KOSPI",
+   "reportedTotal": 2491,
+   "processed": 700,
+   "success": 699,
+   "errors": 1,
+   "errorSamples": [
+    {
+     "symbol": "001570.KS",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    }
+   ],
+   "status": "partial",
+   "startedAt": "2026-12-06T23:57:58.426Z",
+   "updatedAt": "2026-12-06T23:58:42.438Z",
+   "trigger": "close",
+   "total": 700,
+   "universeNote": "시가총액 상위 700종목"
+  },
+  {
+   "market": "KOSDAQ",
+   "reportedTotal": 1837,
+   "processed": 900,
+   "success": 891,
+   "errors": 9,
+   "errorSamples": [
+    {
+     "symbol": "121800.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "377460.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "016790.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "066410.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "036690.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "041590.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "412540.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "073640.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "294090.KQ",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    }
+   ],
+   "status": "partial",
+   "startedAt": "2026-12-06T23:58:46.573Z",
+   "updatedAt": "2026-12-06T23:59:39.171Z",
+   "trigger": "close",
+   "total": 900,
+   "universeNote": "시가총액 상위 900종목"
+  },
+  {
+   "market": "UPBIT",
+   "reportedTotal": 304,
+   "processed": 108,
+   "success": 108,
+   "errors": 0,
+   "errorSamples": [],
+   "status": "complete",
+   "startedAt": "2026-12-07T00:01:48.589Z",
+   "updatedAt": "2026-12-07T00:02:32.202Z",
+   "trigger": "close",
+   "total": 108,
+   "universeNote": "24시간 거래대금 10억 이상"
+  }
+ ],
+ "top": [
+  {
+   "market": "KOSPI",
+   "symbol": "214980.KS",
+   "name": "KODEX 단기채권PLUS",
+   "score": 81,
+   "grade": "A",
+   "price": 114720,
+   "qualified": true,
+   "entryLow": 114258,
+   "entryHigh": 117685,
+   "stop": 112543.80166666667,
+   "target": 125664,
+   "riskPct": 0.019336456571627192,
+   "rr": 5.028953396557758,
+   "barDate": "2026-12-04",
+   "horizonDays": 105
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "FA",
+   "name": "First Advantage Corporation - Common Stock",
+   "score": 75,
+   "grade": "A",
+   "price": 23,
+   "qualified": true,
+   "entryLow": 22.96,
+   "entryHigh": 23.4454,
+   "stop": 22.615599098205568,
+   "target": 24.690000534057617,
+   "riskPct": 0.016997157586903455,
+   "rr": 4.396453094070487,
+   "barDate": "2026-12-04",
+   "horizonDays": 8
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "ARCC",
+   "name": "Ares Capital Corporation - Closed End Fund",
+   "score": 70,
+   "grade": "B",
+   "price": 19.09,
+   "qualified": true,
+   "entryLow": 19.0827,
+   "entryHigh": 19.1579,
+   "stop": 18.796426729917528,
+   "target": 19.700000762939453,
+   "riskPct": 0.015618576173475285,
+   "rr": 2.077846845954096,
+   "barDate": "2026-12-04",
+   "horizonDays": 22
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "CAKE",
+   "name": "The Cheesecake Factory Incorporated - Common Stock",
+   "score": 60,
+   "grade": "B",
+   "price": 108.53,
+   "qualified": true,
+   "entryLow": 105.36,
+   "entryHigh": 108.521,
+   "stop": 103.7796006011963,
+   "target": 120.77999877929688,
+   "riskPct": 0.04577391077419346,
+   "rr": 2.578731201201767,
+   "barDate": "2026-12-04",
+   "horizonDays": 18
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "ADUS",
+   "name": "Addus HomeCare Corporation - Common Stock",
+   "score": 56,
+   "grade": "A",
+   "price": 122.7,
+   "qualified": true,
+   "entryLow": 119.126,
+   "entryHigh": 122.7,
+   "stop": 117.33943823814391,
+   "target": 131.58999633789062,
+   "riskPct": 0.04568420294648812,
+   "rr": 1.6584091081590744,
+   "barDate": "2026-12-04",
+   "horizonDays": 26
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "OVID",
+   "name": "Ovid Therapeutics Inc. - Common Stock",
+   "score": 55,
+   "grade": "A",
+   "price": 2.73,
+   "qualified": true,
+   "entryLow": 2.61,
+   "entryHigh": 2.6883,
+   "stop": 2.5708498966693876,
+   "target": 3.0899999141693115,
+   "riskPct": 0.06190564552612843,
+   "rr": 2.26201456623293,
+   "barDate": "2026-12-04",
+   "horizonDays": 9
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "PANL",
+   "name": "Pangaea Logistics Solutions Ltd. - Common Stock",
+   "score": 54,
+   "grade": "A",
+   "price": 9.09,
+   "qualified": true,
+   "entryLow": 9.02,
+   "entryHigh": 9.19882,
+   "stop": 8.884700450897217,
+   "target": 9.670000076293945,
+   "riskPct": 0.02310710449106268,
+   "rr": 2.8251376837358686,
+   "barDate": "2026-12-04",
+   "horizonDays": 9
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "ARQT",
+   "name": "Arcutis Biotherapeutics, Inc. - Common stock",
+   "score": 52,
+   "grade": "A",
+   "price": 29.86,
+   "qualified": true,
+   "entryLow": 28.0515,
+   "entryHigh": 28.893,
+   "stop": 27.630727502504985,
+   "target": 34.79999923706055,
+   "riskPct": 0.08068094144985771,
+   "rr": 2.215968339330528,
+   "barDate": "2026-12-04",
+   "horizonDays": 40
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "POWW",
+   "name": "Outdoor Holding Company - Common Stock",
+   "score": 52,
+   "grade": "A",
+   "price": 2.79,
+   "qualified": true,
+   "entryLow": 2.77,
+   "entryHigh": 2.81707,
+   "stop": 2.728449981212616,
+   "target": 2.950000047683716,
+   "riskPct": 0.022558588599471685,
+   "rr": 2.5995148035130082,
+   "barDate": "2026-12-04",
+   "horizonDays": 10
+  },
+  {
+   "market": "KOSPI",
+   "symbol": "451540.KS",
+   "name": "TIGER 종합채권(AA-이상)액티브",
+   "score": 50,
+   "grade": "A",
+   "price": 52885,
+   "qualified": true,
+   "entryLow": 52584,
+   "entryHigh": 53317.5,
+   "stop": 51795.24,
+   "target": 55601,
+   "riskPct": 0.02103977122222056,
+   "rr": 2.4922918807810848,
+   "barDate": "2026-12-04",
+   "horizonDays": 91
+  },
+  {
+   "market": "KOSPI",
+   "symbol": "280360.KS",
+   "name": "롯데웰푸드",
+   "score": 48,
+   "grade": "A",
+   "price": 133300,
+   "qualified": true,
+   "entryLow": 126803,
+   "entryHigh": 130607,
+   "stop": 124901.28333333333,
+   "target": 146900,
+   "riskPct": 0.06724283724333247,
+   "rr": 1.619295011341017,
+   "barDate": "2026-12-04",
+   "horizonDays": 33
+  }
+ ],
+ "topCount": 11,
+ "watchCount": 4,
+ "paper": null,
+ "runs": [
+  {
+   "market": "UPBIT",
+   "status": "complete",
+   "total": 108,
+   "success": 108,
+   "errors": 0,
+   "seconds": 45
+  }
+ ]
+}
