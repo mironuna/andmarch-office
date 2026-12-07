@@ -844,7 +844,7 @@ footer .acts{justify-content:center;margin-top:4px}
       <div class="ceo-ht"><h2 id="mktHead">📈 마치마켓 현황</h2><span class="ceo-badge">MARCH MARKET</span></div>
       <div class="mkt-hacts">
         <span class="mkt-upd" id="mktUpd"></span>
-        <a class="btn" id="mktOpen" href="https://web-production-d771b.up.railway.app/" target="_blank" rel="noopener">마치마켓 열기 ↗</a>
+        <a class="btn" id="mktOpen" href="march/latest.json" target="_blank" rel="noopener">스캔 결과 JSON 열기 ↗</a>
         <button class="btn" id="mktRefresh" type="button">새로고침</button>
       </div>
     </div>
@@ -2523,7 +2523,7 @@ function mktMarketCard(m,mm){
   const ms=job.updatedAt?Date.parse(job.updatedAt):0;
   const when=ms?ago(Date.now()-ms):"기록 없음";
   const st=job.status||"not_started";
-  const stTxt=st==="running"?"스캔 중":st==="partial"?"부분 완료":st==="done"?"완료":st==="error"?"오류":"기록 없음";
+  const stTxt=st==="running"?"스캔 중":st==="partial"?"부분 완료":(st==="done"||st==="complete")?"완료":st==="error"?"오류":"기록 없음";
   const uni=job.universeNote||(m.saved?("분석 "+m.saved.toLocaleString()+"종"):"");
   return '<div class="mk-card'+(m.qualified?" on":"")+'">'+
     '<div class="mk-t"><i class="mk-d" aria-hidden="true"></i>'+esc(MKT_NAMES[m.market]||m.market)+"</div>"+
