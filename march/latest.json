@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T00:22:24.395Z",
+ "generatedAt": "2026-12-07T00:26:39.973Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
@@ -104,8 +104,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-06T23:55:10.450Z",
-   "updatedAt": "2026-12-06T23:57:49.530Z",
+   "startedAt": "2026-12-07T00:23:57.354Z",
+   "updatedAt": "2026-12-07T00:26:35.910Z",
    "trigger": "close",
    "total": 3006,
    "universeNote": "시가총액 $300M 이상"
@@ -389,27 +389,18 @@
  "paper": null,
  "runs": [
   {
-   "market": "KOSPI",
+   "market": "NASDAQ",
    "status": "partial",
-   "total": 700,
-   "success": 699,
-   "errors": 1,
-   "seconds": 48
-  },
-  {
-   "market": "KOSDAQ",
-   "status": "partial",
-   "total": 896,
-   "success": 887,
-   "errors": 9,
-   "seconds": 57
+   "total": 3006,
+   "success": 3000,
+   "errors": 6,
+   "seconds": 159
   }
  ],
  "lastSuccess": {
-  "at": "2026-12-07T00:22:24.395Z",
+  "at": "2026-12-07T00:26:39.973Z",
   "markets": [
-   "KOSPI",
-   "KOSDAQ"
+   "NASDAQ"
   ]
  }
 }
