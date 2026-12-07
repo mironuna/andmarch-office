@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F141B" media="(prefers-color-scheme: dark)">
@@ -580,6 +581,7 @@ footer .acts{justify-content:center;margin-top:4px}
 @media (max-width:719px){
   .scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible;overflow-x:visible}
   .scope button{justify-content:center;padding:7px 6px;font-size:12px;gap:4px;flex:none;min-width:0;white-space:nowrap}
+  .scope button[data-scope="weekly"]{grid-column:1/-1}
   .sc-n{font-size:9.5px;padding:0 5px}
 }
 /* ===== 구역 구분 헤더 (전체 본부에서 앤드마치 · 마치마켓 · AI 회의실을 나누는 띠) ===== */
@@ -740,6 +742,96 @@ footer .acts{justify-content:center;margin-top:4px}
   #sec-hero .sgrp-b{grid-template-columns:repeat(4,minmax(0,1fr))}
   #sec-hero .g-mkt .sgrp-b{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ===== 📊 주간보고 (weekly) — A4 보고서 느낌 ===== */
+#zone-week>.zone-h{--zc:#1E3A5F;--zb:rgba(30,58,95,.08)}
+.sec-week>.sec-h{background:linear-gradient(180deg,rgba(20,36,61,.07),rgba(20,36,61,0));padding:13px 14px}
+.wk-badge2{background:linear-gradient(135deg,#14243D,#3B6FA8)}
+.wk-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wk-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.wk-seg button{font:inherit;font-size:12px;font-weight:800;padding:7px 12px;min-height:34px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.wk-seg button:last-child{border-right:0}
+.wk-seg button:hover{background:var(--accent-soft);color:var(--link)}
+.wk-seg button[aria-pressed="true"]{background:#1E3A5F;color:#fff}
+.wk-seg button:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.wk-sheet{max-width:900px;margin:0 auto;background:#fff;color:#16233A;border:1px solid #D7DEE8;border-radius:14px;overflow:hidden;box-shadow:0 26px 50px -38px rgba(20,36,61,.6)}
+.wk-top{background:linear-gradient(135deg,#14243D,#1E3A5F 58%,#22456F);color:#fff;padding:20px 22px 18px}
+.wk-eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#9DBBE0}
+.wk-flag{background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;letter-spacing:.12em}
+.wk-flag.live{background:rgba(52,211,153,.22);color:#A7F3D0}
+.wk-top h3{margin:10px 0 6px;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.wk-top h3 span{font-weight:700;color:#9DBBE0;font-size:13.5px;margin-left:6px}
+.wk-top p{margin:0;font-size:11.5px;color:#B9CBE3;line-height:1.65}
+.wk-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #E6ECF3}
+.wk-kpi{padding:15px 18px;border-right:1px solid #E6ECF3;min-width:0}
+.wk-kpi:last-child{border-right:0}
+.wk-kpi span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#64748B}
+.wk-kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;color:#14243D;line-height:1.15;overflow-wrap:anywhere}
+.wk-kpi b i{font-style:normal;font-size:13px;font-weight:700;color:#64748B;margin-left:2px}
+.wk-kpi em{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11.5px;font-weight:800;margin-top:6px;padding:1px 7px;border-radius:999px;background:#F1F5F9;color:#475569}
+.wk-kpi em.up{background:#E7F6EF;color:#0E7C66}
+.wk-kpi em.down{background:#FDECEC;color:#B42318}
+.wk-body{padding:2px 22px 18px}
+.wk-block{padding:16px 0 6px;border-bottom:1px dashed #E6ECF3}
+.wk-block:last-of-type{border-bottom:0}
+.wk-block h4{margin:0 0 12px;font-size:13px;font-weight:800;color:#14243D;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.wk-block h4:before{content:"";width:4px;height:13px;border-radius:2px;background:#1E3A5F;flex:none}
+.wk-block h4 small{font-size:10.5px;font-weight:700;color:#94A3B8;letter-spacing:0}
+.wk-bars{display:flex;align-items:flex-end;gap:9px;height:140px;padding:4px 0 0}
+.wk-bar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.wk-bar i{display:block;width:100%;max-width:52px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#3B6FA8,#1E3A5F);min-height:3px}
+.wk-bar.cur i{background:repeating-linear-gradient(135deg,#9DBBE0,#9DBBE0 5px,#C9DAED 5px,#C9DAED 10px)}
+.wk-bar .v{font-size:10.5px;font-weight:800;color:#334155;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk-bar .k{font-size:9.5px;font-weight:700;color:#94A3B8;white-space:nowrap}
+.wk-bar.cur .k{color:#1E3A5F}
+.wk-stack{display:flex;height:18px;border-radius:6px;overflow:hidden;background:#EEF2F7}
+.wk-stack i{display:block;height:100%}
+.wk-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;font-weight:700;color:#334155}
+.wk-leg span{display:inline-flex;align-items:center;gap:6px}
+.wk-leg i{width:9px;height:9px;border-radius:3px;flex:none}
+.wk-leg b{font-variant-numeric:tabular-nums;font-weight:800}
+.wk-leg em{font-style:normal;color:#94A3B8;font-weight:700}
+.wk-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wk-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
+.wk-tbl th{text-align:left;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#64748B;padding:6px 8px;border-bottom:1px solid #E6ECF3;white-space:nowrap}
+.wk-tbl td{padding:7px 8px;border-bottom:1px solid #F1F5F9;color:#16233A;vertical-align:middle}
+.wk-tbl tr:last-child td{border-bottom:0}
+.wk-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk-tbl .nm{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-tbl .code{font-size:10.5px;font-weight:800;color:#64748B;font-variant-numeric:tabular-nums}
+.wk-tbl .warn{color:#B42318;font-weight:800}
+.wk-tbl .rank{font-weight:800;color:#94A3B8;width:26px}
+.wk-todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.wk-todo li{display:flex;gap:9px;font-size:12.5px;line-height:1.65;color:#16233A;word-break:keep-all;overflow-wrap:anywhere}
+.wk-todo .n{width:19px;height:19px;border-radius:50%;background:#14243D;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.wk-todo b{font-weight:800}
+.wk-empty{padding:26px 18px;text-align:center;font-size:12.5px;color:#64748B;line-height:1.7}
+.wk-foot{padding:12px 22px 15px;background:#F7F9FC;border-top:1px solid #E6ECF3;font-size:10.5px;color:#64748B;line-height:1.7}
+.wk-foot b{color:#334155;font-weight:800}
+@media (max-width:640px){
+  .wk-seg button{font-size:14px;min-height:40px;padding:9px 14px}
+  .wk-top{padding:16px 15px 14px}
+  .wk-top h3{font-size:18px}
+  .wk-top h3 span{display:block;margin:3px 0 0;font-size:12px}
+  .wk-kpis{grid-template-columns:minmax(0,1fr)}
+  .wk-kpi{border-right:0;border-bottom:1px solid #E6ECF3;padding:11px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "d v";align-items:center;gap:2px 10px}
+  .wk-kpi:last-child{border-bottom:0}
+  .wk-kpi span{grid-area:l}
+  .wk-kpi b{grid-area:v;font-size:20px;margin-top:0;text-align:right;align-self:center}
+  .wk-kpi em{grid-area:d;margin-top:0;justify-self:start}
+  .wk-body{padding:2px 14px 14px}
+  .wk-tbl{font-size:12.5px;min-width:0}
+  .wk-tbl th,.wk-tbl td{padding:6px 5px}
+  .wk-tbl td{vertical-align:top}
+  .wk-tbl .nm{white-space:normal;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wk-tbl .code{font-size:10px}
+  .wk-tbl .rank{width:18px}
+  .wk-bar .v{font-size:9.5px}
+  .wk-bars{height:124px;gap:6px}
+}
+@media (max-width:1023px){
+  body[data-scope="weekly"] #zone-week>.zone-h{order:3}
+  body[data-scope="weekly"] #sec-week{order:4}
+}
 </style>
 </head>
 <body data-scope="all">
@@ -761,6 +853,7 @@ footer .acts{justify-content:center;margin-top:4px}
     <button type="button" role="tab" data-scope="andmarch" aria-selected="false">🛍️ 앤드마치<span class="sc-n" id="scNand">–</span></button>
     <button type="button" role="tab" data-scope="market" aria-selected="false">📈 마치마켓<span class="sc-n" id="scNmarket">–</span></button>
     <button type="button" role="tab" data-scope="chat" aria-selected="false">💬 AI 회의실<span class="sc-n" id="scNchat">–</span></button>
+    <button type="button" role="tab" data-scope="weekly" aria-selected="false">📊 주간보고</button>
   </nav>
 
   <div id="note"></div>
@@ -921,6 +1014,24 @@ footer .acts{justify-content:center;margin-top:4px}
     </div>
   </section>
   </section><!-- /zone-chat -->
+
+  <section class="zone zone-week" id="zone-week" data-tabs="weekly" aria-label="주간보고">
+  <div class="zone-h">
+    <span class="zh-k" aria-hidden="true">📊</span>
+    <h2>주간보고</h2>
+    <span class="zh-sub">앤드마치 주간 실적 · 월~일 기준</span>
+    <span class="zh-n" id="zoneWeekN">–</span>
+  </div>
+  <section class="sec sec-week" id="sec-week" data-tabs="weekly" aria-labelledby="wkHead">
+    <div class="sec-h">
+      <div class="ceo-ht"><h2 id="wkHead">📊 앤드마치 주간 실적</h2><span class="ceo-badge wk-badge2">WEEKLY REPORT</span></div>
+      <div class="wk-acts" id="wkActs"></div>
+    </div>
+    <div class="sec-b">
+      <div id="wkBody"><div class="skel" style="height:220px"></div></div>
+    </div>
+  </section>
+  </section><!-- /zone-week -->
 
   <footer>
     <div id="footInfo"></div>
@@ -1823,7 +1934,7 @@ function renderFoot(){
 
 function render(){
   try{
-    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderTasks();renderMeeting();renderMarch();renderAutomation();renderFoot();renderScopeCounts();applyScope();
+    renderNote();renderHead();renderStaff();renderInbox();renderAreas();renderChannels();renderTasks();renderMeeting();renderMarch();renderAutomation();renderFoot();renderWeekly();renderScopeCounts();applyScope();
   }catch(e){
     console.error(e);
     $("note").innerHTML='<div class="note err">화면을 그리지 못했어요: '+esc(e&&e.message||e)+"</div>";
@@ -2424,7 +2535,7 @@ async function doDeleteTask(id){
 
 /* ---------- 9-d. 영역 전환 (전체 본부 / 앤드마치 / 마치마켓 / AI 회의실) ---------- */
 const SCOPE_KEY="andmarch.office.scope.v1";
-const SCOPES=["all","andmarch","market","chat"];
+const SCOPES=["all","andmarch","market","chat","weekly"];
 let SCOPE="all";
 /* 탭별 구역 헤더·섹션 제목 — 같은 화면을 탭에 맞는 이름으로 보여 준다 */
 const SCOPE_UI={
@@ -2435,7 +2546,9 @@ const SCOPE_UI={
   market:{k:"📈",t:"마치마켓 본부",s:"조건 충족 스캔 · 모의매매 · 업비트 그리드",
     task:"④ 마치마켓 지시 · 업무함",auto:"⑤ 마치마켓 자동화 현황"},
   chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 클로드 · GPT",
-    task:"④ 대표님 지시 · 업무함",auto:"⑤ AI 회의실 자동화"}
+    task:"④ 대표님 지시 · 업무함",auto:"⑤ AI 회의실 자동화"},
+  weekly:{k:"📊",t:"주간보고",s:"월~일 주간 실적 · 시트 판매내역을 그대로 집계",
+    task:"④ 대표님 지시 · 업무함",auto:"⑤ 전체 자동화 현황"}
 };
 
 function readScope(){
@@ -2453,7 +2566,7 @@ function setScope(v,opts){
     try{history.replaceState(null,"",location.pathname+location.search+(v==="all"?"":"#"+v))}catch(e){}
   }
   applyScope();
-  renderTasks();renderAutomation();renderScopeCounts();
+  renderTasks();renderAutomation();renderScopeCounts();renderWeekly();
   if(v==="market"&&!MARCH_JSON&&!MARCH_LOADING)fetchMarch();
 }
 function syncScopeUI(){
@@ -3139,6 +3252,218 @@ async function load(opts){
   }
 }
 
+/* ---------- 9-f. 📊 주간보고 — 시트 판매내역을 런타임에 집계 (월~일) ---------- */
+let WK_VIEW="last";            /* last = 지난주 완결 주(기본) · this = 이번 주(진행 중) */
+let WK_SNAP=null, WK_SNAP_TRIED=false;
+const WK_CH=["쿠팡","에이블리","스마트스토어","당근","기타"];
+const WK_CH_COLOR={"쿠팡":"#1E3A5F","에이블리":"#3B6FA8","스마트스토어":"#5B8FC9","당근":"#7EA6D4","기타":"#B6C4D6"};
+const WK_SNAP_URL="weekly/snapshot.json";
+
+function wkTodayIso(){const d=new Date(Date.now()+9*3600*1000);return d.toISOString().slice(0,10)}
+function wkMonday(iso){
+  const d=new Date(String(iso).slice(0,10)+"T00:00:00Z");
+  const dow=(d.getUTCDay()+6)%7;
+  d.setUTCDate(d.getUTCDate()-dow);
+  return d.toISOString().slice(0,10);
+}
+function wkShort(iso){return Number(String(iso).slice(5,7))+"/"+Number(String(iso).slice(8,10))}
+function wkRange(mon){return wkShort(mon)+"~"+wkShort(CORE.addDays(mon,6))}
+function wkWon(n){return Math.round(Number(n)||0).toLocaleString("ko-KR")}
+function wkPct(a,b){if(!b)return null;return Math.round((a-b)/b*1000)/10}
+function wkDelta(v){
+  if(v==null)return '<em>비교 불가</em>';
+  const cls=v>0?"up":(v<0?"down":"");
+  return '<em class="'+cls+'">'+(v>0?"▲":(v<0?"▼":"–"))+" "+Math.abs(v).toFixed(1)+"%</em>";
+}
+function wkAgg(rows){
+  let rev=0,qty=0,zero=0;const ords={};
+  (rows||[]).forEach(function(x){rev+=x.pay;qty+=x.qty;if(!(x.pay>0))zero++;if(x.orderNo)ords[x.orderNo]=1});
+  const u=Object.keys(ords).length;
+  return {rev:Math.round(rev),rows:(rows||[]).length,qty:qty,zero:zero,orders:u,count:(u||(rows||[]).length)};
+}
+
+/** 주간 집계 — 숫자·문자열만 담은 순수 객체(JSON 저장 가능) */
+function weeklyData(m){
+  const sales=(m&&m.sales)||[];
+  const valid=sales.filter(function(x){return x.date&&!/취소|반품/.test(x.st)});
+  const today=wkTodayIso(), mon0=wkMonday(today);
+  const weeks=[];for(let i=0;i<14;i++)weeks.push(CORE.addDays(mon0,-7*i));
+  const pick=function(mon){const end=CORE.addDays(mon,6);return valid.filter(function(x){return x.date>=mon&&x.date<=end})};
+  const cur=pick(weeks[0]), last=pick(weeks[1]), prev=pick(weeks[2]);
+  const curA=wkAgg(cur), lastA=wkAgg(last), prevA=wkAgg(prev);
+  /* 이번 주는 아직 진행 중이므로 지난주 '같은 기간'과 버린다 */
+  const spanDays=Math.max(0,Math.min(6,Math.round((new Date(today+"T00:00:00Z")-new Date(weeks[0]+"T00:00:00Z"))/864e5)));
+  const sameEnd=CORE.addDays(weeks[1],spanDays);
+  const sameA=wkAgg(valid.filter(function(x){return x.date>=weeks[1]&&x.date<=sameEnd}));
+
+  const bars=[];
+  for(let i=5;i>=1;i--){bars.push({label:wkShort(weeks[i]),range:wkRange(weeks[i]),rev:wkAgg(pick(weeks[i])).rev,cur:false});}
+  bars.push({label:"이번 주",range:wkRange(weeks[0]),rev:curA.rev,cur:true});
+
+  /* 최근 4주 = 지난주 포함 과거 4개 완결 주 */
+  const f4from=weeks[4], f4to=CORE.addDays(weeks[1],6);
+  const four=valid.filter(function(x){return x.date>=f4from&&x.date<=f4to});
+  const chMap={};
+  four.forEach(function(x){const k=WK_CH.indexOf(x.ch)>=0?x.ch:"기타";const o=chMap[k]||(chMap[k]={ch:k,rev:0,n:0});o.rev+=x.pay;o.n++});
+  const chRev=Object.keys(chMap).reduce(function(a,k){return a+chMap[k].rev},0)||1;
+  const channels=WK_CH.filter(function(c){return chMap[c]}).map(function(c){
+    const o=chMap[c];return {ch:c,rev:Math.round(o.rev),n:o.n,share:Math.round(o.rev/chRev*1000)/10,color:WK_CH_COLOR[c]};
+  }).sort(function(a,b){return b.rev-a.rev});
+
+  const pMap={};
+  four.forEach(function(x){const k=x.code||("이름:"+(x.name||""));const o=pMap[k]||(pMap[k]={code:x.code||"",name:x.name||"",qty:0,rev:0,n:0});o.qty+=x.qty;o.rev+=x.pay;o.n++});
+  const top=Object.keys(pMap).map(function(k){return pMap[k]})
+    .sort(function(a,b){return b.rev-a.rev}).slice(0,5)
+    .map(function(o){return {code:o.code,name:o.name,qty:o.qty,rev:Math.round(o.rev),n:o.n}});
+
+  /* 재고 경고 — 현재고 0~1 인데 최근 8주 판매 이력 있음 */
+  const st=(m&&m.stock)||{};
+  const sold8={}, from8=CORE.addDays(weeks[1],-49), to8=CORE.addDays(weeks[1],6);
+  valid.filter(function(x){return x.date>=from8&&x.date<=to8}).forEach(function(x){if(x.code)sold8[x.code]=(sold8[x.code]||0)+x.qty});
+  const warn=Object.keys(st).filter(function(c){return Number(st[c].cur)<=1&&(sold8[c]||0)>0})
+    .map(function(c){return {code:c,name:st[c].name||"",cur:Number(st[c].cur||0),sold:sold8[c]||0}})
+    .sort(function(a,b){return a.cur-b.cur||b.sold-a.sold});
+
+  /* 이번 주 할 일 3줄 — 데이터에서 바로 뽑는다 */
+  const todo=[];
+  if(warn.length){
+    const head=warn.slice(0,3).map(function(w){return (w.name||w.code)+"("+w.cur+")"}).join(" · ");
+    todo.push("<b>재고 경고 "+warn.length+"종</b> — "+esc(head)+(warn.length>3?" 외":"")+". 매입·실사로 먼저 막아 주세요.");
+  }else{
+    todo.push("<b>재고 경고 없음</b> — 현재고 0~1 품목 중 최근 8주 판매가 있는 상품이 없어요.");
+  }
+  const openTasks=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !meetingOf(t)&&t.status!=="done"});
+  const thisWeekTasks=openTasks.filter(function(t){return String(t.created_at||"")>=weeks[0]});
+  if(thisWeekTasks.length){
+    todo.push("<b>이번 주 지시 "+thisWeekTasks.length+"건 진행 중</b> — "+esc(taskTitleText(thisWeekTasks[0]).slice(0,60))+(thisWeekTasks.length>1?" 외 "+(thisWeekTasks.length-1)+"건":""));
+  }else{
+    todo.push("<b>이번 주 새 지시 없음</b> — 업무함에서 이번 주 할 일을 지시로 남겨 두면 여기에 쌓입니다.");
+  }
+  const topCh=channels[0];
+  const dPct=wkPct(lastA.rev,prevA.rev);
+  todo.push("<b>지난주 "+wkWon(lastA.rev)+"원</b> · 전주 대비 "+(dPct==null?"비교 불가":((dPct>0?"+":"")+dPct.toFixed(1)+"%"))+
+    (topCh?" · "+topCh.ch+" 비중 "+topCh.share+"%":""));
+
+  return {
+    today:today, generated:(m&&m.generatedAt)||"",
+    cur:{mon:weeks[0],label:wkRange(weeks[0]),agg:curA},
+    last:{mon:weeks[1],label:wkRange(weeks[1]),agg:lastA},
+    prev:{mon:weeks[2],label:wkRange(weeks[2]),agg:prevA},
+    same:{label:wkShort(weeks[1])+"~"+wkShort(sameEnd),agg:sameA},
+    bars:bars, channels:channels, top:top, warn:warn.slice(0,12), warnN:warn.length, todo:todo,
+    zeroLast:lastA.zero, zeroCur:curA.zero,
+    fourLabel:wkShort(f4from)+"~"+wkShort(f4to)
+  };
+}
+
+function loadWeeklySnapshot(){
+  if(WK_SNAP_TRIED)return;
+  WK_SNAP_TRIED=true;
+  fetch(WK_SNAP_URL+"?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){if(j&&j.data){WK_SNAP=j;renderWeekly();}})
+    .catch(function(){});
+}
+
+function wkKpi(label,value,unit,delta,note){
+  return '<div class="wk-kpi"><span>'+esc(label)+'</span><b>'+value+(unit?'<i>'+esc(unit)+"</i>":"")+"</b>"+
+    (delta!=null?wkDelta(delta):"")+(note?'<em>'+esc(note)+"</em>":"")+"</div>";
+}
+
+function weeklyHtml(d,snapAt){
+  const isThis=WK_VIEW==="this";
+  const view=isThis?d.cur:d.last;
+  const base=(isThis?(d.same||d.last):d.prev)||{label:"",agg:{rev:0,count:0}};
+  const agg=view.agg, bagg=base.agg;
+  const revPct=wkPct(agg.rev,bagg.rev), cntPct=wkPct(agg.count,bagg.count);
+  const maxBar=Math.max.apply(null,d.bars.map(function(b){return b.rev}))||1;
+  const totalCh=d.channels.reduce(function(a,c){return a+c.rev},0)||1;
+
+  let h='<article class="wk-sheet">';
+  h+='<div class="wk-top"><div class="wk-eyebrow"><span class="wk-flag">ANDMARCH</span>'+
+     (isThis?'<span class="wk-flag live">이번 주 진행 중</span>':'<span>지난주 완결</span>')+
+     '<span>'+esc(view.label)+"</span></div>"+
+     '<h3>앤드마치 주간 실적 보고'+(isThis?' <span>이번 주 · 진행 중</span>':'')+"</h3>"+
+     '<p>'+(isThis?"월요일부터 오늘까지 집계입니다. 주가 끝나면 확정 숫자로 바뀝니다.":"월~일 완결 주 기준입니다. 기본 화면은 지난주입니다.")+"</p></div>";
+
+  h+='<div class="wk-kpis">'+wkKpi("매출(결제액)",wkWon(agg.rev),"원",revPct)+
+     wkKpi("주문건수",wkWon(agg.count),"건",cntPct)+
+     wkKpi(isThis?"지난주 같은 기간 대비":"전주 대비",revPct==null?"–":((revPct>0?"+":"")+revPct.toFixed(1)),"%",null,
+       (isThis?"지난주 "+base.label+" ":"전주 ")+wkWon(bagg.rev)+"원")+"</div>";
+
+  h+='<div class="wk-body">';
+  /* ② 최근 5주 + 이번 주 막대 */
+  h+='<section class="wk-block"><h4>주간 매출 추이 <small>최근 5주 + 이번 주(점선)</small></h4><div class="wk-bars">'+
+     d.bars.map(function(b){
+       const hh=Math.max(2,Math.round(b.rev/maxBar*100));
+       return '<div class="wk-bar'+(b.cur?" cur":"")+'" title="'+esc(b.range+" · "+wkWon(b.rev)+"원")+'">'+
+         '<span class="v">'+(b.rev?Math.round(b.rev/10000)+"만":"0")+'</span><i style="height:'+hh+'%"></i><span class="k">'+esc(b.label)+"</span></div>";
+     }).join("")+"</div></section>";
+
+  /* ③ 채널 비중 (최근 4주) */
+  h+='<section class="wk-block"><h4>채널 비중 <small>'+esc(d.fourLabel)+" · 매출 "+wkWon(totalCh)+"원</small></h4>";
+  if(d.channels.length){
+    h+='<div class="wk-stack">'+d.channels.map(function(c){
+      return '<i style="width:'+Math.max(1,c.rev/totalCh*100).toFixed(1)+"%;background:"+c.color+'" title="'+esc(c.ch+" "+c.share+"%")+'"></i>';
+    }).join("")+"</div>";
+    h+='<div class="wk-leg">'+d.channels.map(function(c){
+      return '<span><i style="background:'+c.color+'"></i>'+esc(c.ch)+" <b>"+c.share.toFixed(1)+"%</b> <em>"+wkWon(c.rev)+"원 · "+c.n+"건</em></span>";
+    }).join("")+"</div>";
+  }else h+='<div class="wk-empty">최근 4주 판매가 없어요.</div>';
+  h+="</section>";
+
+  /* ④ 상위 상품 5개 */
+  h+='<section class="wk-block"><h4>상위 상품 5개 <small>'+esc(d.fourLabel)+" · 매출 순</small></h4>";
+  if(d.top.length){
+    h+='<div class="wk-tblwrap"><table class="wk-tbl"><thead><tr><th>#</th><th>상품</th><th class="num">수량</th><th class="num">매출</th></tr></thead><tbody>'+
+      d.top.map(function(p,i){
+        return '<tr><td class="rank">'+(i+1)+"</td><td><div class=\"nm\">"+esc(p.name||p.code)+"</div><div class=\"code\">"+esc(p.code||"-")+"</div></td>"+
+          '<td class="num">'+wkWon(p.qty)+"</td><td class=\"num\">"+wkWon(p.rev)+"원</td></tr>";
+      }).join("")+"</tbody></table></div>";
+  }else h+='<div class="wk-empty">최근 4주 판매 상품이 없어요.</div>';
+  h+="</section>";
+
+  /* ⑤ 재고 경고 */
+  h+='<section class="wk-block"><h4>재고 경고 <small>현재고 0~1 · 최근 8주 판매 이력 '+(d.warnN)+'종</small></h4>';
+  if(d.warn.length){
+    h+='<div class="wk-tblwrap"><table class="wk-tbl"><thead><tr><th>코드</th><th>상품</th><th class="num">현재고</th><th class="num">8주 판매</th></tr></thead><tbody>'+
+      d.warn.map(function(w){
+        return '<tr><td class="code">'+esc(w.code)+"</td><td><div class=\"nm\">"+esc(w.name||"-")+"</div></td>"+
+          '<td class="num '+(w.cur<=0?"warn":"")+'">'+w.cur+"</td><td class=\"num\">"+wkWon(w.sold)+"</td></tr>";
+      }).join("")+"</tbody></table></div>"+
+      (d.warnN>d.warn.length?'<div class="wk-leg"><span><em>외 '+(d.warnN-d.warn.length)+"종은 표에서 생략</em></span></div>":"");
+  }else h+='<div class="wk-empty">재고 경고가 없어요.</div>';
+  h+="</section>";
+
+  /* ⑥ 이번 주 할 일 3줄 */
+  h+='<section class="wk-block"><h4>이번 주 할 일</h4><ul class="wk-todo">'+
+     d.todo.map(function(t,i){return '<li><span class="n">'+(i+1)+"</span><span>"+t+"</span></li>"}).join("")+"</ul></section>";
+
+  h+='</div><div class="wk-foot"><b>기준</b> 앤드마치_판매내역 · 월~일 주 · 취소·반품 제외 · 결제액 합계 · 주문건수는 주문번호 기준'+
+     (d.zeroLast?'<br><b>주의</b> 지난주 결제액 0원 행 '+d.zeroLast+"건은 매출에 0으로 들어갑니다(에이블리 정산 전).":"")+
+     '<br><b>시트 기준 시각</b> '+esc(d.generated||"-")+(snapAt?' · <b>저장 스냅샷</b> '+esc(snapAt):"")+"</div></article>";
+  return h;
+}
+
+function renderWeekly(){
+  const box=$("wkBody"),acts=$("wkActs"),zn=$("zoneWeekN");
+  if(!box)return;
+  if(acts){
+    acts.innerHTML='<div class="wk-seg" role="group" aria-label="주 선택">'+
+      '<button type="button" data-wkview="last" aria-pressed="'+(WK_VIEW==="last"?"true":"false")+'">지난주</button>'+
+      '<button type="button" data-wkview="this" aria-pressed="'+(WK_VIEW==="this"?"true":"false")+'">이번 주</button></div>';
+  }
+  const d=MODEL?weeklyData(MODEL):(WK_SNAP?WK_SNAP.data:null);
+  if(!d){
+    box.innerHTML='<div class="wk-empty">시트를 불러오면 주간 실적이 여기에 나옵니다.<br>연결 설정에서 시트 웹앱 주소와 키를 넣어 주세요.</div>';
+    if(zn)zn.textContent="데이터 없음";
+    loadWeeklySnapshot();
+    return;
+  }
+  if(zn)zn.textContent=(WK_VIEW==="this"?"이번 주 ":"지난주 ")+(WK_VIEW==="this"?d.cur.label:d.last.label);
+  box.innerHTML=weeklyHtml(d,MODEL?"":(WK_SNAP&&WK_SNAP.generatedAt)||"");
+}
+
 /* ---------- 13. 이벤트 ---------- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-detail]");
@@ -3174,6 +3499,8 @@ document.addEventListener("click",e=>{
   if(at){e.preventDefault();useAutomationTask(at.getAttribute("data-auto-task"));return}
   const sc=e.target.closest("#scopeBar [data-scope]");
   if(sc){e.preventDefault();setScope(sc.getAttribute("data-scope"));return}
+  const wv=e.target.closest("[data-wkview]");
+  if(wv){e.preventDefault();WK_VIEW=wv.getAttribute("data-wkview")==="this"?"this":"last";renderWeekly();return}
   const gz=e.target.closest("[data-goscope]");
   if(gz){e.preventDefault();goZone(gz.getAttribute("data-goscope"));return}
   const gt=e.target.closest("[data-gotask]");
