@@ -678,6 +678,14 @@ footer .acts{justify-content:center;margin-top:4px}
 .bub.b-concl .b-body{background:var(--ok-bg);border-color:rgba(21,128,61,.25)}
 .bub.b-concl .b-who{color:var(--ok)}
 .mt-empty-note{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:10px;word-break:keep-all;overflow-wrap:anywhere}
+.mt-op{display:flex;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mt-op-who{flex:none;font-size:11px;font-weight:700;padding:7px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.mt-op-tx{flex:1;min-width:0;font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit}
+.mt-op-tx:focus{outline:none;border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
+.mt-op-go{flex:none;font-size:11.5px;font-weight:800;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);cursor:pointer;font:inherit}
+.mt-op-go:hover{border-color:var(--link);color:var(--link)}
+.mt-op-go:disabled{opacity:.5;cursor:default}
+@media (max-width:560px){.mt-op{flex-wrap:wrap}.mt-op-tx{flex:1 1 100%;order:3}.mt-op-go{flex:1 1 auto;order:4}}
 @media (prefers-color-scheme:dark){
   .a-andmarch{color:#9DBBE0}.a-market{color:#5EEAD4}.a-common{color:#A5B4FC}
   .bub.b-ceo .b-body{background:rgba(165,180,252,.1);border-color:rgba(165,180,252,.24)}
@@ -2811,7 +2819,7 @@ const MEET_PEOPLE=[
   {who:"GPT",name:"GPT",av:"G",cls:"p-gpt",role:"AI"}
 ];
 const BUB_CLS={"대표님":"b-ceo","삐끌":"b-pickle","클로드":"b-claude","GPT":"b-gpt","결론":"b-concl"};
-let MEET_AREA="", MEET_BUSY=false;
+let MEET_AREA="", MEET_BUSY=false, OP_BUSY=false;
 
 /** 업무 항목이 AI 회의실 안건인지 — 제목 `[회의:영역] 제목` */
 function meetingOf(t){
@@ -2873,7 +2881,7 @@ function meetItemHtml(x){
         (t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+
         (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+"</div></div>"+
       '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("안건 삭제: "+x.title)+'" title="삭제">×</button>'+
-    '</div><div class="mt-bubbles">'+bubs+"</div></article>";
+    '</div><div class="mt-bubbles">'+bubs+"</div>"+opHtml(t.id)+"</article>";
 }
 
 function renderMeetAreas(){
@@ -2932,6 +2940,37 @@ function renderMeeting(){
     return String(b.t.created_at||"").localeCompare(String(a.t.created_at||""));
   });
   box.innerHTML=items.map(meetItemHtml).join("");
+}
+
+const OP_WHOS=["대표님","삐끌","클로드","GPT","결론"];
+/** 안건 카드마다 붙는 의견 입력줄 — addOpinion(Code.gs v3)으로 메모에 [who] 블록을 이어 넣는다 */
+function opHtml(id){
+  return '<div class="mt-op" data-op="'+escAttr(id)+'">'+
+    '<select class="mt-op-who" aria-label="의견 작성자">'+
+      OP_WHOS.map(function(w){return '<option value="'+escAttr(w)+'">'+esc(w)+"</option>"}).join("")+
+    '</select>'+
+    '<input class="mt-op-tx" type="text" maxlength="380" autocomplete="off" placeholder="의견 남기기 (Enter)" aria-label="의견">'+
+    '<button class="mt-op-go" type="button" data-op-send="'+escAttr(id)+'">남기기</button></div>';
+}
+async function sendOpinion(id){
+  if(!id||OP_BUSY)return;
+  if(!MODEL||!Array.isArray(MODEL.tasks)){toast("새 Code.gs를 배포하면 의견을 남길 수 있어요.");return}
+  const btn=document.querySelector('[data-op-send="'+id+'"]');
+  const row=btn?btn.closest(".mt-op"):null;
+  if(!row)return;
+  const whoEl=row.querySelector(".mt-op-who"),txEl=row.querySelector(".mt-op-tx");
+  const who=whoEl?whoEl.value:"대표님";
+  const text=s(txEl?txEl.value:"");
+  if(!text){toast("의견을 적어 주세요.");if(txEl)txEl.focus();return}
+  OP_BUSY=true;btn.disabled=true;btn.textContent="남기는 중…";
+  try{
+    const j=await callAction("addOpinion",{id:id,who:who,text:text});
+    applyTasks(j);renderMeeting();renderScopeCounts();
+    toast(who+" 의견을 남겼어요.");
+  }catch(err){
+    const k=err&&err.kind;
+    toast(k==="bad_action"?"새 Code.gs(3버전)를 배포하면 바로 남길 수 있어요.":((err&&err.message)||"남기지 못했어요."));
+  }finally{OP_BUSY=false}
 }
 
 async function submitMeeting(){
@@ -3514,8 +3553,17 @@ document.addEventListener("click",e=>{
   if(gt){e.preventDefault();goTaskFilter(gt.getAttribute("data-gotask"));return}
   const ma=e.target.closest("[data-marea]");
   if(ma){e.preventDefault();const sel=$("mtArea");if(sel){sel.value=ma.getAttribute("data-marea")||"공통";syncMeetPills()}return}
+  const os=e.target.closest("[data-op-send]");
+  if(os){e.preventDefault();sendOpinion(os.getAttribute("data-op-send"));return}
   const mf=e.target.closest("[data-mfilter]");
   if(mf){e.preventDefault();MEET_AREA=mf.getAttribute("data-mfilter")||"";renderMeeting();return}
+});
+document.addEventListener("keydown",e=>{
+  const t=e.target.closest&&e.target.closest(".mt-op-tx");
+  if(!t||e.key!=="Enter"||e.isComposing)return;
+  e.preventDefault();
+  const row=t.closest(".mt-op");
+  if(row)sendOpinion(row.getAttribute("data-op"));
 });
 document.addEventListener("change",e=>{
   const tg=e.target.closest("[data-task-toggle]");
