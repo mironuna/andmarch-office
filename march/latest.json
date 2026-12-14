@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-14T09:06:27.996Z",
+ "generatedAt": "2026-12-14T09:35:49.067Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
@@ -24,26 +24,26 @@
   {
    "market": "KOSPI",
    "saved": 700,
-   "lecture": 10,
-   "support": 478,
+   "lecture": 11,
+   "support": 481,
    "retest": 661,
    "presurge": 53,
    "pattern": 678,
-   "patternbuy": 127,
+   "patternbuy": 126,
    "patterncore": 560,
-   "qualified_ind": 0,
-   "qualified": 0,
-   "priority": null,
-   "recommended": null,
+   "qualified_ind": 1,
+   "qualified": 1,
+   "priority": 1,
+   "recommended": 1,
    "stale": 0
   },
   {
    "market": "KOSDAQ",
    "saved": 891,
    "lecture": 3,
-   "support": 445,
-   "retest": 816,
-   "presurge": 70,
+   "support": 447,
+   "retest": 817,
+   "presurge": 71,
    "pattern": 825,
    "patternbuy": 31,
    "patterncore": 573,
@@ -55,12 +55,12 @@
   },
   {
    "market": "UPBIT",
-   "saved": 92,
+   "saved": 89,
    "lecture": 0,
    "support": 15,
-   "retest": 71,
+   "retest": 68,
    "presurge": 1,
-   "pattern": 78,
+   "pattern": 75,
    "patternbuy": 1,
    "patterncore": 16,
    "qualified_ind": 0,
@@ -74,9 +74,9 @@
   {
    "market": "NASDAQ",
    "reportedTotal": 5582,
-   "processed": 2977,
-   "success": 2972,
-   "errors": 5,
+   "processed": 1320,
+   "success": 1318,
+   "errors": 2,
    "errorSamples": [
     {
      "symbol": "CORZW",
@@ -85,23 +85,11 @@
     {
      "symbol": "DJTWW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "RGTIW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "RVMDW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "SVREW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     }
    ],
-   "status": "partial",
-   "startedAt": "2026-12-14T09:01:06.976Z",
-   "updatedAt": "2026-12-14T09:03:44.949Z",
+   "status": "running",
+   "startedAt": "2026-12-14T08:58:57.105Z",
+   "updatedAt": "2026-12-14T09:00:19.097Z",
    "trigger": "close",
    "total": 2977,
    "universeNote": "시가총액 $300M 이상"
@@ -119,8 +107,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-14T09:03:57.448Z",
-   "updatedAt": "2026-12-14T09:04:43.908Z",
+   "startedAt": "2026-12-14T09:33:28.757Z",
+   "updatedAt": "2026-12-14T09:34:13.670Z",
    "trigger": "close",
    "total": 700,
    "universeNote": "시가총액 상위 700종목"
@@ -170,8 +158,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-14T09:04:48.340Z",
-   "updatedAt": "2026-12-14T09:05:45.020Z",
+   "startedAt": "2026-12-14T09:34:17.795Z",
+   "updatedAt": "2026-12-14T09:35:09.962Z",
    "trigger": "close",
    "total": 900,
    "universeNote": "시가총액 상위 900종목"
@@ -179,15 +167,15 @@
   {
    "market": "UPBIT",
    "reportedTotal": 305,
-   "processed": 92,
-   "success": 92,
+   "processed": 89,
+   "success": 89,
    "errors": 0,
    "errorSamples": [],
    "status": "complete",
-   "startedAt": "2026-12-14T09:05:45.877Z",
-   "updatedAt": "2026-12-14T09:06:24.755Z",
+   "startedAt": "2026-12-14T09:35:11.015Z",
+   "updatedAt": "2026-12-14T09:35:43.659Z",
    "trigger": "close",
-   "total": 92,
+   "total": 89,
    "universeNote": "24시간 거래대금 10억 이상"
   }
  ],
@@ -225,6 +213,23 @@
    "rr": 5.164730371375818,
    "barDate": "2026-12-11",
    "horizonDays": 14
+  },
+  {
+   "market": "KOSPI",
+   "symbol": "036460.KS",
+   "name": "한국가스공사",
+   "score": 75,
+   "grade": "A",
+   "price": 36600,
+   "qualified": true,
+   "entryLow": 36380.8,
+   "entryHigh": 37101.1,
+   "stop": 35835.120833333334,
+   "target": 39000,
+   "riskPct": 0.021344400378167094,
+   "rr": 3.137750516149069,
+   "barDate": "2026-12-14",
+   "horizonDays": 13
   },
   {
    "market": "NASDAQ",
@@ -333,22 +338,6 @@
  "paper": null,
  "runs": [
   {
-   "market": "NASDAQ",
-   "status": "partial",
-   "total": 2977,
-   "success": 2972,
-   "errors": 5,
-   "seconds": 159
-  },
-  {
-   "market": "KOSPI",
-   "status": "partial",
-   "total": 700,
-   "success": 699,
-   "errors": 1,
-   "seconds": 50
-  },
-  {
    "market": "KOSDAQ",
    "status": "partial",
    "total": 900,
@@ -363,7 +352,31 @@
    "success": 92,
    "errors": 0,
    "seconds": 40
+  },
+  {
+   "market": "KOSPI",
+   "status": "partial",
+   "total": 700,
+   "success": 699,
+   "errors": 1,
+   "seconds": 49
+  },
+  {
+   "market": "KOSDAQ",
+   "status": "partial",
+   "total": 900,
+   "success": 891,
+   "errors": 9,
+   "seconds": 56
+  },
+  {
+   "market": "UPBIT",
+   "status": "complete",
+   "total": 89,
+   "success": 89,
+   "errors": 0,
+   "seconds": 34
   }
  ],
- "topCount": 8
+ "topCount": 9
 }
