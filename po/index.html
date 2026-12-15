@@ -389,7 +389,11 @@ select.chip{font-family:inherit;font-weight:600;color:var(--ink)}
   'use strict';
 
   /* ---------- 설정 ---------- */
-  var API = 'https://script.google.com/macros/s/AKfycbx1tOzRyNmURagkhSa1l9Ferqkadn7K2A4rkCgVdHGianAjFLRJW6cfmpSaCdj7j5VyFg/exec?key=andmarch';
+  /* 웹앱 주소·키는 코드에 적지 않는다. 사무실 화면(같은 사이트)에서 저장한 연결 설정을 함께 쓴다. */
+  var CFG_KEY = 'andmarch.office.cfg.v1';
+  function readCfg() {
+    try { var o = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); return o && o.url && o.key ? o : null; } catch (e) { return null; }
+  }
   var PRODUCTS_URL = 'products.json';
   var LS_KEY = 'andmarch_po_v1';
   var LS_THEME = 'andmarch_theme';
@@ -456,10 +460,13 @@ select.chip{font-family:inherit;font-weight:600;color:var(--ink)}
 
   /* ---------- 데이터 ---------- */
   function fetchModel() {
-    var url = API + (API.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+    var cfg = readCfg();
+    if (!cfg) return Promise.reject(new Error('연결 설정이 없어요. 사무실 화면(../)에서 연결 설정을 먼저 해 주세요.'));
     var ctl = window.AbortController ? new AbortController() : null;
     var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    return fetch(url, { cache: 'no-store', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    /* 키는 URL 이 아니라 POST 본문으로. view=po 를 모르는 예전 버전은 전체 응답(stock·cost 포함)을 돌려준다 */
+    return fetch(cfg.url, { method: 'POST', cache: 'no-store', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: cfg.key, view: 'po' }) })
       .then(function (r) {
         if (!r.ok) throw new Error('서버 응답 ' + r.status);
         return r.json();

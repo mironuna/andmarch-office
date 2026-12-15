@@ -10,8 +10,9 @@
    `https://mironuna.github.io/andmarch-office/`
 2. 처음 열면 `연결 설정`에서 데이터 주소(Apps Script 웹앱 URL)와 키를 한 번 입력합니다.
    입력값은 브라우저(localStorage)에만 저장되며 이 저장소에는 들어 있지 않습니다.
-3. 주소에 설정을 미리 실어 보낼 수도 있습니다.
-   `?url=<Apps Script 웹앱 URL>&key=<키>`
+3. 주소에 설정을 미리 실어 보낼 수도 있습니다. `#` 뒤 값은 서버로 전송되지 않으므로 이 형태를 권장합니다.
+   `#url=<Apps Script 웹앱 URL>&key=<키>` (예전 `?url=…&key=…`도 동작)
+4. 화면과 발주서(`po/`)는 키를 URL이 아니라 POST 본문으로 보냅니다. 발주서는 사무실 화면의 연결 설정을 같이 씁니다.
 
 ## 영역 탭
 
@@ -105,6 +106,14 @@
 | 7. 업비트 그리드 모의매매 | 그리드 개수·왕복·총손익 |
 | 8. AI 회의실 | `[회의:` 안건이 `업무` 탭에 쌓이는지 |
 | 9. 발송·CS 자동화 | 아직 예정 |
+
+## 사무실 API v4 (`office-api/`)
+
+- `Code.gs` — 시트에 붙는 Apps Script. 비밀키는 코드에 없고 스크립트 속성(`API_KEY` 관리용, `READ_KEY` AI용)에만 둡니다.
+- 응답을 `view`로 나눴습니다: `summary` · `tasks` · `meeting` · `stock_exceptions` · `holds` · `ledger` · `dashboard` · `weekly` · `sync` · `checkorder` · `po`. 기본 응답에서 주문번호·송장·구매자·연락처를 뺍니다.
+- 새 탭: `SKU원본` · `채널코드매핑`(이력 유지) · `수집큐`(기재대기/보류/기재됨/무시) · `재고원장`(기초재고 + 이벤트) · `동기화로그` · `변경이력`.
+- 쓰기는 POST + `who`, 모든 쓰기는 `변경이력`에 남습니다. 같은 SKU 재고 업무는 `upsertTask`로 한 건만 유지합니다.
+- 배포·복사본 검증·롤백 순서: [`office-api/DEPLOY.md`](office-api/DEPLOY.md). 테스트: `node office-api/test/run.js`.
 
 ## 홈 화면에 앱처럼 설치 (PWA)
 

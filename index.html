@@ -1309,13 +1309,17 @@ function clearCfg(){
   CFG=null;
 }
 /** ?url=…&key=… 로 열면 저장하고 주소창에서 지운다 */
+/** ?url=…&key=… 또는 #url=…&key=… 로 열면 저장하고 주소창에서 지운다.
+ *  # 뒤(fragment)는 서버로 전송되지 않으므로 공유 링크는 #url=…&key=… 형태를 권장 */
 function bootstrapFromQuery(){
-  let q;
+  let q,h;
   try{q=new URLSearchParams(location.search)}catch(e){return false}
-  const url=q.get("url"),key=q.get("key");
+  try{h=new URLSearchParams(String(location.hash||"").replace(/^#/,""))}catch(e){h=null}
+  let url=q.get("url"),key=q.get("key"),fromHash=false;
+  if(!(url&&key)&&h&&h.get("url")&&h.get("key")){url=h.get("url");key=h.get("key");fromHash=true}
   if(url&&key){
     saveCfg(url,key);
-    try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+    try{history.replaceState(null,"",location.pathname+(fromHash?"":location.hash))}catch(e){}
     return true;
   }
   return false;
@@ -1345,7 +1349,23 @@ function jsonp(base,key){
   });
 }
 
+/** 키를 URL 에 싣지 않도록 POST 본문(text/plain JSON)으로 보낸다 — preflight 없이 Apps Script 가 받는다 */
+async function postJson(base,body){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),20000);
+  let res;
+  try{
+    res=await fetch(normUrl(base),{method:"POST",redirect:"follow",cache:"no-store",signal:ctrl.signal,
+      headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  }finally{clearTimeout(timer)}
+  if(!res.ok)throw {kind:"http",message:"HTTP "+res.status};
+  const text=await res.text();
+  try{return JSON.parse(text)}catch(e){throw {kind:"notjson",message:"웹앱이 JSON 대신 페이지를 돌려줬어요"}}
+}
+
 async function requestSheet(cfg){
+  /* 1순위: POST(키는 본문) · 실패하면 예전 GET 으로 한 번 더 */
+  try{return await postJson(cfg.url,{key:cfg.key})}catch(e){if(e&&e.kind==="notjson")throw e}
   const url=buildUrl(cfg.url,cfg.key);
   const ctrl=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),20000);
@@ -2441,12 +2461,17 @@ function jsonpAction(action,params){
   });
 }
 
-/** 업무 탭 쓰기 요청 — GET(?action=) 으로 보내고, 막히면 JSONP 로 다시 시도 */
+/** 업무 탭 쓰기 요청 — POST(키·작성자는 본문)로 보내고, 막히면 예전 GET(?action=) → JSONP 순으로 다시 시도 */
 async function callAction(action,params){
   if(!CFG)throw {kind:"nocfg",message:"먼저 연결 설정을 해 주세요."};
   const url=buildActionUrl(CFG.url,CFG.key,action,params)+"&_="+Date.now();
   let j=null;
   try{
+    const body=Object.assign({key:CFG.key,action:action,who:"화면"},params||{});
+    j=await postJson(CFG.url,body);
+    if(j&&j.ok===false&&(j.error==="bad_action"||j.error==="server_error"))j=null;
+  }catch(e){j=null}
+  if(!j)try{
     const ctrl=new AbortController();
     const timer=setTimeout(()=>ctrl.abort(),20000);
     let res,text;
