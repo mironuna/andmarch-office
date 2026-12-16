@@ -54,9 +54,10 @@ const TASK_COLS  = 8; // A~H : id·team·title·note·status·created_at·done_a
 const TASK_TEAMS = ['대표실', '물류·주문', '발주·MD', '재고관리', '매출·재무'];
 const MAX_TASKS  = 1000;
 const TASK_TITLE_MAX = 200;
-const TASK_NOTE_MAX  = 500;
-const TASK_NOTE_OPINION_MAX = 4000;
-const OPINION_WHOS = ['대표님', '삐끌', '클로드', 'GPT', '결론'];
+const TASK_NOTE_MAX  = 2000;
+const TASK_NOTE_OPINION_MAX = 12000; // 의견이 쌓여도 잘리지 않게 (v3.1 값 유지)
+const OPINION_TEXT_MAX = 2000;
+const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
 // 쓰기 요청의 who(작성자)로 받을 수 있는 이름
 const WRITERS = ['대표님', '삐끌', '클로드', 'GPT', '뮤즈', '구름이', '주문관리', '아침보고', '비서실장', '화면'];
 
@@ -177,6 +178,12 @@ function answer_(p, method) {
     return { ok: false, error: 'post_required', message: '관리 키는 URL(GET)로 보낼 수 없습니다. POST 본문에 넣어 주세요.' };
   }
   try {
+    // v3.1 호환: action=meeting 은 읽기 (회의 안건 전체, 완료 포함)
+    if (action === 'meeting') {
+      const m = viewMeeting_({ done: p.done == null ? '1' : p.done });
+      m.action = 'meeting'; m.tasks = m.items;
+      return m;
+    }
     if (action) {
       const fn = WRITE_ACTIONS[action];
       if (!fn) return { ok: false, error: 'bad_action', message: '알 수 없는 action 입니다: ' + action };
@@ -1499,13 +1506,21 @@ function actAddTask_(p) {
   if (!title) return { ok: false, error: 'invalid_input', message: '지시 내용(title)을 입력해 주세요.' };
   if (title.length > TASK_TITLE_MAX) return { ok: false, error: 'invalid_input', message: '지시 내용은 ' + TASK_TITLE_MAX + '자까지 넣을 수 있어요.' };
   const team = normTeam_(p.team);
-  const note = text_(p.note).slice(0, TASK_NOTE_MAX);
+  let note = text_(p.note);
+  if (note.length > TASK_NOTE_MAX) return { ok: false, error: 'too_long', message: '메모는 ' + TASK_NOTE_MAX + '자까지 넣을 수 있어요.' };
   // 키가 붙는 업무는 중복 방지 경로로 보낸다
   if (taskKeyFromTitle_(title) || text_(p.taskKey)) return actUpsertTask_(p);
+  const clientId = cleanClientId_(p.client_id);
+  const now0 = kstNow_();
+  if (clientId && title.indexOf('[회의:') === 0 && note.indexOf('[대표님]') === 0) {
+    note = note.replace('[대표님]', '[대표님|' + now0 + '|' + clientId + ']');
+  }
   return withLock_(function () {
     const ss = openSheet_();
     const sh = ensureTasksTab_(ss);
-    const id = newTaskId_(), now = kstNow_();
+    const dupRow = findTaskByClientId_(sh, clientId);
+    if (dupRow) return { ok: true, action: 'addTask', duplicate: true, task: taskObj_(sh, dupRow), tasks: readTasks_(ss, tzOf_(ss)) };
+    const id = newTaskId_(), now = now0;
     sh.appendRow([id, team, title, note, 'open', now, '', '']);
     audit_(ss, p.__who, 'addTask', id, '', title);
     bustCache_();
@@ -1587,7 +1602,20 @@ function actToggleTask_(p) {
   });
 }
 
-/** 안건·지시 메모에 `[참여자] 의견` 블록을 이어 넣는다 (AI 회의실 말풍선) */
+function cleanClientId_(v) {
+  return String(v == null ? '' : v).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+}
+function findTaskByClientId_(sh, clientId) {
+  if (!clientId || sh.getLastRow() < 2) return 0;
+  const notes = sh.getRange(2, 4, sh.getLastRow() - 1, 1).getValues();
+  const needle = '|' + clientId + ']';
+  for (let i = 0; i < notes.length; i++) {
+    if (String(notes[i][0] || '').indexOf(needle) >= 0) return i + 2;
+  }
+  return 0;
+}
+
+/** 안건·지시 메모에 `[참여자|시각|client_id] 의견` 블록을 이어 넣는다 (AI 회의실 말풍선, v3.1 형식) */
 function actAddOpinion_(p) {
   const id = text_(p.id);
   const who = text_(p.who);
@@ -1595,6 +1623,8 @@ function actAddOpinion_(p) {
   if (!id) return { ok: false, error: 'invalid_input', message: 'id 가 필요합니다.' };
   if (OPINION_WHOS.indexOf(who) < 0) return { ok: false, error: 'invalid_input', message: 'who 는 ' + OPINION_WHOS.join('·') + ' 중 하나여야 합니다.' };
   if (!text) return { ok: false, error: 'invalid_input', message: '의견(text)을 입력해 주세요.' };
+  if (text.length > OPINION_TEXT_MAX) return { ok: false, error: 'too_long', message: '의견은 ' + OPINION_TEXT_MAX + '자까지 넣을 수 있어요.' };
+  const clientId = cleanClientId_(p.client_id);
   return withLock_(function () {
     const ss = openSheet_();
     const sh = ss.getSheetByName(TASKS_TAB);
@@ -1602,7 +1632,12 @@ function actAddOpinion_(p) {
     const row = findTaskRow_(sh, id);
     if (!row) return { ok: false, error: 'not_found', message: '해당 안건을 찾지 못했어요. 삭제됐을 수 있습니다.' };
     const before = text_(sh.getRange(row, 4).getValue());
-    const block = '[' + who + '] ' + text.replace(/\r\n/g, '\n');
+    if (clientId && before.indexOf('|' + clientId + ']') >= 0) {
+      return { ok: true, action: 'addOpinion', duplicate: true, task: taskObj_(sh, row), tasks: readTasks_(ss, tzOf_(ss)) };
+    }
+    const stamp = kstNow_();
+    const header = clientId ? '[' + who + '|' + stamp + '|' + clientId + ']' : '[' + who + '|' + stamp + ']';
+    const block = header + ' ' + text.replace(/\r\n/g, '\n');
     const note = before ? before + '\n' + block : block;
     if (note.length > TASK_NOTE_OPINION_MAX) return { ok: false, error: 'too_long', message: '메모가 ' + TASK_NOTE_OPINION_MAX + '자를 넘어요. 앞 의견을 정리한 뒤 다시 시도해 주세요.' };
     sh.getRange(row, 4).setValue(note);

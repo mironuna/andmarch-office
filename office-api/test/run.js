@@ -299,6 +299,22 @@ test('tasks·meeting 분리: 업무함에 회의 안건 없음, 회의실엔 회
   assert.ok(t.tasks.every((x) => x.status === 'open'));
   assert.deepStrictEqual(m.items.map((x) => x.id), ['t_2']);
 });
+test('v3.1 호환: action=meeting 읽기, client_id 로 의견·안건 중복 방지, 구름이 허용', () => {
+  const g = fresh();
+  const m = g.get({ key: ADMIN, action: 'meeting' });
+  assert.strictEqual(m.ok, true); assert.deepStrictEqual(m.tasks.map((x) => x.id), ['t_2']);
+  const o1 = P(g, { who: '구름이', action: 'addOpinion', id: 't_2', text: '의견A', client_id: 'op_abc' });
+  const o2 = P(g, { who: '구름이', action: 'addOpinion', id: 't_2', text: '의견A', client_id: 'op_abc' });
+  assert.strictEqual(o1.ok, true); assert.strictEqual(o2.duplicate, true);
+  const note = P(g, { view: 'meeting' }).items[0].note;
+  assert.strictEqual(note.split('|op_abc]').length - 1, 1);
+  assert.ok(/\[구름이\|\d{4}-\d\d-\d\d \d\d:\d\d\|op_abc\] 의견A/.test(note));
+  const a1 = P(g, { action: 'addTask', title: '[회의:앤드마치] 새 안건', note: '[대표님] 내용', client_id: 'mt_1' });
+  const a2 = P(g, { action: 'addTask', title: '[회의:앤드마치] 새 안건', note: '[대표님] 내용', client_id: 'mt_1' });
+  assert.strictEqual(a2.duplicate, true); assert.strictEqual(a2.task.id, a1.task.id);
+  const big = P(g, { who: '클로드', action: 'addOpinion', id: 't_2', text: 'x'.repeat(2001) });
+  assert.strictEqual(big.error, 'too_long');
+});
 test('stock_exceptions: 음수·불일치·기본코드 행·재고 없는 코드·판매내역 중복 줄', () => {
   const g = fresh();
   const e = P(g, { view: 'stock_exceptions' });
