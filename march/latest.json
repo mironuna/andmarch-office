@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generatedAt": "2026-12-16T09:38:47.537Z",
+ "generatedAt": "2026-12-16T23:37:15.738Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 2983,
-   "lecture": 13,
-   "support": 1611,
-   "retest": 2590,
-   "presurge": 140,
-   "pattern": 2648,
-   "patternbuy": 683,
-   "patterncore": 1980,
-   "qualified_ind": 3,
-   "qualified": 3,
-   "priority": 3,
-   "recommended": 3,
+   "saved": 2986,
+   "lecture": 16,
+   "support": 1629,
+   "retest": 2582,
+   "presurge": 134,
+   "pattern": 2664,
+   "patternbuy": 663,
+   "patterncore": 1973,
+   "qualified_ind": 4,
+   "qualified": 4,
+   "priority": 4,
+   "recommended": 4,
    "stale": 0
   },
   {
@@ -74,8 +74,8 @@
   {
    "market": "NASDAQ",
    "reportedTotal": 5585,
-   "processed": 2974,
-   "success": 2969,
+   "processed": 2973,
+   "success": 2968,
    "errors": 5,
    "errorSamples": [
     {
@@ -100,10 +100,10 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-15T23:33:29.349Z",
-   "updatedAt": "2026-12-15T23:35:58.423Z",
+   "startedAt": "2026-12-16T23:33:24.222Z",
+   "updatedAt": "2026-12-16T23:37:07.840Z",
    "trigger": "close",
-   "total": 2974,
+   "total": 2973,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -210,6 +210,23 @@
    "horizonDays": 43
   },
   {
+   "market": "NASDAQ",
+   "symbol": "TNGX",
+   "name": "Tango Therapeutics, Inc. - Common Stock",
+   "score": 88,
+   "grade": "A",
+   "price": 25.74,
+   "qualified": true,
+   "entryLow": 25.2724,
+   "entryHigh": 26.0306,
+   "stop": 24.893330499331157,
+   "target": 30.149999618530273,
+   "riskPct": 0.03401189213350775,
+   "rr": 5.208645210548649,
+   "barDate": "2026-12-16",
+   "horizonDays": 11
+  },
+  {
    "market": "KOSPI",
    "symbol": "214980.KS",
    "name": "KODEX 단기채권PLUS",
@@ -230,65 +247,57 @@
    "market": "NASDAQ",
    "symbol": "HSIC",
    "name": "Henry Schein, Inc. - Common Stock",
-   "score": 73,
+   "score": 77,
    "grade": "A",
-   "price": 83.61,
+   "price": 84.08,
    "qualified": true,
    "entryLow": 82.82,
    "entryHigh": 84.8786,
    "stop": 81.57769969940185,
    "target": 89.83000183105469,
-   "riskPct": 0.02491245669390474,
-   "rr": 3.0605709947728434,
-   "barDate": "2026-12-15",
-   "horizonDays": 18
+   "riskPct": 0.03067385009473589,
+   "rr": 2.297883987415207,
+   "barDate": "2026-12-16",
+   "horizonDays": 16
   },
   {
    "market": "NASDAQ",
-   "symbol": "NBIX",
-   "name": "Neurocrine Biosciences, Inc. - Common Stock",
-   "score": 56,
+   "symbol": "WDFC",
+   "name": "WD-40 Company - Common Stock",
+   "score": 77,
    "grade": "A",
-   "price": 163.86,
+   "price": 222.53,
    "qualified": true,
-   "entryLow": 158.644,
-   "entryHigh": 163.403,
-   "stop": 156.2638478857676,
-   "target": 177.6199951171875,
-   "riskPct": 0.048611069209923086,
-   "rr": 1.8114425822829374,
-   "barDate": "2026-12-15",
-   "horizonDays": 32
+   "entryLow": 220.553,
+   "entryHigh": 225.211,
+   "stop": 217.24478554026288,
+   "target": 237.16000366210938,
+   "riskPct": 0.024328377898186426,
+   "rr": 2.7681011571609746,
+   "barDate": "2026-12-16",
+   "horizonDays": 16
   },
   {
    "market": "NASDAQ",
-   "symbol": "FSV",
-   "name": "FirstService Corporation - Common Shares",
-   "score": 47,
+   "symbol": "SNPS",
+   "name": "Synopsys, Inc. - Common Stock",
+   "score": 60,
    "grade": "A",
-   "price": 154.42,
+   "price": 451.12,
    "qualified": true,
-   "entryLow": 151.421,
-   "entryHigh": 155.23,
-   "stop": 149.1496901702881,
-   "target": 164.35000610351562,
-   "riskPct": 0.03533569525112634,
-   "rr": 1.8841418636444602,
-   "barDate": "2026-12-15",
-   "horizonDays": 12
+   "entryLow": 450.231,
+   "entryHigh": 452.995,
+   "stop": 443.4777005894979,
+   "target": 467.2699890136719,
+   "riskPct": 0.017232646686701436,
+   "rr": 2.1132388758336393,
+   "barDate": "2026-12-16",
+   "horizonDays": 5
   }
  ],
  "watchCount": 4,
  "paper": null,
  "runs": [
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 108,
-   "success": 108,
-   "errors": 0,
-   "seconds": 55
-  },
   {
    "market": "NASDAQ",
    "status": "partial",
@@ -320,7 +329,15 @@
    "success": 104,
    "errors": 0,
    "seconds": 48
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2973,
+   "success": 2968,
+   "errors": 5,
+   "seconds": 10
   }
  ],
- "topCount": 5
+ "topCount": 6
 }
