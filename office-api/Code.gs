@@ -1,5 +1,5 @@
 /**
- * 앤드마치 본부 사무실 · 시트 웹 API (v3 — 업무함 + AI 회의실 의견)
+ * 앤드마치 본부 사무실 · 시트 웹 API (v3.1 — 업무함 + AI 회의실 흐름 개선)
  * ───────────────────────────────────────────────────────────────
  * 이 파일은 구글 시트(앤드마치_판매내역)에 붙여서 쓰는 Apps Script입니다.
  *
@@ -20,7 +20,8 @@
  *   GET/POST  ?key=비밀키&action=addTask&team=물류·주문&title=지시내용&note=메모
  *   GET/POST  ?key=비밀키&action=toggleTask&id=t_…
  *   GET/POST  ?key=비밀키&action=deleteTask&id=t_…
- *   GET/POST  ?key=비밀키&action=addOpinion&id=t_…&who=클로드&text=의견   (메모에 [who] 블록을 이어 넣습니다)
+ *   GET/POST  ?key=비밀키&action=meeting                              (회의 안건만 가볍게 읽기)
+ *   GET/POST  ?key=비밀키&action=addOpinion&id=t_…&who=구름이&text=의견&client_id=op_…   (메모에 [who|시각|client_id] 블록을 이어 넣습니다)
  *   doPost 는 본문(JSON 또는 폼)으로 같은 파라미터를 받습니다.
  *
  * [확인용] 편집기에서 checkDeploy 함수를 한 번 실행하면 실행 로그에
@@ -59,9 +60,10 @@ const TASK_COLS  = 7; // A~G : id·team·title·note·status·created_at·done_a
 const TASK_TEAMS = ['대표실', '물류·주문', '발주·MD', '재고관리', '매출·재무'];
 const MAX_TASKS  = 1000;
 const TASK_TITLE_MAX = 200;
-const TASK_NOTE_MAX  = 500;
-const TASK_NOTE_OPINION_MAX = 4000; // 의견이 쌓여도 잘리지 않게
-const OPINION_WHOS = ['대표님', '삐끌', '클로드', 'GPT', '결론'];
+const TASK_NOTE_MAX  = 2000;
+const TASK_NOTE_OPINION_MAX = 12000; // 의견이 쌓여도 잘리지 않게
+const OPINION_TEXT_MAX = 2000;
+const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
 
 const SALES_COLS = 12; // A~L : 날짜·채널·상품명·코드·옵션·수량·결제액·구매자·주문번호·상태·송장번호·연락처
 const STOCK_COLS = 8;  // A~H : 코드·상품명·현재고·매입중·추천매입·총매입·총판매·잔여
@@ -129,6 +131,7 @@ function answer_(p) {
     if (action === 'addTask') return actAddTask_(p);
     if (action === 'toggleTask') return actToggleTask_(p);
     if (action === 'deleteTask') return actDeleteTask_(p);
+    if (action === 'meeting') return actMeeting_();
     if (action === 'addOpinion') return actAddOpinion_(p);
     return { ok: false, error: 'bad_action', message: '알 수 없는 action 입니다: ' + action };
   } catch (err) {
@@ -331,6 +334,29 @@ function bustCache_() {
   try { CacheService.getScriptCache().remove('payload'); } catch (err) { /* 캐시 없음 */ }
 }
 
+/** 회의 안건만 읽기 — 전체 판매·재고 payload를 다시 받지 않고 30초마다 확인할 수 있다. */
+function actMeeting_() {
+  const ss = openSheet_();
+  const tz = ss.getSpreadsheetTimeZone() || 'Asia/Seoul';
+  const tasks = readTasks_(ss, tz) || [];
+  return {
+    ok: true, action: 'meeting', version: 3.1, generatedAt: kstNow_(),
+    tasks: tasks.filter(function (t) { return String(t.title || '').indexOf('[회의:') === 0; })
+  };
+}
+function cleanClientId_(v) {
+  return String(v == null ? '' : v).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+}
+function findTaskByClientId_(sh, clientId) {
+  if (!clientId || sh.getLastRow() < 2) return 0;
+  const notes = sh.getRange(2, 4, sh.getLastRow() - 1, 1).getValues();
+  const needle = '|' + clientId + ']';
+  for (let i = 0; i < notes.length; i++) {
+    if (String(notes[i][0] || '').indexOf(needle) >= 0) return i + 2;
+  }
+  return 0;
+}
+
 /** 새 지시 추가 */
 function actAddTask_(p) {
   const title = String(p.title == null ? '' : p.title).trim();
@@ -341,15 +367,27 @@ function actAddTask_(p) {
     return { ok: false, error: 'invalid_input', message: '지시 내용은 ' + TASK_TITLE_MAX + '자까지 넣을 수 있어요.' };
   }
   const team = normTeam_(p.team);
-  const note = String(p.note == null ? '' : p.note).trim().slice(0, TASK_NOTE_MAX);
+  let note = String(p.note == null ? '' : p.note).trim();
+  if (note.length > TASK_NOTE_MAX) {
+    return { ok: false, error: 'too_long', message: '메모는 ' + TASK_NOTE_MAX + '자까지 넣을 수 있어요.' };
+  }
+  const clientId = cleanClientId_(p.client_id);
   const id = newTaskId_();
   const now = kstNow_();
-
+  if (clientId && title.indexOf('[회의:') === 0 && note.indexOf('[대표님]') === 0) {
+    note = note.replace('[대표님]', '[대표님|' + now + '|' + clientId + ']');
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const ss = openSheet_();
     const sh = ensureTasksTab_(ss);
+    const dupRow = findTaskByClientId_(sh, clientId);
+    if (dupRow) {
+      const tasks = readTasks_(ss, ss.getSpreadsheetTimeZone() || 'Asia/Seoul');
+      const existing = tasks.filter(function (t) { return String(t.note || '').indexOf('|' + clientId + ']') >= 0; })[0];
+      return { ok: true, action: 'addTask', duplicate: true, task: existing, tasks: tasks };
+    }
     sh.appendRow([id, team, title, note, 'open', now, '']);
     bustCache_();
     return {
@@ -410,6 +448,10 @@ function actAddOpinion_(p) {
     return { ok: false, error: 'invalid_input', message: 'who 는 ' + OPINION_WHOS.join('·') + ' 중 하나여야 합니다.' };
   }
   if (!text) return { ok: false, error: 'invalid_input', message: '의견(text)을 입력해 주세요.' };
+  if (text.length > OPINION_TEXT_MAX) {
+    return { ok: false, error: 'too_long', message: '의견은 ' + OPINION_TEXT_MAX + '자까지 넣을 수 있어요.' };
+  }
+  const clientId = cleanClientId_(p.client_id);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -421,7 +463,12 @@ function actAddOpinion_(p) {
     if (!row) return { ok: false, error: 'not_found', message: '해당 안건을 찾지 못했어요. 삭제됐을 수 있습니다.' };
 
     const before = String(sh.getRange(row, 4).getValue() || '').trim();
-    const block = '[' + who + '] ' + text.replace(/\r\n/g, '\n');
+    if (clientId && before.indexOf('|' + clientId + ']') >= 0) {
+      return { ok: true, action: 'addOpinion', duplicate: true, tasks: readTasks_(ss, ss.getSpreadsheetTimeZone() || 'Asia/Seoul') };
+    }
+    const stamp = kstNow_();
+    const header = clientId ? '[' + who + '|' + stamp + '|' + clientId + ']' : '[' + who + '|' + stamp + ']';
+    const block = header + ' ' + text.replace(/\r\n/g, '\n');
     let note = before ? before + '\n' + block : block;
     if (note.length > TASK_NOTE_OPINION_MAX) {
       return { ok: false, error: 'too_long', message: '메모가 ' + TASK_NOTE_OPINION_MAX + '자를 넘어요. 앞 의견을 정리한 뒤 다시 시도해 주세요.' };
