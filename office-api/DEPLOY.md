@@ -46,7 +46,7 @@ git 기록에는 옛 키가 계속 남습니다. 기록을 지우는 대신 **�
 6. 화면 전환이 끝나면 스크립트 속성으로 예전 경로를 끕니다.
    - `ALLOW_ADMIN_GET=off` : 관리 키를 URL(GET)로 보내는 요청 거절
    - `ALLOW_GET_WRITE=off` : GET 쓰기(addTask 등) 거절
-   - `LEGACY_FULL=off` : view 없는 전체 원본 응답 끄기 (화면이 `view=dashboard`로 옮긴 뒤)
+   - `LEGACY_FULL=off` : view 없는 전체 원본 응답 끄기. 이 PR의 화면은 v4 서버면 자동으로 `view=dashboard`(원본 행 없음, 약 1/3 크기)를 쓰므로, 화면·발주서가 정상인 것을 확인한 뒤 바로 꺼도 됩니다.
 
 ## 4. 롤백
 

@@ -1365,7 +1365,7 @@ async function postJson(base,body){
 
 async function requestSheet(cfg){
   /* 1순위: POST(키는 본문) · 실패하면 예전 GET 으로 한 번 더 */
-  try{return await postJson(cfg.url,{key:cfg.key})}catch(e){if(e&&e.kind==="notjson")throw e}
+  try{return await postJson(cfg.url,{key:cfg.key,view:"dashboard"})}catch(e){if(e&&e.kind==="notjson")throw e}
   const url=buildUrl(cfg.url,cfg.key);
   const ctrl=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),20000);
@@ -1399,11 +1399,17 @@ async function fetchSheet(cfg){
 
 /* ---------- 5. 데이터 → 화면 모델 ---------- */
 function buildModel(j){
-  const sales=CORE.parseSales(j.sales||[]);
-  const stock=CORE.parseStock(j.stock||[]);
-  const cost=CORE.parseCost(j.cost||[]);
-  const t=today();
-  const calc=CORE.andmarch(sales,stock,cost,t);
+  /* v4 서버(view=dashboard): 집계는 서버가 하고 원본 행은 오지 않는다. 예전 서버: 원본을 받아 여기서 계산 */
+  const dash=j&&j.view==="dashboard"&&j.calc;
+  const L=dash?(j.lines||{}):null, LN=(L&&L.names)||[];
+  const sales=dash?(L.rows||[]).map(r=>({row:0,date:s(r[0]),rawDate:s(r[0]),ch:s(r[1]),code:s(r[2]),qty:Number(r[3])||0,pay:Number(r[4])||0,
+      st:s(r[5]),orderNo:s(r[6]),name:s(LN[r[7]]),opt:"",inv:"",tel:""}))
+    :CORE.parseSales(j.sales||[]);
+  const stock=dash?(j.stock||{}):CORE.parseStock(j.stock||[]);
+  const cost={};
+  if(dash)(j.costCodes||[]).forEach(c=>{cost[c]=1});else Object.assign(cost,CORE.parseCost(j.cost||[]));
+  const t=dash&&j.today?s(j.today):today();
+  const calc=dash?j.calc:CORE.andmarch(sales,stock,cost,t);
   NAMES={};
   Object.keys(stock).forEach(k=>{if(stock[k].name)NAMES[k]=stock[k].name});
   const orders={};
@@ -3275,7 +3281,8 @@ function openSettings(){
         msg('<span style="color:var(--bad)">연결되지 않았어요 — '+(j&&j.message?esc(j.message):"응답이 비어 있어요")+"</span>");
         return;
       }
-      const sales=(j.sales||[]).length, stock=(j.stock||[]).length;
+      const sales=j.view==="dashboard"?((j.calc&&j.calc.total)||0):(j.sales||[]).length;
+      const stock=j.view==="dashboard"?Object.keys(j.stock||{}).length:(j.stock||[]).length;
       const tasks=Array.isArray(j.tasks)?" · 업무 "+j.tasks.length+"건":" · 업무 탭은 새 Code.gs 배포 후";
       msg('<span style="color:var(--ok)">연결 성공! 판매내역 '+sales+"행 · 재고 "+stock+"행"+tasks+" · 시트 읽음 "+esc(fmtDT(j.generatedAt||""))+"</span>");
     }catch(e){

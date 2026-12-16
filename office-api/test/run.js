@@ -335,11 +335,12 @@ test('dashboard 집계 = 기존 화면(index.html CORE) 계산', () => {
   const gs = fs.readFileSync(path.join(__dirname, '..', 'Code.gs'), 'utf8');
   assert.ok(gs.indexOf(m[0].replace('const CORE=(function(){', '')) > 0, 'Code.gs 의 CORE_ 가 index.html CORE 와 다름');
 });
-test('weekly: 14주 판매 줄, 주문번호는 익명 키로 같은 주문끼리 묶임', () => {
+test('weekly: 10주 판매 줄, 주문번호는 익명 키로 같은 주문끼리 묶임', () => {
   const g = fresh();
   const w = P(g, { view: 'weekly' });
-  const a103 = w.lines.filter((l) => l.code === 'AM-059WH' && l.st === '배송준비');
-  assert.strictEqual(a103.length, 2); assert.strictEqual(a103[0].ord, a103[1].ord); assert.ok(/^o\d+$/.test(a103[0].ord));
+  const a103 = w.lines.rows.filter((l) => l[2] === 'AM-059WH' && l[5] === '배송준비');
+  assert.strictEqual(a103.length, 2); assert.strictEqual(a103[0][6], a103[1][6]); assert.ok(/^o\d+$/.test(a103[0][6]));
+  assert.strictEqual(w.lines.names[a103[0][7]], '큐브멍 긴팔티');
 });
 
 /* ---------- 8. 복사본 자체 점검 ---------- */

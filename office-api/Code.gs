@@ -602,24 +602,21 @@ function viewStockExceptions_() {
 function viewDashboard_() {
   const ctx = loadCtx_();
   const calc = CORE_.andmarch(ctx.sales, ctx.stock, ctx.cost, ctx.today);
-  // 화면에 주문번호·송장 대신 시트 행 번호를 준다
+  // 화면 표에는 주문번호 대신 시트 행 번호('812행')를, 송장은 앞뒤 두 자리만 준다
   const rowOf = {};
-  ctx.sales.forEach(function (x) { if (x.orderNo) rowOf[x.orderNo] = x.row; });
-  ['unshippedList', 'wkDetail'].forEach(function (k) {
-    calc[k] = calc[k].map(function (x) { const y = shallow_(x); y.row = rowOf[x.orderNo] || ''; delete y.orderNo; return y; });
+  ctx.sales.forEach(function (x) { if (x.orderNo && !rowOf[x.orderNo]) rowOf[x.orderNo] = x.row; });
+  const label = function (no) { return rowOf[no] ? rowOf[no] + '행' : ''; };
+  ['unshippedList', 'wkDetail', 'corruptList'].forEach(function (k) {
+    calc[k] = calc[k].map(function (x) { const y = shallow_(x); y.orderNo = label(x.orderNo); if ('inv' in y) y.inv = maskInv_(x.inv); return y; });
   });
-  calc.corruptList = calc.corruptList.map(function (x) {
-    const y = shallow_(x); y.row = rowOf[x.orderNo] || ''; delete y.orderNo; y.inv = maskInv_(x.inv); return y;
-  });
-  calc.noStockList = calc.noStockList.map(function (x) { const y = shallow_(x); y.orders = (x.orders || []).length; return y; });
-  const names = {};
-  Object.keys(ctx.stock).forEach(function (k) { if (ctx.stock[k].name) names[k] = ctx.stock[k].name; });
+  calc.noStockList = calc.noStockList.map(function (x) { const y = shallow_(x); y.orders = (x.orders || []).map(label); return y; });
   const stock = {};
-  Object.keys(ctx.stock).forEach(function (k) { const s = ctx.stock[k]; stock[k] = { cur: s.cur, buying: s.buying, rec: s.rec }; });
+  Object.keys(ctx.stock).forEach(function (k) { const s = ctx.stock[k]; stock[k] = { name: s.name, cur: s.cur, buying: s.buying, rec: s.rec }; });
   return {
     ok: true, version: API_VERSION, view: 'dashboard', generatedAt: kstNow_(), today: ctx.today, tz: ctx.tz,
     sheet: { title: ctx.ss.getName() },
-    calc: calc, names: names, stock: stock,
+    calc: calc, stock: stock, costCodes: Object.keys(ctx.cost),
+    lines: weeklyLines_(ctx), // 주간보고용 10주 판매 줄 (주문번호는 익명 키)
     orders: orderHeads_(ctx.ss, ctx.tz), channels: channelSync_(ctx.ss, ctx.tz),
     queue: queueCounts_(ctx.ss),
     tasks: readTasks_(ctx.ss, ctx.tz), taskTeams: TASK_TEAMS, tabs: tabList_(ctx.ss)
@@ -631,18 +628,30 @@ function shallow_(o) { const y = {}; Object.keys(o).forEach(function (k) { y[k] 
 
 /* ===== view: weekly (주간보고용 — 14주 판매 줄, 주문번호는 익명 키) ===== */
 
-function viewWeekly_() {
-  const ctx = loadCtx_();
-  const from = CORE_.addDays(mondayOf_(ctx.today), -7 * 14);
-  const keys = {}; let n = 0;
-  const lines = ctx.sales.filter(function (x) { return x.date && x.date >= from; }).map(function (x) {
+/**
+ * 주간보고용 판매 줄 — 최근 10주(주간보고가 보는 범위: 막대 6주 + 재고 경고 8주).
+ * 크기를 줄이려고 상품명은 names 배열에 한 번만 두고 줄마다 번호로 가리킨다.
+ * rows: [날짜, 채널, 코드, 수량, 결제액, 상태, 주문키(익명), 상품명번호]
+ */
+function weeklyLines_(ctx) {
+  const from = CORE_.addDays(mondayOf_(ctx.today), -7 * 10);
+  const keys = {}, nameIdx = {}, names = [];
+  let n = 0;
+  const rows = ctx.sales.filter(function (x) { return x.date && x.date >= from; }).map(function (x) {
     let k = '';
     if (x.orderNo) { if (!keys[x.orderNo]) keys[x.orderNo] = 'o' + (++n); k = keys[x.orderNo]; }
-    return { date: x.date, ch: x.ch, name: x.name, code: x.code, qty: x.qty, pay: x.pay, st: x.st, ord: k };
+    if (nameIdx[x.name] === undefined) { nameIdx[x.name] = names.length; names.push(x.name); }
+    return [x.date, x.ch, x.code, x.qty, x.pay, x.st, k, nameIdx[x.name]];
   });
+  return { from: from, names: names, rows: rows };
+}
+
+function viewWeekly_() {
+  const ctx = loadCtx_();
   const stock = {};
   Object.keys(ctx.stock).forEach(function (k) { stock[k] = { name: ctx.stock[k].name, cur: ctx.stock[k].cur }; });
-  return { ok: true, version: API_VERSION, view: 'weekly', generatedAt: kstNow_(), today: ctx.today, from: from, lines: lines, stock: stock,
+  return { ok: true, version: API_VERSION, view: 'weekly', generatedAt: kstNow_(), today: ctx.today,
+    lines: weeklyLines_(ctx), stock: stock,
     tasks: (readTasks_(ctx.ss, ctx.tz) || []).filter(function (t) { return t.status !== 'done'; }) };
 }
 

@@ -113,7 +113,8 @@
 - 응답을 `view`로 나눴습니다: `summary` · `tasks` · `meeting` · `stock_exceptions` · `holds` · `ledger` · `dashboard` · `weekly` · `sync` · `checkorder` · `po`. 기본 응답에서 주문번호·송장·구매자·연락처를 뺍니다.
 - 새 탭: `SKU원본` · `채널코드매핑`(이력 유지) · `수집큐`(기재대기/보류/기재됨/무시) · `재고원장`(기초재고 + 이벤트) · `동기화로그` · `변경이력`.
 - 쓰기는 POST + `who`, 모든 쓰기는 `변경이력`에 남습니다. 같은 SKU 재고 업무는 `upsertTask`로 한 건만 유지합니다.
-- 배포·복사본 검증·롤백 순서: [`office-api/DEPLOY.md`](office-api/DEPLOY.md). 테스트: `node office-api/test/run.js`.
+- 배포·복사본 검증·롤백 순서: [`office-api/DEPLOY.md`](office-api/DEPLOY.md). 테스트: `node office-api/test/run.js` (API 32개), `node office-api/test/screen.js` (예전 응답과 v4 dashboard 응답으로 화면 모델이 같은지).
+- 화면은 v4 서버면 `view=dashboard`(집계 + 10주 판매 줄, 주문번호 대신 시트 행 번호)를 쓰고, 예전 서버면 원본을 받아 직접 계산합니다.
 
 ## 홈 화면에 앱처럼 설치 (PWA)
 
