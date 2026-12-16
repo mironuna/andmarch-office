@@ -35,7 +35,7 @@ test('AI용 키는 읽기·의견만, 삭제·토글 불가', () => {
   assert.strictEqual(g.get({ key: READER, view: 'summary' }).ok, true);
   const d = g.post({ key: READER, who: 'GPT', action: 'deleteTask', id: 't_1' });
   assert.strictEqual(d.error, 'forbidden');
-  const o = g.post({ key: READER, who: 'GPT', action: 'addOpinion', id: 't_2', text: '유지 의견' });
+  const o = g.post({ key: READER, who: '구름이', action: 'addOpinion', id: 't_2', text: '유지 의견' });
   assert.strictEqual(o.ok, true);
 });
 test('AI용 키로 view 없이 부르면 전체 원본 대신 summary', () => {

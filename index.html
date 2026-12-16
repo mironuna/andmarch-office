@@ -645,7 +645,7 @@ footer .acts{justify-content:center;margin-top:4px}
 .mt-p{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11.5px;font-weight:700;color:var(--ink)}
 .mt-av{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;background:#475569;flex:none}
 .mt-r{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--ink3);margin-left:1px}
-.p-ceo{background:#3730A3}.p-pickle{background:#1E3A5F}.p-claude{background:#B45309}.p-gpt{background:#0F766E}
+.p-ceo{background:#3730A3}.p-pickle{background:#1E3A5F}.p-claude{background:#B45309}.p-muse{background:#7C3AED}.p-gpt{background:#0F766E}
 .mt-composer{position:relative;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--soft),var(--card));transition:border-color .15s,box-shadow .2s}
 .mt-composer:focus-within{border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
 .mt-composer .tc-field{margin-top:8px}
@@ -677,10 +677,25 @@ footer .acts{justify-content:center;margin-top:4px}
 .bub.b-concl .b-av{background:#111827}
 .bub.b-concl .b-body{background:var(--ok-bg);border-color:rgba(21,128,61,.25)}
 .bub.b-concl .b-who{color:var(--ok)}
+.bub.b-muse .b-av{background:#7C3AED}
+.bub.b-muse .b-body{background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2)}
+.b-time{font-weight:600;color:var(--ink3);margin-left:6px;letter-spacing:0}
+.mt-state{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:var(--off-bg);color:var(--off);font-size:10px;font-weight:800;line-height:1.7;white-space:nowrap}
+.mt-state.waiting{background:rgba(217,119,6,.13);color:#B45309}
+.mt-state.ready{background:rgba(21,128,61,.13);color:var(--ok)}
+.mt-state.stale{background:rgba(180,35,24,.11);color:var(--bad)}
+.mt-flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 9px;border:1px dashed var(--line);border-radius:10px;background:var(--soft)}
+.mt-flow-k{font-size:10px;font-weight:800;color:var(--ink3);margin-right:1px}
+.mt-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:10.5px;font-weight:700;color:var(--ink3)}
+.mt-chip.done{color:var(--ok);border-color:rgba(21,128,61,.28);background:var(--ok-bg)}
+.mt-chip.next{color:#B45309;border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.1)}
+.mt-actions{display:flex;flex-wrap:wrap;gap:6px}
+.mt-act{font:inherit;font-size:11px;font-weight:800;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.mt-act:hover{border-color:var(--link);color:var(--link)}
 .mt-empty-note{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:10px;word-break:keep-all;overflow-wrap:anywhere}
-.mt-op{display:flex;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mt-op{display:flex;gap:6px;align-items:stretch;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .mt-op-who{flex:none;font-size:11px;font-weight:700;padding:7px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
-.mt-op-tx{flex:1;min-width:0;font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit}
+.mt-op-tx{flex:1;min-width:0;font-size:12px;line-height:1.5;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;resize:vertical;min-height:38px}
 .mt-op-tx:focus{outline:none;border-color:var(--link);box-shadow:0 0 0 3px var(--accent-soft)}
 .mt-op-go{flex:none;font-size:11.5px;font-weight:800;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);cursor:pointer;font:inherit}
 .mt-op-go:hover{border-color:var(--link);color:var(--link)}
@@ -996,7 +1011,7 @@ footer .acts{justify-content:center;margin-top:4px}
   <div class="zone-h">
     <span class="zh-k" aria-hidden="true">💬</span>
     <h2>AI 회의실</h2>
-    <span class="zh-sub">대표님 · 삐끌 · 클로드 · GPT</span>
+    <span class="zh-sub">대표님 · 삐끌 · 구름이 · 클로드</span>
     <span class="zh-n" id="zoneChatN">–</span>
   </div>
   <section class="sec sec-meet" id="sec-meet" data-tabs="all chat" aria-labelledby="mtHead">
@@ -1017,13 +1032,13 @@ footer .acts{justify-content:center;margin-top:4px}
           <input id="mtTitle" class="tc-title" type="text" maxlength="185" autocomplete="off" placeholder="안건 제목 (예: 12월 그리드 범위 다시 잡기)" aria-label="안건 제목">
         </div>
         <div class="tc-bottom">
-          <input id="mtOpinion" class="tc-note" type="text" maxlength="470" autocomplete="off" placeholder="대표님 의견 (선택)" aria-label="대표님 의견">
+          <textarea id="mtOpinion" class="tc-note" rows="2" maxlength="1800" placeholder="대표님 의견·배경·제약조건 (선택, Ctrl+Enter로 올리기)" aria-label="대표님 의견"></textarea>
           <button class="btn pri tc-submit" id="mtSubmit" type="button">안건 올리기</button>
         </div>
       </div>
       <div class="tflit" id="mtFilter"></div>
       <div id="mtList"><div class="skel"></div></div>
-      <div class="mt-empty-note">안건은 시트 <code>업무</code> 탭에 <code>대표실</code> · 제목 <code>[회의:영역] 제목</code> 형식으로 저장돼요. 삐끌·클로드·GPT의 의견은 같은 안건 메모에 <code>[삐끌] …</code> 처럼 이어 넣으면 참여자별 말풍선으로 보입니다.</div>
+      <div class="mt-empty-note">안건은 시트 <code>업무</code> 탭에 <code>대표실</code> · 제목 <code>[회의:영역] 제목</code> 형식으로 저장돼요. 삐끌·구름이·클로드의 의견은 같은 안건 메모에 <code>[삐끌] …</code> 처럼 이어 넣으면 참여자별 말풍선으로 보입니다. 카드의 <b>다음 AI에게 전달문 복사</b>를 누르면 안건과 기존 의견을 묶은 프롬프트를 복사할 수 있어요.</div>
     </div>
   </section>
   </section><!-- /zone-chat -->
@@ -1227,6 +1242,7 @@ const TABS=[["쿠팡주문","쿠팡"],["스마트스토어주문","스마트스�
 const DELAY_HOURS=48;
 const CFG_KEY="andmarch.office.cfg.v1";
 const REFRESH_MS=5*60*1000;
+const MEETING_REFRESH_MS=30*1000;
 
 const $=id=>document.getElementById(id);
 let NAMES={};
@@ -1762,7 +1778,7 @@ const HERO_ACTORS=[
   /* ⑤ 투자·매매 직원 2명(헤드셋) */ {k:"market",x:57.2,y:60.0,rx:4.6,ry:8.2,dur:"3.5s",delay:"-2.2s",kf:"a-type"},
   {k:"market",x:72.7,y:72.0,rx:4.8,ry:8.0,dur:"4.4s",delay:"-3.1s",kf:"a-type"},
   /* ⑥ 개인 비서실 파란 삐끌 */ {k:"sec",x:80.0,y:29.2,rx:5.0,ry:8.8,dur:"4.6s",delay:"-1.2s",kf:"a-mascot"},
-  /* ⑦ AI 회의실 대표님·삐끌·클로드·GPT */ {k:"meet",x:51.2,y:17.2,rx:3.7,ry:5.9,dur:"4.0s",delay:"-.6s",kf:"a-breath"},
+  /* ⑦ AI 회의실 대표님·삐끌·구름이·클로드 */ {k:"meet",x:51.2,y:17.2,rx:3.7,ry:5.9,dur:"4.0s",delay:"-.6s",kf:"a-breath"},
   {k:"meet",x:46.0,y:21.8,rx:3.4,ry:5.4,dur:"3.6s",delay:"-2.8s",kf:"a-mascot"},
   {k:"meet",x:51.5,y:27.4,rx:3.3,ry:4.6,dur:"4.2s",delay:"-1.9s",kf:"a-breath"},
   {k:"meet",x:59.2,y:22.8,rx:3.3,ry:4.8,dur:"3.4s",delay:"-1.1s",kf:"a-mascot"}
@@ -2337,7 +2353,7 @@ function automationStages(m){
   const meetN=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !!meetingOf(t)}).length;
   out.push({key:"meet",n:"08",title:"AI 회의실",team:"대표실",
     status:!hasTask?"wait":(meetN?"done":"part"),progress:!hasTask?(m?0.1:0):(meetN?1:0.5),
-    desc:hasTask?"대표님·삐끌·클로드·GPT 안건을 시트에 기록":"업무 탭 연결 후 회의실이 열립니다",
+    desc:hasTask?"대표님·삐끌·구름이·클로드 안건을 시트에 기록":"업무 탭 연결 후 회의실이 열립니다",
     mini:!hasTask?"새 Code.gs 배포만 남음":(meetN?("안건 "+meetN+"건 · 업무함과 같은 `업무` 탭"):"회의실은 열렸어요 · 안건 0건"),
     next:!hasTask?"새 Code.gs를 배포하면 바로 연결":(meetN?"안건 → 의견 → 결론을 한 줄씩 쌓기":"첫 안건을 올려 보세요"),
     taskTitle:"AI 회의실 안건 정리",taskNote:""});
@@ -2589,7 +2605,7 @@ const SCOPE_UI={
     task:"④ 앤드마치 지시 · 업무함",auto:"⑤ 앤드마치 자동화 현황"},
   market:{k:"📈",t:"마치마켓 본부",s:"조건 충족 스캔 · 모의매매 · 업비트 그리드",
     task:"④ 마치마켓 지시 · 업무함",auto:"⑤ 마치마켓 자동화 현황"},
-  chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 클로드 · GPT",
+  chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 구름이 · 클로드",
     task:"④ 대표님 지시 · 업무함",auto:"⑤ AI 회의실 자동화"},
   weekly:{k:"📊",t:"주간보고",s:"월~일 주간 실적 · 시트 판매내역을 그대로 집계",
     task:"④ 대표님 지시 · 업무함",auto:"⑤ 전체 자동화 현황"}
@@ -2844,13 +2860,15 @@ function renderMarch(){
 const MEET_PREFIX="[회의:";
 const MEET_AREAS=["앤드마치","마치마켓","공통"];
 const MEET_PEOPLE=[
-  {who:"대표님",name:"대표님 (밍지)",av:"대",cls:"p-ceo",role:"CEO"},
-  {who:"삐끌",name:"삐끌",av:"삐",cls:"p-pickle",role:"AI 비서"},
-  {who:"클로드",name:"클로드",av:"C",cls:"p-claude",role:"AI"},
-  {who:"GPT",name:"GPT",av:"G",cls:"p-gpt",role:"AI"}
+  {who:"대표님",name:"대표님 (밍지)",av:"대",cls:"p-ceo",role:"최종 결정"},
+  {who:"삐끌",name:"삐끌",av:"삐",cls:"p-pickle",role:"실시간·서버"},
+  {who:"구름이",name:"구름이",av:"구",cls:"p-muse",role:"분석·검토"},
+  {who:"클로드",name:"클로드",av:"C",cls:"p-claude",role:"구현·구조"},
 ];
-const BUB_CLS={"대표님":"b-ceo","삐끌":"b-pickle","클로드":"b-claude","GPT":"b-gpt","결론":"b-concl"};
-let MEET_AREA="", MEET_BUSY=false, OP_BUSY=false;
+const MEET_AI_ORDER=["삐끌","구름이","클로드"];
+const BUB_CLS={"대표님":"b-ceo","삐끌":"b-pickle","구름이":"b-muse","클로드":"b-claude","GPT":"b-gpt","결론":"b-concl"};
+let MEET_AREA="", MEET_STATE="", MEET_BUSY=false, OP_BUSY=false, MEET_POLL_BUSY=false, MEET_LAST_POLL=0;
+const MEET_DRAFTS={};
 
 /** 업무 항목이 AI 회의실 안건인지 — 제목 `[회의:영역] 제목` */
 function meetingOf(t){
@@ -2863,24 +2881,49 @@ function meetingOf(t){
   const name=title.slice(end+1).trim()||"(제목 없음)";
   return {area:area,title:name};
 }
-/** 메모의 [대표님] [삐끌] [클로드] [GPT] [결론] 블록 나누기 */
+/** 메모 블록 나누기. 새 블록은 [구름이|2026-12-16 09:10|client-id]처럼 시각·멱등키를 가진다. */
 function parseMeetingNote(note){
   const raw=String(note||"");
   const out=[];let cur=null;
   raw.split(/\r?\n/).forEach(function(line){
-    const m=line.match(/^\s*\[(대표님|삐끌|클로드|GPT|결론)\]\s?(.*)$/);
-    if(m){cur={who:m[1],text:m[2]};out.push(cur);return}
+    const m=line.match(/^\s*\[(대표님|삐끌|구름이|클로드|GPT|결론)(?:\|([^\]|]+))?(?:\|([^\]]+))?\]\s?(.*)$/);
+    if(m){cur={who:m[1],at:s(m[2]),cid:s(m[3]),text:m[4]};out.push(cur);return}
     if(cur)cur.text=(cur.text?cur.text+"\n":"")+line;
-    else if(s(line))out.push({who:"",text:line});
+    else if(s(line))out.push({who:"",at:"",cid:"",text:line});
   });
   return out.filter(function(b){return s(b.text)});
+}
+function meetingFlow(x){
+  const answered={};
+  x.bubbles.forEach(function(b){if(b.who)answered[b.who]=true});
+  const waiting=MEET_AI_ORDER.filter(function(w){return !answered[w]});
+  const hasConclusion=!!answered["결론"];
+  const done=x.t.status==="done";
+  const created=keyMs(x.t.created_at);
+  const stale=!done&&!hasConclusion&&isFinite(created)&&(Date.now()-created>24*3600e3);
+  let state="waiting",label="의견 수집 중",next=waiting[0]||"";
+  if(done){state="done";label="완료";next=""}
+  else if(hasConclusion){state="ready";label="결론 있음 · 완료 확인";next="대표님"}
+  else if(!waiting.length){state="ready";label="전원 의견 완료 · 결론 필요";next="대표님"}
+  else if(stale){state="stale";label="24시간 넘게 대기 중"}
+  return {answered:answered,waiting:waiting,hasConclusion:hasConclusion,done:done,stale:stale,state:state,label:label,next:next};
+}
+function meetFlowHtml(x){
+  const f=x.flow||meetingFlow(x);
+  const chips=MEET_AI_ORDER.map(function(w){
+    const cls=f.answered[w]?"done":(f.next===w?"next":"");
+    const mark=f.answered[w]?"✓":(f.next===w?"→":"·");
+    return '<span class="mt-chip '+cls+'">'+mark+" "+esc(w)+"</span>";
+  }).join("");
+  const tail=f.done?"":(f.next?'<span class="mt-chip next">다음: '+esc(f.next)+"</span>":"");
+  return '<div class="mt-flow"><span class="mt-flow-k">진행</span>'+chips+tail+"</div>";
 }
 function meetingItems(){
   const list=(MODEL&&Array.isArray(MODEL.tasks))?MODEL.tasks:[];
   const out=[];
   list.forEach(function(t){
     const m=meetingOf(t);
-    if(m)out.push({t:t,area:m.area,title:m.title,bubbles:parseMeetingNote(t.note)});
+    if(m){const x={t:t,area:m.area,title:m.title,bubbles:parseMeetingNote(t.note)};x.flow=meetingFlow(x);out.push(x)}
   });
   return out;
 }
@@ -2897,12 +2940,12 @@ function bubbleHtml(b){
   const meta=MEET_PEOPLE.filter(function(p){return p.who===who})[0];
   const av=meta?meta.av:(who==="결론"?"✓":"·");
   return '<div class="bub '+(BUB_CLS[who]||"")+'"><span class="b-av" aria-hidden="true">'+esc(av)+"</span>"+
-    '<div class="b-body"><div class="b-who">'+esc(who||"메모")+'</div><div class="b-tx">'+esc(b.text)+"</div></div></div>";
+    '<div class="b-body"><div class="b-who">'+esc(who||"메모")+(b.at?'<span class="b-time">'+esc(fmtDT(b.at))+"</span>":"")+'</div><div class="b-tx">'+esc(b.text)+"</div></div></div>";
 }
 function meetItemHtml(x){
   const t=x.t, done=t.status==="done";
   const bubs=x.bubbles.length?x.bubbles.map(bubbleHtml).join(""):
-    '<div class="mt-empty-note">아직 의견이 없어요. 메모에 <code>[삐끌] · [클로드] · [GPT]</code> 블록이 쌓이면 여기에 말풍선으로 보입니다.</div>';
+    '<div class="mt-empty-note">아직 의견이 없어요. 메모에 <code>[삐끌] · [구름이] · [클로드]</code> 블록이 쌓이면 여기에 말풍선으로 보입니다.</div>';
   return '<article class="mt-item'+(done?" done":"")+'">'+
     '<div class="mt-top">'+
       '<input class="tick" type="checkbox" data-task-toggle="'+escAttr(t.id)+'"'+(done?" checked":"")+
@@ -2910,9 +2953,9 @@ function meetItemHtml(x){
       '<div class="mt-head"><div class="mt-title">'+esc(x.title)+"</div>"+
         '<div class="mt-meta"><span class="mt-area '+areaCls(x.area)+'">'+esc(x.area)+"</span>"+
         (t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+
-        (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+"</div></div>"+
+        (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+'<span class="mt-state '+(x.flow?x.flow.state:"")+'">'+esc(x.flow?x.flow.label:"")+"</span><span>의견 "+x.bubbles.length+"개</span></div></div>"+
       '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("안건 삭제: "+x.title)+'" title="삭제">×</button>'+
-    '</div><div class="mt-bubbles">'+bubs+"</div>"+opHtml(t.id)+"</article>";
+    '</div>'+meetFlowHtml(x)+'<div class="mt-bubbles">'+bubs+"</div>"+'<div class="mt-actions"><button class="mt-act" type="button" data-meet-copy="'+escAttr(t.id)+'">다음 AI에게 전달문 복사</button><button class="mt-act" type="button" data-meet-conclusion="'+escAttr(t.id)+'">결론 작성</button></div>'+opHtml(t.id)+"</article>";
 }
 
 function renderMeetAreas(){
@@ -2934,14 +2977,33 @@ function syncMeetPills(){
 }
 function renderMeetFilter(){
   const box=$("mtFilter");if(!box)return;
-  const items=[["","전체"]].concat(MEET_AREAS.map(function(a){return [a,a]}));
-  box.innerHTML=items.map(function(p){
+  const areas=[["","전체 영역"]].concat(MEET_AREAS.map(function(a){return [a,a]}));
+  const states=[["","전체 상태"],["waiting","답변 대기"],["ready","결론 필요"],["stale","오래 대기"],["done","완료"]];
+  box.innerHTML=areas.map(function(p){
     return '<button type="button" class="tfl'+((p[0]===MEET_AREA)?" on":"")+'" data-mfilter="'+escAttr(p[0])+'">'+esc(p[1])+"</button>";
+  }).join("")+'<span class="tfl-sep" aria-hidden="true">·</span>'+states.map(function(p){
+    return '<button type="button" class="tfl'+((p[0]===MEET_STATE)?" on":"")+'" data-mstate="'+escAttr(p[0])+'">'+esc(p[1])+"</button>";
   }).join("");
+}
+function saveMeetDrafts(){
+  document.querySelectorAll(".mt-op").forEach(function(row){
+    const id=row.getAttribute("data-op");if(!id)return;
+    const who=row.querySelector(".mt-op-who"),kind=row.querySelector(".mt-op-kind"),tx=row.querySelector(".mt-op-tx");
+    if(tx&&s(tx.value))MEET_DRAFTS[id]={who:who?who.value:"대표님",kind:kind?kind.value:"의견",text:tx.value};
+    else delete MEET_DRAFTS[id];
+  });
+}
+function restoreMeetDrafts(){
+  document.querySelectorAll(".mt-op").forEach(function(row){
+    const id=row.getAttribute("data-op"),d=MEET_DRAFTS[id];if(!d)return;
+    const who=row.querySelector(".mt-op-who"),kind=row.querySelector(".mt-op-kind"),tx=row.querySelector(".mt-op-tx");
+    if(who)who.value=d.who;if(kind)kind.value=d.kind;if(tx)tx.value=d.text;
+  });
 }
 function renderMeeting(){
   const box=$("mtList"),cnt=$("mtN"),notice=$("mtNotice"),people=$("mtPeople");
   if(!box)return;
+  saveMeetDrafts();
   if(people)people.innerHTML=mtPeopleHtml();
   const ok=!!(MODEL&&Array.isArray(MODEL.tasks)), busy=MEET_BUSY;
   ["mtTitle","mtOpinion"].forEach(function(id){const el=$(id);if(el)el.disabled=!ok||busy});
@@ -2962,26 +3024,69 @@ function renderMeeting(){
   renderMeetFilter();
   const all=meetingItems();
   const open=all.filter(function(x){return x.t.status!=="done"}).length;
-  cnt.innerHTML='<span class="cc cc-open">안건 '+open+'</span><span class="cc cc-done">완료 '+(all.length-open)+"</span>";
+  const waitingN=all.filter(function(x){return x.flow.state==="waiting"||x.flow.state==="stale"}).length;
+  const readyN=all.filter(function(x){return x.flow.state==="ready"}).length;
+  cnt.innerHTML='<span class="cc cc-open">안건 '+open+'</span><span class="cc">답변 대기 '+waitingN+'</span><span class="cc">결론 필요 '+readyN+'</span><span class="cc cc-done">완료 '+(all.length-open)+"</span>";
   if(!all.length){box.innerHTML=emptyTasks("아직 안건이 없어요","위에서 영역을 고르고 첫 안건을 올려 보세요. 대표님 의견은 [대표님] 블록으로 저장됩니다.");return}
-  const items=(MEET_AREA?all.filter(function(x){return x.area===MEET_AREA}):all).slice();
-  if(!items.length){box.innerHTML=emptyTasks("이 영역에 안건이 없어요","다른 영역 필터를 눌러 보거나, 위에서 이 영역으로 새 안건을 올려 보세요.");return}
+  let items=all.slice();
+  if(MEET_AREA)items=items.filter(function(x){return x.area===MEET_AREA});
+  if(MEET_STATE)items=items.filter(function(x){
+    if(MEET_STATE==="waiting")return x.flow.state==="waiting"||x.flow.state==="stale";
+    return x.flow.state===MEET_STATE;
+  });
+  if(!items.length){box.innerHTML=emptyTasks("조건에 맞는 안건이 없어요","영역·상태 필터를 바꿔 보거나 새 안건을 올려 보세요.");return}
   items.sort(function(a,b){
     if(a.t.status!==b.t.status)return a.t.status==="done"?1:-1;
     return String(b.t.created_at||"").localeCompare(String(a.t.created_at||""));
   });
   box.innerHTML=items.map(meetItemHtml).join("");
+  restoreMeetDrafts();
 }
 
-const OP_WHOS=["대표님","삐끌","클로드","GPT","결론"];
-/** 안건 카드마다 붙는 의견 입력줄 — addOpinion(Code.gs v3)으로 메모에 [who] 블록을 이어 넣는다 */
+const OP_WHOS=["대표님","삐끌","구름이","클로드","결론"];
+const OP_KINDS=["의견","질문","반박·보완","실행안","결론"];
 function opHtml(id){
   return '<div class="mt-op" data-op="'+escAttr(id)+'">'+
-    '<select class="mt-op-who" aria-label="의견 작성자">'+
-      OP_WHOS.map(function(w){return '<option value="'+escAttr(w)+'">'+esc(w)+"</option>"}).join("")+
-    '</select>'+
-    '<input class="mt-op-tx" type="text" maxlength="380" autocomplete="off" placeholder="의견 남기기 (Enter)" aria-label="의견">'+
+    '<select class="mt-op-who" aria-label="의견 작성자">'+OP_WHOS.map(function(w){return '<option value="'+escAttr(w)+'">'+esc(w)+"</option>"}).join("")+'</select>'+
+    '<select class="mt-op-who mt-op-kind" aria-label="의견 종류">'+OP_KINDS.map(function(w){return '<option value="'+escAttr(w)+'">'+esc(w)+"</option>"}).join("")+'</select>'+
+    '<textarea class="mt-op-tx" rows="2" maxlength="2000" placeholder="의견 남기기 (Ctrl+Enter)" aria-label="의견"></textarea>'+
     '<button class="mt-op-go" type="button" data-op-send="'+escAttr(id)+'">남기기</button></div>';
+}
+function clientId(prefix){
+  return (prefix||"c")+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
+}
+function meetingHandoffText(x){
+  const f=x.flow||meetingFlow(x);
+  const next=f.next||"대표님";
+  const role=(MEET_PEOPLE.filter(function(p){return p.who===next})[0]||{}).role||"검토";
+  const history=x.bubbles.map(function(b){return "["+(b.who||"메모")+"] "+b.text}).join("\n\n")||"(아직 의견 없음)";
+  return [
+    "AI 회의실 안건을 검토해줘.","","안건 ID: "+x.t.id,"영역: "+x.area,"제목: "+x.title,
+    "네 역할: "+next+" ("+role+")","아직 답변하지 않은 AI: "+(f.waiting.join(", ")||"없음"),"",
+    "[지금까지의 의견]",history,"","[답변 규칙]",
+    "1. 결론 한 줄을 먼저 써줘.",
+    "2. 근거와 확인한 사실을 분리해줘.",
+    "3. 반대 의견이나 위험이 있으면 숨기지 마.",
+    "4. 실행할 일은 담당자·순서·완료 기준으로 나눠줘.",
+    "5. 대표님 결정이 필요한 항목은 마지막에 따로 표시해줘.",
+    "6. 답변을 회의실에 남길 때는 who="+next+" 로 등록해줘. 다른 AI 명의로 쓰지 마."
+  ].join("\n");
+}
+async function copyMeetingHandoff(id){
+  const x=meetingItems().filter(function(v){return v.t.id===id})[0];
+  if(!x){toast("안건을 찾지 못했어요. 새로고침해 주세요.");return}
+  const text=meetingHandoffText(x);
+  try{await navigator.clipboard.writeText(text);toast((x.flow.next||"다음 담당자")+"에게 보낼 전달문을 복사했어요.")}
+  catch(e){window.prompt("아래 전달문을 복사하세요.",text)}
+}
+function startConclusion(id){
+  const row=document.querySelector('.mt-op[data-op="'+id+'"]');
+  if(!row)return;
+  const who=row.querySelector(".mt-op-who"),kind=row.querySelector(".mt-op-kind"),tx=row.querySelector(".mt-op-tx");
+  if(who)who.value="결론";
+  if(kind)kind.value="결론";
+  if(tx&&!s(tx.value))tx.value="결론: \n담당: \n다음 행동: \n완료 기준: ";
+  if(tx)tx.focus();
 }
 async function sendOpinion(id){
   if(!id||OP_BUSY)return;
@@ -2989,18 +3094,21 @@ async function sendOpinion(id){
   const btn=document.querySelector('[data-op-send="'+id+'"]');
   const row=btn?btn.closest(".mt-op"):null;
   if(!row)return;
-  const whoEl=row.querySelector(".mt-op-who"),txEl=row.querySelector(".mt-op-tx");
+  const whoEl=row.querySelector(".mt-op-who"),kindEl=row.querySelector(".mt-op-kind"),txEl=row.querySelector(".mt-op-tx");
   const who=whoEl?whoEl.value:"대표님";
-  const text=s(txEl?txEl.value:"");
-  if(!text){toast("의견을 적어 주세요.");if(txEl)txEl.focus();return}
+  const kind=kindEl?kindEl.value:"의견";
+  const raw=s(txEl?txEl.value:"");
+  if(!raw){toast("의견을 적어 주세요.");if(txEl)txEl.focus();return}
+  const text=(kind&&kind!=="의견"&&raw.indexOf("【"+kind+"】")!==0)?"【"+kind+"】 "+raw:raw;
   OP_BUSY=true;btn.disabled=true;btn.textContent="남기는 중…";
   try{
-    const j=await callAction("addOpinion",{id:id,who:who,text:text});
+    const j=await callAction("addOpinion",{id:id,who:who,text:text,client_id:clientId("op")});
+    delete MEET_DRAFTS[id];
     applyTasks(j);renderMeeting();renderScopeCounts();
-    toast(who+" 의견을 남겼어요.");
+    toast(j.duplicate?"이미 등록된 의견이라 중복으로 넣지 않았어요.":who+" 의견을 남겼어요.");
   }catch(err){
     const k=err&&err.kind;
-    toast(k==="bad_action"?"새 Code.gs(3버전)를 배포하면 바로 남길 수 있어요.":((err&&err.message)||"남기지 못했어요."));
+    toast(k==="bad_action"?"새 Code.gs를 배포하면 바로 남길 수 있어요.":((err&&err.message)||"남기지 못했어요."));
   }finally{OP_BUSY=false}
 }
 
@@ -3012,10 +3120,10 @@ async function submitMeeting(){
   const title=s(titleEl.value), op=s(opEl?opEl.value:""), area=s(areaEl.value)||"공통";
   if(!title){toast("안건 제목을 먼저 적어 주세요.");titleEl.focus();return}
   if(title.length>185){toast("안건 제목은 185자까지 넣을 수 있어요.");titleEl.focus();return}
-  if(op.length>470){toast("대표님 의견은 470자까지 넣을 수 있어요.");titleEl.focus();return}
+  if(op.length>1800){toast("대표님 의견은 1,800자까지 넣을 수 있어요.");opEl.focus();return}
   MEET_BUSY=true;renderMeeting();
   try{
-    const j=await callAction("addTask",{team:"대표실",title:MEET_PREFIX+area+"] "+title,note:op?"[대표님] "+op:"[대표님]"});
+    const j=await callAction("addTask",{team:"대표실",title:MEET_PREFIX+area+"] "+title,note:op?"[대표님] "+op:"[대표님]",client_id:clientId("meet")});
     applyTasks(j);
     titleEl.value="";if(opEl)opEl.value="";
     toast("AI 회의실에 안건을 올렸어요.");
@@ -3292,6 +3400,23 @@ function openSettings(){
   $("cfgDel").onclick=()=>{
     clearCfg();MODEL=null;LASTERR=null;LASTOK=0;closeSheet();render();toast("연결을 해제했어요.");
   };
+}
+
+/** 회의실만 가볍게 새로고침 — 새 Code.gs의 action=meeting을 쓰고, 구버전이면 조용히 건너뛴다. */
+async function refreshMeetingOnly(){
+  if(!CFG||!MODEL||MEET_POLL_BUSY||document.visibilityState!=="visible")return;
+  if(Date.now()-MEET_LAST_POLL<MEETING_REFRESH_MS)return;
+  MEET_POLL_BUSY=true;MEET_LAST_POLL=Date.now();
+  try{
+    const j=await callAction("meeting",{});
+    if(j&&Array.isArray(j.tasks)&&MODEL){
+      const nonMeeting=(MODEL.tasks||[]).filter(function(t){return !meetingOf(t)});
+      MODEL.tasks=normalizeTasks(nonMeeting.concat(j.tasks));
+      renderMeeting();renderScopeCounts();renderAutomation();
+    }
+  }catch(e){
+    /* 구버전 API에서는 5분 전체 새로고침으로 동작 */
+  }finally{MEET_POLL_BUSY=false}
 }
 
 /* ---------- 12. 불러오기 ---------- */
@@ -3589,10 +3714,16 @@ document.addEventListener("click",e=>{
   if(os){e.preventDefault();sendOpinion(os.getAttribute("data-op-send"));return}
   const mf=e.target.closest("[data-mfilter]");
   if(mf){e.preventDefault();MEET_AREA=mf.getAttribute("data-mfilter")||"";renderMeeting();return}
+  const ms=e.target.closest("[data-mstate]");
+  if(ms){e.preventDefault();MEET_STATE=ms.getAttribute("data-mstate")||"";renderMeeting();return}
+  const mc=e.target.closest("[data-meet-copy]");
+  if(mc){e.preventDefault();copyMeetingHandoff(mc.getAttribute("data-meet-copy"));return}
+  const mcon=e.target.closest("[data-meet-conclusion]");
+  if(mcon){e.preventDefault();startConclusion(mcon.getAttribute("data-meet-conclusion"));return}
 });
 document.addEventListener("keydown",e=>{
   const t=e.target.closest&&e.target.closest(".mt-op-tx");
-  if(!t||e.key!=="Enter"||e.isComposing)return;
+  if(!t||e.key!=="Enter"||!(e.ctrlKey||e.metaKey)||e.isComposing)return;
   e.preventDefault();
   const row=t.closest(".mt-op");
   if(row)sendOpinion(row.getAttribute("data-op"));
@@ -3618,7 +3749,9 @@ if($("mtArea"))$("mtArea").addEventListener("change",syncMeetPills);
 if($("mktRefresh"))$("mktRefresh").onclick=()=>{fetchMarch();toast("마치마켓 상태를 다시 확인하고 있어요.")};
 ["mtTitle","mtOpinion"].forEach(function(id){
   const el=$(id);
-  if(el)el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submitMeeting()}});
+  if(el)el.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&(id==="mtTitle"||e.ctrlKey||e.metaKey)){e.preventDefault();submitMeeting()}
+  });
 });
 window.addEventListener("hashchange",function(){setScope(readScope(),{silent:true})});
 $("shClose").onclick=closeSheet;
@@ -3630,9 +3763,10 @@ setInterval(()=>{
   renderHead();
   if(document.visibilityState!=="visible")return;
   if(!CFG)return;
+  refreshMeetingOnly();
   if(Date.now()-(LASTOK||0)>REFRESH_MS)load();
   if(Date.now()-(MARCH_AT||0)>REFRESH_MS)fetchMarch();
-},60000);
+},15000);
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible"&&CFG&&Date.now()-(LASTOK||0)>60000)load();
 });
