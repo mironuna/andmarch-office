@@ -1011,7 +1011,7 @@ footer .acts{justify-content:center;margin-top:4px}
   <div class="zone-h">
     <span class="zh-k" aria-hidden="true">💬</span>
     <h2>AI 회의실</h2>
-    <span class="zh-sub">대표님 · 삐끌 · 구름이 · 클로드 · GPT</span>
+    <span class="zh-sub">대표님 · 삐끌 · 구름이 · 클로드</span>
     <span class="zh-n" id="zoneChatN">–</span>
   </div>
   <section class="sec sec-meet" id="sec-meet" data-tabs="all chat" aria-labelledby="mtHead">
@@ -1038,7 +1038,7 @@ footer .acts{justify-content:center;margin-top:4px}
       </div>
       <div class="tflit" id="mtFilter"></div>
       <div id="mtList"><div class="skel"></div></div>
-      <div class="mt-empty-note">안건은 시트 <code>업무</code> 탭에 <code>대표실</code> · 제목 <code>[회의:영역] 제목</code> 형식으로 저장돼요. 삐끌·구름이·클로드·GPT의 의견은 같은 안건 메모에 <code>[삐끌] …</code> 처럼 이어 넣으면 참여자별 말풍선으로 보입니다. 카드의 <b>다음 AI에게 전달문 복사</b>를 누르면 안건과 기존 의견을 묶은 프롬프트를 복사할 수 있어요.</div>
+      <div class="mt-empty-note">안건은 시트 <code>업무</code> 탭에 <code>대표실</code> · 제목 <code>[회의:영역] 제목</code> 형식으로 저장돼요. 삐끌·구름이·클로드의 의견은 같은 안건 메모에 <code>[삐끌] …</code> 처럼 이어 넣으면 참여자별 말풍선으로 보입니다. 카드의 <b>다음 AI에게 전달문 복사</b>를 누르면 안건과 기존 의견을 묶은 프롬프트를 복사할 수 있어요.</div>
     </div>
   </section>
   </section><!-- /zone-chat -->
@@ -1752,7 +1752,7 @@ const HERO_ACTORS=[
   /* ⑤ 투자·매매 직원 2명(헤드셋) */ {k:"market",x:57.2,y:60.0,rx:4.6,ry:8.2,dur:"3.5s",delay:"-2.2s",kf:"a-type"},
   {k:"market",x:72.7,y:72.0,rx:4.8,ry:8.0,dur:"4.4s",delay:"-3.1s",kf:"a-type"},
   /* ⑥ 개인 비서실 파란 삐끌 */ {k:"sec",x:80.0,y:29.2,rx:5.0,ry:8.8,dur:"4.6s",delay:"-1.2s",kf:"a-mascot"},
-  /* ⑦ AI 회의실 대표님·삐끌·클로드·GPT */ {k:"meet",x:51.2,y:17.2,rx:3.7,ry:5.9,dur:"4.0s",delay:"-.6s",kf:"a-breath"},
+  /* ⑦ AI 회의실 대표님·삐끌·구름이·클로드 */ {k:"meet",x:51.2,y:17.2,rx:3.7,ry:5.9,dur:"4.0s",delay:"-.6s",kf:"a-breath"},
   {k:"meet",x:46.0,y:21.8,rx:3.4,ry:5.4,dur:"3.6s",delay:"-2.8s",kf:"a-mascot"},
   {k:"meet",x:51.5,y:27.4,rx:3.3,ry:4.6,dur:"4.2s",delay:"-1.9s",kf:"a-breath"},
   {k:"meet",x:59.2,y:22.8,rx:3.3,ry:4.8,dur:"3.4s",delay:"-1.1s",kf:"a-mascot"}
@@ -2327,7 +2327,7 @@ function automationStages(m){
   const meetN=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !!meetingOf(t)}).length;
   out.push({key:"meet",n:"08",title:"AI 회의실",team:"대표실",
     status:!hasTask?"wait":(meetN?"done":"part"),progress:!hasTask?(m?0.1:0):(meetN?1:0.5),
-    desc:hasTask?"대표님·삐끌·구름이·클로드·GPT 안건을 시트에 기록":"업무 탭 연결 후 회의실이 열립니다",
+    desc:hasTask?"대표님·삐끌·구름이·클로드 안건을 시트에 기록":"업무 탭 연결 후 회의실이 열립니다",
     mini:!hasTask?"새 Code.gs 배포만 남음":(meetN?("안건 "+meetN+"건 · 업무함과 같은 `업무` 탭"):"회의실은 열렸어요 · 안건 0건"),
     next:!hasTask?"새 Code.gs를 배포하면 바로 연결":(meetN?"안건 → 의견 → 결론을 한 줄씩 쌓기":"첫 안건을 올려 보세요"),
     taskTitle:"AI 회의실 안건 정리",taskNote:""});
@@ -2574,7 +2574,7 @@ const SCOPE_UI={
     task:"④ 앤드마치 지시 · 업무함",auto:"⑤ 앤드마치 자동화 현황"},
   market:{k:"📈",t:"마치마켓 본부",s:"조건 충족 스캔 · 모의매매 · 업비트 그리드",
     task:"④ 마치마켓 지시 · 업무함",auto:"⑤ 마치마켓 자동화 현황"},
-  chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 구름이 · 클로드 · GPT",
+  chat:{k:"💬",t:"AI 회의실",s:"대표님 · 삐끌 · 구름이 · 클로드",
     task:"④ 대표님 지시 · 업무함",auto:"⑤ AI 회의실 자동화"},
   weekly:{k:"📊",t:"주간보고",s:"월~일 주간 실적 · 시트 판매내역을 그대로 집계",
     task:"④ 대표님 지시 · 업무함",auto:"⑤ 전체 자동화 현황"}
@@ -2833,9 +2833,8 @@ const MEET_PEOPLE=[
   {who:"삐끌",name:"삐끌",av:"삐",cls:"p-pickle",role:"실시간·서버"},
   {who:"구름이",name:"구름이",av:"구",cls:"p-muse",role:"분석·검토"},
   {who:"클로드",name:"클로드",av:"C",cls:"p-claude",role:"구현·구조"},
-  {who:"GPT",name:"GPT",av:"G",cls:"p-gpt",role:"대안·검증"}
 ];
-const MEET_AI_ORDER=["삐끌","구름이","클로드","GPT"];
+const MEET_AI_ORDER=["삐끌","구름이","클로드"];
 const BUB_CLS={"대표님":"b-ceo","삐끌":"b-pickle","구름이":"b-muse","클로드":"b-claude","GPT":"b-gpt","결론":"b-concl"};
 let MEET_AREA="", MEET_STATE="", MEET_BUSY=false, OP_BUSY=false, MEET_POLL_BUSY=false, MEET_LAST_POLL=0;
 const MEET_DRAFTS={};
@@ -2915,7 +2914,7 @@ function bubbleHtml(b){
 function meetItemHtml(x){
   const t=x.t, done=t.status==="done";
   const bubs=x.bubbles.length?x.bubbles.map(bubbleHtml).join(""):
-    '<div class="mt-empty-note">아직 의견이 없어요. 메모에 <code>[삐끌] · [구름이] · [클로드] · [GPT]</code> 블록이 쌓이면 여기에 말풍선으로 보입니다.</div>';
+    '<div class="mt-empty-note">아직 의견이 없어요. 메모에 <code>[삐끌] · [구름이] · [클로드]</code> 블록이 쌓이면 여기에 말풍선으로 보입니다.</div>';
   return '<article class="mt-item'+(done?" done":"")+'">'+
     '<div class="mt-top">'+
       '<input class="tick" type="checkbox" data-task-toggle="'+escAttr(t.id)+'"'+(done?" checked":"")+
@@ -3013,7 +3012,7 @@ function renderMeeting(){
   restoreMeetDrafts();
 }
 
-const OP_WHOS=["대표님","삐끌","구름이","클로드","GPT","결론"];
+const OP_WHOS=["대표님","삐끌","구름이","클로드","결론"];
 const OP_KINDS=["의견","질문","반박·보완","실행안","결론"];
 function opHtml(id){
   return '<div class="mt-op" data-op="'+escAttr(id)+'">'+

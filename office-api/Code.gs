@@ -63,7 +63,7 @@ const TASK_TITLE_MAX = 200;
 const TASK_NOTE_MAX  = 2000;
 const TASK_NOTE_OPINION_MAX = 12000; // 의견이 쌓여도 잘리지 않게
 const OPINION_TEXT_MAX = 2000;
-const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
+const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', '결론'];
 
 const SALES_COLS = 12; // A~L : 날짜·채널·상품명·코드·옵션·수량·결제액·구매자·주문번호·상태·송장번호·연락처
 const STOCK_COLS = 8;  // A~H : 코드·상품명·현재고·매입중·추천매입·총매입·총판매·잔여
