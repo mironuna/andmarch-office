@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generatedAt": "2026-12-17T09:36:50.321Z",
+ "generatedAt": "2026-12-17T23:35:48.024Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 2986,
-   "lecture": 16,
-   "support": 1629,
-   "retest": 2582,
-   "presurge": 134,
-   "pattern": 2664,
-   "patternbuy": 663,
-   "patterncore": 1973,
-   "qualified_ind": 4,
-   "qualified": 4,
-   "priority": 4,
-   "recommended": 4,
+   "saved": 2989,
+   "lecture": 23,
+   "support": 1702,
+   "retest": 2576,
+   "presurge": 137,
+   "pattern": 2684,
+   "patternbuy": 736,
+   "patterncore": 2050,
+   "qualified_ind": 5,
+   "qualified": 6,
+   "priority": 6,
+   "recommended": 6,
    "stale": 0
   },
   {
@@ -73,10 +73,10 @@
  "jobs": [
   {
    "market": "NASDAQ",
-   "reportedTotal": 5585,
-   "processed": 2973,
-   "success": 2968,
-   "errors": 5,
+   "reportedTotal": 5582,
+   "processed": 2971,
+   "success": 2965,
+   "errors": 6,
    "errorSamples": [
     {
      "symbol": "CORZW",
@@ -91,19 +91,23 @@
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
-     "symbol": "RVMDW",
+     "symbol": "SDC",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
      "symbol": "SVREW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "WLDSW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-16T23:33:24.222Z",
-   "updatedAt": "2026-12-16T23:37:07.840Z",
+   "startedAt": "2026-12-17T23:33:02.044Z",
+   "updatedAt": "2026-12-17T23:35:39.419Z",
    "trigger": "close",
-   "total": 2973,
+   "total": 2971,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -211,71 +215,88 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "TNGX",
-   "name": "Tango Therapeutics, Inc. - Common Stock",
-   "score": 88,
+   "symbol": "EOLS",
+   "name": "Evolus, Inc. - Common Stock",
+   "score": 80,
    "grade": "A",
-   "price": 25.74,
+   "price": 7.37,
    "qualified": true,
-   "entryLow": 25.2724,
-   "entryHigh": 26.0306,
-   "stop": 24.893330499331157,
-   "target": 30.149999618530273,
-   "riskPct": 0.03401189213350775,
-   "rr": 5.208645210548649,
-   "barDate": "2026-12-16",
-   "horizonDays": 11
+   "entryLow": 7.36608,
+   "entryHigh": 7.46536,
+   "stop": 7.2555921014944715,
+   "target": 7.78000020980835,
+   "riskPct": 0.015768221595732435,
+   "rr": 3.583675075969696,
+   "barDate": "2026-12-17",
+   "horizonDays": 9
   },
   {
    "market": "NASDAQ",
    "symbol": "HSIC",
    "name": "Henry Schein, Inc. - Common Stock",
-   "score": 77,
+   "score": 74,
    "grade": "A",
-   "price": 84.08,
+   "price": 84.25,
    "qualified": true,
    "entryLow": 82.82,
    "entryHigh": 84.8786,
    "stop": 81.57769969940185,
    "target": 89.83000183105469,
-   "riskPct": 0.03067385009473589,
-   "rr": 2.297883987415207,
-   "barDate": "2026-12-16",
-   "horizonDays": 16
+   "riskPct": 0.03275773048817343,
+   "rr": 2.0880893624888235,
+   "barDate": "2026-12-17",
+   "horizonDays": 15
   },
   {
    "market": "NASDAQ",
-   "symbol": "WDFC",
-   "name": "WD-40 Company - Common Stock",
-   "score": 77,
+   "symbol": "PHO",
+   "name": "Invesco Water Resources ETF",
+   "score": 73,
    "grade": "A",
-   "price": 222.53,
+   "price": 74.79,
    "qualified": true,
-   "entryLow": 220.553,
-   "entryHigh": 225.211,
-   "stop": 217.24478554026288,
-   "target": 237.16000366210938,
-   "riskPct": 0.024328377898186426,
-   "rr": 2.7681011571609746,
-   "barDate": "2026-12-16",
-   "horizonDays": 16
+   "entryLow": 73.56,
+   "entryHigh": 75.234,
+   "stop": 72.45659759521484,
+   "target": 79.4000015258789,
+   "riskPct": 0.03220415252380837,
+   "rr": 1.97565528865973,
+   "barDate": "2026-12-17",
+   "horizonDays": 36
   },
   {
    "market": "NASDAQ",
-   "symbol": "SNPS",
-   "name": "Synopsys, Inc. - Common Stock",
-   "score": 60,
+   "symbol": "FSV",
+   "name": "FirstService Corporation - Common Shares",
+   "score": 66,
    "grade": "A",
-   "price": 451.12,
+   "price": 153.46,
    "qualified": true,
-   "entryLow": 450.231,
-   "entryHigh": 452.995,
-   "stop": 443.4777005894979,
-   "target": 467.2699890136719,
-   "riskPct": 0.017232646686701436,
-   "rr": 2.1132388758336393,
-   "barDate": "2026-12-16",
-   "horizonDays": 5
+   "entryLow": 151.421,
+   "entryHigh": 155.23,
+   "stop": 149.1496901702881,
+   "target": 164.35000610351562,
+   "riskPct": 0.028899265822529552,
+   "rr": 2.52649643698926,
+   "barDate": "2026-12-17",
+   "horizonDays": 12
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "HTHT",
+   "name": "H World Group Limited - American Depositary Shares",
+   "score": 53,
+   "grade": "A",
+   "price": 51.805,
+   "qualified": true,
+   "entryLow": 51.16,
+   "entryHigh": 52.5476,
+   "stop": 50.39259984970093,
+   "target": 55.779998779296875,
+   "riskPct": 0.02802793385710256,
+   "rr": 2.8143565507309964,
+   "barDate": "2026-12-17",
+   "horizonDays": 24
   },
   {
    "market": "KOSPI",
@@ -293,19 +314,28 @@
    "rr": 3.069570811506295,
    "barDate": "2026-12-17",
    "horizonDays": 18
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "NAVN",
+   "name": "Navan, Inc. - Class A Common Stock",
+   "score": 35,
+   "grade": "A",
+   "price": 31.69,
+   "qualified": true,
+   "entryLow": 30.53,
+   "entryHigh": 31.4459,
+   "stop": 30.072050676345825,
+   "target": 34.93000030517578,
+   "riskPct": 0.05380244517160393,
+   "rr": 2.002534105537966,
+   "barDate": "2026-12-17",
+   "horizonDays": 7
   }
  ],
  "watchCount": 4,
  "paper": null,
  "runs": [
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 104,
-   "success": 104,
-   "errors": 0,
-   "seconds": 48
-  },
   {
    "market": "NASDAQ",
    "status": "partial",
@@ -337,7 +367,15 @@
    "success": 90,
    "errors": 0,
    "seconds": 45
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2971,
+   "success": 2965,
+   "errors": 6,
+   "seconds": 159
   }
  ],
- "topCount": 6
+ "topCount": 8
 }
