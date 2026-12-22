@@ -1,174 +1,106 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T09:37:23.806Z",
+ "generatedAt": "2026-12-22T09:37:25.170Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 3749,
-   "lecture": 22,
-   "support": 1990,
-   "retest": 3094,
-   "presurge": 154,
-   "pattern": 3307,
-   "patternbuy": 793,
-   "patterncore": 2415,
+   "saved": 3764,
+   "lecture": 17,
+   "support": 2003,
+   "retest": 3117,
+   "presurge": 196,
+   "pattern": 3331,
+   "patternbuy": 795,
+   "patterncore": 2486,
    "qualified_ind": 4,
-   "qualified": 5,
-   "priority": 5,
-   "recommended": 5,
+   "qualified": 4,
+   "priority": 4,
+   "recommended": 4,
    "stale": 0
   },
   {
    "market": "KOSPI",
    "saved": 712,
    "lecture": 15,
-   "support": 482,
-   "retest": 675,
+   "support": 522,
+   "retest": 674,
    "presurge": 61,
-   "pattern": 689,
-   "patternbuy": 119,
-   "patterncore": 576,
-   "qualified_ind": 2,
-   "qualified": 3,
-   "priority": 3,
-   "recommended": 3,
+   "pattern": 688,
+   "patternbuy": 125,
+   "patterncore": 586,
+   "qualified_ind": 1,
+   "qualified": 1,
+   "priority": 1,
+   "recommended": 1,
    "stale": 0
   },
   {
    "market": "KOSDAQ",
-   "saved": 913,
-   "lecture": 1,
-   "support": 501,
-   "retest": 841,
-   "presurge": 87,
-   "pattern": 837,
-   "patternbuy": 38,
-   "patterncore": 617,
-   "qualified_ind": 0,
-   "qualified": 0,
-   "priority": null,
-   "recommended": null,
+   "saved": 917,
+   "lecture": 4,
+   "support": 535,
+   "retest": 847,
+   "presurge": 86,
+   "pattern": 843,
+   "patternbuy": 39,
+   "patterncore": 623,
+   "qualified_ind": 1,
+   "qualified": 1,
+   "priority": 1,
+   "recommended": 1,
    "stale": 0
   },
   {
    "market": "UPBIT",
-   "saved": 171,
-   "lecture": 0,
-   "support": 40,
-   "retest": 125,
-   "presurge": 3,
-   "pattern": 149,
+   "saved": 186,
+   "lecture": 1,
+   "support": 45,
+   "retest": 129,
+   "presurge": 2,
+   "pattern": 159,
    "patternbuy": 3,
-   "patterncore": 40,
-   "qualified_ind": 0,
-   "qualified": 0,
-   "priority": null,
-   "recommended": null,
+   "patterncore": 53,
+   "qualified_ind": 1,
+   "qualified": 1,
+   "priority": 1,
+   "recommended": 1,
    "stale": 0
   }
  ],
  "jobs": [
   {
    "market": "NASDAQ",
-   "reportedTotal": 5583,
-   "processed": 1770,
-   "success": 1693,
-   "errors": 77,
+   "reportedTotal": 5579,
+   "processed": 2730,
+   "success": 2727,
+   "errors": 3,
    "errorSamples": [
     {
-     "symbol": "AACIW",
+     "symbol": "CORZW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
-     "symbol": "AACOW",
+     "symbol": "DJTWW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
-     "symbol": "ABLVW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ACAAW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ACONW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ADSEW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AENTW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AERTW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AESPR",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AFRIW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AIMDW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AIRJW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AISPW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ALFUW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ALOVW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ALPXW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ALVOW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "AMODW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ANGHW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "ANNAW",
+     "symbol": "RGTIW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     }
    ],
    "status": "running",
-   "startedAt": "2026-12-20T23:40:09.618Z",
-   "updatedAt": "2026-12-20T23:41:18.853Z",
+   "startedAt": "2026-12-21T23:34:58.754Z",
+   "updatedAt": "2026-12-21T23:37:31.871Z",
    "trigger": "close",
-   "total": 5583,
+   "total": 2988,
    "universeNote": "시가총액 $300M 이상"
   },
   {
    "market": "KOSPI",
-   "reportedTotal": 2497,
+   "reportedTotal": 2504,
    "processed": 700,
    "success": 699,
    "errors": 1,
@@ -179,15 +111,15 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-21T09:34:43.552Z",
-   "updatedAt": "2026-12-21T09:35:30.367Z",
+   "startedAt": "2026-12-22T09:34:23.819Z",
+   "updatedAt": "2026-12-22T09:35:13.189Z",
    "trigger": "close",
    "total": 700,
    "universeNote": "시가총액 상위 700종목"
   },
   {
    "market": "KOSDAQ",
-   "reportedTotal": 1838,
+   "reportedTotal": 1839,
    "processed": 900,
    "success": 891,
    "errors": 9,
@@ -230,8 +162,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-21T09:35:34.791Z",
-   "updatedAt": "2026-12-21T09:36:27.329Z",
+   "startedAt": "2026-12-22T09:35:17.625Z",
+   "updatedAt": "2026-12-22T09:36:11.523Z",
    "trigger": "close",
    "total": 900,
    "universeNote": "시가총액 상위 900종목"
@@ -239,183 +171,142 @@
   {
    "market": "UPBIT",
    "reportedTotal": 307,
-   "processed": 94,
-   "success": 94,
+   "processed": 105,
+   "success": 105,
    "errors": 0,
    "errorSamples": [],
    "status": "complete",
-   "startedAt": "2026-12-21T09:36:28.239Z",
-   "updatedAt": "2026-12-21T09:37:10.531Z",
+   "startedAt": "2026-12-22T09:36:12.435Z",
+   "updatedAt": "2026-12-22T09:36:58.348Z",
    "trigger": "close",
-   "total": 94,
+   "total": 105,
    "universeNote": "24시간 거래대금 10억 이상"
   }
  ],
  "top": [
   {
    "market": "KOSPI",
-   "symbol": "214980.KS",
-   "name": "KODEX 단기채권PLUS",
-   "score": 82,
-   "grade": "A",
-   "price": 114670,
-   "qualified": true,
-   "entryLow": 114150,
-   "entryHigh": 117574,
-   "stop": 112437.52016666665,
-   "target": 125346,
-   "riskPct": 0.019855292343909037,
-   "rr": 4.782126064744568,
-   "barDate": "2026-12-21",
-   "horizonDays": 100
-  },
-  {
-   "market": "KOSPI",
-   "symbol": "036460.KS",
-   "name": "한국가스공사",
-   "score": 80,
-   "grade": "A",
-   "price": 35950,
-   "qualified": true,
-   "entryLow": 35654.2,
-   "entryHigh": 36671.6,
-   "stop": 35119.354166666664,
-   "target": 39000,
-   "riskPct": 0.023652081680981984,
-   "rr": 3.6718416894484607,
-   "barDate": "2026-12-21",
-   "horizonDays": 18
-  },
-  {
-   "market": "KOSPI",
    "symbol": "282330.KS",
    "name": "BGF리테일",
-   "score": 78,
+   "score": 114,
    "grade": "A",
-   "price": 132500,
+   "price": 136000,
    "qualified": true,
-   "entryLow": 128600,
-   "entryHigh": 132458,
-   "stop": 126671,
+   "entryLow": 135149,
+   "entryHigh": 139204,
+   "stop": 133121.92916666667,
    "target": 154900,
-   "riskPct": 0.0460168467920834,
-   "rr": 3.8428546920569566,
+   "riskPct": 0.02161981013458747,
+   "rr": 6.566898834143824,
+   "barDate": "2026-12-22",
+   "horizonDays": 31
+  },
+  {
+   "market": "KOSDAQ",
+   "symbol": "451250.KQ",
+   "name": "삐아",
+   "score": 102,
+   "grade": "A",
+   "price": 8030,
+   "qualified": true,
+   "entryLow": 7960,
+   "entryHigh": 8198.8,
+   "stop": 7840.599999999999,
+   "target": 9240,
+   "riskPct": 0.024156314567762793,
+   "rr": 6.3885955649419035,
+   "barDate": "2026-12-22",
+   "horizonDays": 22
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "EOLS",
+   "name": "Evolus, Inc. - Common Stock",
+   "score": 62,
+   "grade": "A",
+   "price": 7.44,
+   "qualified": true,
+   "entryLow": 7.375,
+   "entryHigh": 7.47063,
+   "stop": 7.264375019570191,
+   "target": 7.78000020980835,
+   "riskPct": 0.024176207475128164,
+   "rr": 1.9359435143009174,
    "barDate": "2026-12-21",
-   "horizonDays": 33
+   "horizonDays": 6
   },
   {
    "market": "NASDAQ",
-   "symbol": "HSIC",
-   "name": "Henry Schein, Inc. - Common Stock",
-   "score": 74,
+   "symbol": "SWBI",
+   "name": "Smith & Wesson Brands, Inc. - Common Stock",
+   "score": 62,
    "grade": "A",
-   "price": 84.25,
+   "price": 16.14,
    "qualified": true,
-   "entryLow": 82.82,
-   "entryHigh": 84.8786,
-   "stop": 81.57769969940185,
-   "target": 89.83000183105469,
-   "riskPct": 0.03275773048817343,
-   "rr": 2.0880893624888235,
-   "barDate": "2026-12-17",
-   "horizonDays": 15
+   "entryLow": 15.73,
+   "entryHigh": 16.2019,
+   "stop": 15.494049549102783,
+   "target": 17.8700008392334,
+   "riskPct": 0.041690188126644934,
+   "rr": 2.6782287741159188,
+   "barDate": "2026-12-21",
+   "horizonDays": 21
   },
   {
    "market": "NASDAQ",
-   "symbol": "PHO",
-   "name": "Invesco Water Resources ETF",
-   "score": 73,
+   "symbol": "ASND",
+   "name": "Ascendis Pharma A/S - Ordinary Share",
+   "score": 60,
    "grade": "A",
-   "price": 74.79,
+   "price": 267.91,
    "qualified": true,
-   "entryLow": 73.56,
-   "entryHigh": 75.234,
-   "stop": 72.45659759521484,
-   "target": 79.4000015258789,
-   "riskPct": 0.03220415252380837,
-   "rr": 1.97565528865973,
-   "barDate": "2026-12-17",
-   "horizonDays": 36
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "FSV",
-   "name": "FirstService Corporation - Common Shares",
-   "score": 66,
-   "grade": "A",
-   "price": 153.46,
-   "qualified": true,
-   "entryLow": 151.421,
-   "entryHigh": 155.23,
-   "stop": 149.1496901702881,
-   "target": 164.35000610351562,
-   "riskPct": 0.028899265822529552,
-   "rr": 2.52649643698926,
-   "barDate": "2026-12-17",
+   "entryLow": 263.93,
+   "entryHigh": 270.443,
+   "stop": 259.9710427856445,
+   "target": 286.1499938964844,
+   "riskPct": 0.030537866030759586,
+   "rr": 2.29752867134635,
+   "barDate": "2026-12-21",
    "horizonDays": 12
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "HTHT",
-   "name": "H World Group Limited - American Depositary Shares",
-   "score": 53,
-   "grade": "A",
-   "price": 51.805,
-   "qualified": true,
-   "entryLow": 51.16,
-   "entryHigh": 52.5476,
-   "stop": 50.39259984970093,
-   "target": 55.779998779296875,
-   "riskPct": 0.02802793385710256,
-   "rr": 2.8143565507309964,
-   "barDate": "2026-12-17",
-   "horizonDays": 24
   },
   {
    "market": "NASDAQ",
    "symbol": "NAVN",
    "name": "Navan, Inc. - Class A Common Stock",
-   "score": 35,
+   "score": 33,
    "grade": "A",
-   "price": 31.69,
+   "price": 31.79,
    "qualified": true,
    "entryLow": 30.53,
    "entryHigh": 31.4459,
    "stop": 30.072050676345825,
    "target": 34.93000030517578,
-   "riskPct": 0.05380244517160393,
-   "rr": 2.002534105537966,
-   "barDate": "2026-12-17",
+   "riskPct": 0.05712780474039403,
+   "rr": 1.8277592202812716,
+   "barDate": "2026-12-21",
    "horizonDays": 7
+  },
+  {
+   "market": "UPBIT",
+   "symbol": "KRW-PEPE",
+   "name": "페페",
+   "score": 24,
+   "grade": "A",
+   "price": 0.0053,
+   "qualified": true,
+   "entryLow": 0.00531,
+   "entryHigh": 0.0053972,
+   "stop": 0.005122,
+   "target": 0.00581,
+   "riskPct": 0.03865677469738382,
+   "rr": 2.4747474747474714,
+   "barDate": "2026-12-21",
+   "horizonDays": 14
   }
  ],
  "watchCount": 4,
  "paper": null,
  "runs": [
-  {
-   "market": "KOSDAQ",
-   "status": "partial",
-   "total": 900,
-   "success": 891,
-   "errors": 9,
-   "seconds": 61
-  },
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 92,
-   "success": 92,
-   "errors": 0,
-   "seconds": 43
-  },
-  {
-   "market": "KOSPI",
-   "status": "partial",
-   "total": 700,
-   "success": 699,
-   "errors": 1,
-   "seconds": 51
-  },
   {
    "market": "KOSDAQ",
    "status": "partial",
@@ -431,7 +322,31 @@
    "success": 94,
    "errors": 0,
    "seconds": 43
+  },
+  {
+   "market": "KOSPI",
+   "status": "partial",
+   "total": 700,
+   "success": 699,
+   "errors": 1,
+   "seconds": 54
+  },
+  {
+   "market": "KOSDAQ",
+   "status": "partial",
+   "total": 900,
+   "success": 891,
+   "errors": 9,
+   "seconds": 58
+  },
+  {
+   "market": "UPBIT",
+   "status": "complete",
+   "total": 105,
+   "success": 105,
+   "errors": 0,
+   "seconds": 47
   }
  ],
- "topCount": 8
+ "topCount": 7
 }
