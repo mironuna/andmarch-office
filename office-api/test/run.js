@@ -312,6 +312,8 @@ test('v3.1 호환: action=meeting 읽기, client_id 로 의견·안건 중복 �
   const a1 = P(g, { action: 'addTask', title: '[회의:앤드마치] 새 안건', note: '[대표님] 내용', client_id: 'mt_1' });
   const a2 = P(g, { action: 'addTask', title: '[회의:앤드마치] 새 안건', note: '[대표님] 내용', client_id: 'mt_1' });
   assert.strictEqual(a2.duplicate, true); assert.strictEqual(a2.task.id, a1.task.id);
+  const gpt = g.post({ key: READER, who: 'GPT', action: 'addOpinion', id: 't_2', text: 'GPT 의견', client_id: 'op_gpt1' });
+  assert.strictEqual(gpt.ok, true); assert.ok(/\[GPT\|[^\]]*\|op_gpt1\] GPT 의견/.test(gpt.task.note));
   const big = P(g, { who: '클로드', action: 'addOpinion', id: 't_2', text: 'x'.repeat(2001) });
   assert.strictEqual(big.error, 'too_long');
 });

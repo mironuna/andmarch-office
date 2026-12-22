@@ -57,7 +57,7 @@ const TASK_TITLE_MAX = 200;
 const TASK_NOTE_MAX  = 2000;
 const TASK_NOTE_OPINION_MAX = 12000; // 의견이 쌓여도 잘리지 않게 (v3.1 값 유지)
 const OPINION_TEXT_MAX = 2000;
-const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', '결론'];
+const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
 // 쓰기 요청의 who(작성자)로 받을 수 있는 이름
 const WRITERS = ['대표님', '삐끌', '클로드', 'GPT', '뮤즈', '구름이', '주문관리', '아침보고', '비서실장', '화면'];
 
