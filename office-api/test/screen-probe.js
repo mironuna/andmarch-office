@@ -8,5 +8,5 @@ const sb={console,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInter
  navigator:deep(),fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>0,IntersectionObserver:function(){return deep()},matchMedia:()=>deep(),addEventListener(){},AbortController};
 sb.window=sb;sb.self=sb;
 vm.createContext(sb);
-try{vm.runInContext(js+';this.__x={buildModel,weeklyData,CORE};',sb)}catch(e){console.error('init error',e.message)}
+try{vm.runInContext(js+';this.__x={buildModel,weeklyData,CORE,parseAiSummary,aiItemHtml,normalizeAiTasks};',sb)}catch(e){console.error('init error',e.message)}
 module.exports=sb.__x;

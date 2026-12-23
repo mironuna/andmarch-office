@@ -20,10 +20,10 @@
 
 | 탭 | 보이는 섹션 |
 | --- | --- |
-| 전체 본부 | 구역 헤더 3개 + 히어로·확인할 것·업무별·채널·마치마켓·업무함·AI 회의실·자동화 |
+| 전체 본부 | 구역 헤더 3개 + 히어로·확인할 것·업무별·채널·마치마켓·업무함·AI 회의실·AI 작업실·자동화 |
 | 🛍️ 앤드마치 | 히어로·확인할 것·업무별·채널·업무함·자동화 |
 | 📈 마치마켓 | 마치마켓 현황·업무함·자동화 |
-| 💬 AI 회의실 | AI 회의실·자동화 |
+| 💬 AI 회의실 | AI 회의실·AI 작업실·자동화 |
 | 📊 주간보고 | 주간 실적 보고서 A4형 화면 (`#weekly`) |
 
 ## 📊 주간보고 (weekly)
@@ -81,6 +81,15 @@
 
 회의 카드에는 AI별 답변 여부, 다음 담당자, 답변 대기·결론 필요·오래 대기 상태가 표시됩니다. **다음 AI에게 전달문 복사** 버튼은 안건·기존 의견·역할·답변 규칙을 묶은 프롬프트를 복사합니다. 화면이 열려 있을 때는 `action=meeting`으로 회의 안건만 30초마다 가볍게 확인하고, 전체 데이터는 기존처럼 5분마다 새로고침합니다. 완료 토글·삭제는 `업무함`과 같은 `toggleTask`·`deleteTask`를 씁니다.
 
+## 🤖 AI 작업실 (v5)
+
+AI 회의실 아래에 붙은 카드로, 작업을 맡기면 시트 `AI작업` 탭에 `pending`으로 저장하고 **10분 감시(비서실 실행)**가 대기 작업을 집어 담당 AI(claude·gemini·chatgpt)별 답변과 교차검증 요약을 `briefing`·`summary`에 써 넣는 구조입니다(유료 API 없이 0원).
+
+- 컴포서: 요청 제목(≤200) · 요청 내용(≤4000) · 담당 AI 3개 필(기본 전부 선택) · **교차검증** 토글(2개 이상 선택 시 자동 ON, 1개 이하면 자동 OFF·잠금) · `작업 맡기기` → `addAiTask`.
+- 카드: 상태 배지(대기 중/진행 중/완료) · 진행률 바(%) · stage · 담당 AI 칩 · 교차검증 배지 · 생성/완료 시각 · prompt · briefing · summary를 `[클로드]`·`[제미나이]`·`[챗지피티]`·`[교차검증]` 블록별 말풍선으로 표시 · `×` 삭제(확인 시트 → `deleteAiTask`).
+- 첫 로드는 `view=dashboard` 응답의 `aiTasks`를 쓰고, 진행 중인 작업이 있을 때만 30초마다 `view=ai_tasks`를 가볍게 다시 읽습니다. 시트 `AI작업` 탭은 첫 `addAiTask` 때 자동으로 만들어집니다.
+- `summary` 형식: `[클로드] …\n[제미나이] …\n[챗지피티] …\n[교차검증] …`
+
 ## 대표님 지시 · 업무함 (④)
 
 - 부서 필 — 대표실 · 물류·주문 · 발주·MD · 재고관리 · 매출·재무 + **투자·매매** + **비서실**
@@ -109,13 +118,14 @@
 | 8. AI 회의실 | `[회의:` 안건이 `업무` 탭에 쌓이는지 |
 | 9. 발송·CS 자동화 | 아직 예정 |
 
-## 사무실 API v4 (`office-api/`)
+## 사무실 API v5 (`office-api/`)
 
 - `Code.gs` — 시트에 붙는 Apps Script. 비밀키는 코드에 없고 스크립트 속성(`API_KEY` 관리용, `READ_KEY` AI용)에만 둡니다.
-- 응답을 `view`로 나눴습니다: `summary` · `tasks` · `meeting` · `stock_exceptions` · `holds` · `ledger` · `dashboard` · `weekly` · `sync` · `checkorder` · `po`. 기본 응답에서 주문번호·송장·구매자·연락처를 뺍니다.
-- 새 탭: `SKU원본` · `채널코드매핑`(이력 유지) · `수집큐`(기재대기/보류/기재됨/무시) · `재고원장`(기초재고 + 이벤트) · `동기화로그` · `변경이력`.
+- 응답을 `view`로 나눴습니다: `summary` · `tasks` · `meeting` · `ai_tasks` · `stock_exceptions` · `holds` · `ledger` · `dashboard` · `weekly` · `sync` · `checkorder` · `po`. 기본 응답에서 주문번호·송장·구매자·연락처를 뺍니다.
+- v5 추가: `AI작업` 탭 · `view=ai_tasks` · `dashboard.aiTasks` · `addAiTask`·`updateAiTask`(AI 키도 가능) · `deleteAiTask`(관리 키만). `AI작업` 헤더는 `id·title·prompt·assignees·collaborate·status·progress·stage·briefing·summary·created_at·done_at`.
+- 새 탭: `SKU원본` · `채널코드매핑`(이력 유지) · `수집큐`(기재대기/보류/기재됨/무시) · `재고원장`(기초재고 + 이벤트) · `동기화로그` · `변경이력` · `AI작업`(v5).
 - 쓰기는 POST + `who`, 모든 쓰기는 `변경이력`에 남습니다. 같은 SKU 재고 업무는 `upsertTask`로 한 건만 유지합니다.
-- 배포·복사본 검증·롤백 순서: [`office-api/DEPLOY.md`](office-api/DEPLOY.md). 테스트: `node office-api/test/run.js` (API 32개), `node office-api/test/screen.js` (예전 응답과 v4 dashboard 응답으로 화면 모델이 같은지).
+- 배포·복사본 검증·롤백 순서: [`office-api/DEPLOY.md`](office-api/DEPLOY.md). 테스트: `node office-api/test/run.js` (API 33개), `node office-api/test/ai-tasks.js` (AI 작업실 8개), `node office-api/test/screen.js` (예전 응답과 v4 dashboard 응답으로 화면 모델이 같은지), `node office-api/test/screen-ai.js` (AI 작업실 화면 모델).
 - 화면은 v4 서버면 `view=dashboard`(집계 + 10주 판매 줄, 주문번호 대신 시트 행 번호)를 쓰고, 예전 서버면 원본을 받아 직접 계산합니다.
 
 ## 홈 화면에 앱처럼 설치 (PWA)

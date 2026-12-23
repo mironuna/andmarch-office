@@ -1,5 +1,5 @@
 /**
- * 앤드마치 본부 사무실 · 시트 웹 API (v4 — 데이터 구조 개선)
+ * 앤드마치 본부 사무실 · 시트 웹 API (v5 — 데이터 구조 개선 + AI 작업실)
  * ───────────────────────────────────────────────────────────────
  * 이 파일은 구글 시트(앤드마치_판매내역)에 붙여서 쓰는 Apps Script입니다.
  * 자세한 설치·배포·롤백 순서는 같은 폴더의 DEPLOY.md 를 보세요.
@@ -24,6 +24,12 @@
  *
  * ※ 이 스크립트는 판매내역·재고·매입내역·주문 탭을 읽기만 하고 고치지 않습니다.
  *   쓰기는 업무·새 탭 6개에만 합니다.
+ *
+ * [v5 에서 추가된 것]
+ *  1. 새 탭 `AI작업`(id·title·prompt·assignees·collaborate·status·progress·stage·briefing·summary·created_at·done_at).
+ *     탭이 없으면 첫 쓰기(addAiTask) 때 만들고, 읽기는 탭이 없으면 [].
+ *  2. view=ai_tasks → {ok, version, view, generatedAt, count, items}. view=dashboard 응답에 aiTasks 포함.
+ *  3. action addAiTask·updateAiTask(AI 키도 가능) · deleteAiTask(관리 키만).
  */
 
 /* ===== 설정 ===== */
@@ -31,7 +37,7 @@
 // 시트에 붙여 만든 스크립트라면 비워 두세요. (다른 시트를 읽을 때만 시트 ID 입력)
 const SPREADSHEET_ID = '';
 
-const API_VERSION = 4;
+const API_VERSION = 5;
 
 // 같은 응답을 몇 초 동안 재사용할지 (view 별로 캐시)
 const CACHE_SECONDS = 60;
@@ -60,6 +66,19 @@ const OPINION_TEXT_MAX = 2000;
 const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
 // 쓰기 요청의 who(작성자)로 받을 수 있는 이름
 const WRITERS = ['대표님', '삐끌', '클로드', 'GPT', '뮤즈', '구름이', '주문관리', '아침보고', '비서실장', '화면'];
+
+// AI 작업실 탭 (v5)
+const AI_TASKS_TAB = 'AI작업';
+const AI_TASK_COLS = 12; // A~L : id·title·prompt·assignees·collaborate·status·progress·stage·briefing·summary·created_at·done_at
+const AI_TASK_HEADERS = ['id', 'title', 'prompt', 'assignees', 'collaborate', 'status', 'progress', 'stage', 'briefing', 'summary', 'created_at', 'done_at'];
+const AI_TASK_ASSIGNEES = ['claude', 'gemini', 'chatgpt'];
+const AI_TASK_STATUSES = ['pending', 'doing', 'done'];
+const AI_TASK_TITLE_MAX = 200;
+const AI_TASK_PROMPT_MAX = 4000;
+const AI_TASK_STAGE_MAX = 200;
+const AI_TASK_BRIEFING_MAX = 4000;
+const AI_TASK_SUMMARY_MAX = 20000;
+const MAX_AI_TASKS = 1000;
 
 // 새 탭
 const SKU_TAB  = 'SKU원본';
@@ -115,7 +134,7 @@ function roleOf_(key) {
 }
 
 // reader(AI) 가 할 수 있는 쓰기
-const READER_ACTIONS = { addOpinion: 1, addTask: 1, upsertTask: 1, intakeOrders: 1, scanStock: 1, reconcileQueue: 1 };
+const READER_ACTIONS = { addOpinion: 1, addTask: 1, upsertTask: 1, intakeOrders: 1, scanStock: 1, reconcileQueue: 1, addAiTask: 1, updateAiTask: 1 };
 
 /* ===== 웹 요청 ===== */
 
@@ -160,7 +179,7 @@ const WRITE_ACTIONS = {
   addTask: actAddTask_, toggleTask: actToggleTask_, deleteTask: actDeleteTask_, addOpinion: actAddOpinion_,
   upsertTask: actUpsertTask_, scanStock: actScanStock_, intakeOrders: actIntakeOrders_,
   resolveHold: actResolveHold_, addMapping: actAddMapping_, addAdjust: actAddAdjust_, rebuildLedger: actRebuildLedger_,
-  reconcileQueue: actReconcileQueue_
+  reconcileQueue: actReconcileQueue_, addAiTask: actAddAiTask_, updateAiTask: actUpdateAiTask_, deleteAiTask: actDeleteAiTask_
 };
 // 예전 화면·프롬프트가 쓰던 GET 쓰기 (전환 기간에만 허용)
 const LEGACY_GET_WRITES = { addTask: 1, toggleTask: 1, deleteTask: 1, addOpinion: 1 };
@@ -225,7 +244,8 @@ const VIEWS = {
   weekly: function () { return viewWeekly_(); },
   sync: function () { return viewSync_(); },
   checkorder: function (p) { return viewCheckOrder_(p); },
-  po: function () { return viewPo_(); }
+  po: function () { return viewPo_(); },
+  ai_tasks: function () { return viewAiTasks_(); }
 };
 
 function readView_(view, p, role) {
@@ -251,7 +271,7 @@ function cachePut_(k, obj) {
 }
 function bustCache_() {
   try {
-    CacheService.getScriptCache().removeAll(['payload', 'v4:summary', 'v4:dashboard', 'v4:weekly', 'v4:stock_exceptions', 'v4:sync', 'v4:po']);
+    CacheService.getScriptCache().removeAll(['payload', 'v4:summary', 'v4:dashboard', 'v4:weekly', 'v4:stock_exceptions', 'v4:sync', 'v4:po', 'v4:ai_tasks']);
   } catch (err) { /* 캐시 없음 */ }
 }
 
@@ -626,7 +646,8 @@ function viewDashboard_() {
     lines: weeklyLines_(ctx), // 주간보고용 10주 판매 줄 (주문번호는 익명 키)
     orders: orderHeads_(ctx.ss, ctx.tz), channels: channelSync_(ctx.ss, ctx.tz),
     queue: queueCounts_(ctx.ss),
-    tasks: readTasks_(ctx.ss, ctx.tz), taskTeams: TASK_TEAMS, tabs: tabList_(ctx.ss)
+    tasks: readTasks_(ctx.ss, ctx.tz), taskTeams: TASK_TEAMS, tabs: tabList_(ctx.ss),
+    aiTasks: readAiTasks_(ctx.ss, ctx.tz)
   };
 }
 
@@ -1662,6 +1683,206 @@ function actDeleteTask_(p) {
     audit_(ss, p.__who, 'deleteTask', id, before, '');
     bustCache_();
     return { ok: true, action: 'deleteTask', deleted: id, tasks: readTasks_(ss, tzOf_(ss)) };
+  });
+}
+
+/* ===== AI 작업실 (v5) ===== */
+
+function ensureAiTasksTab_(ss) {
+  let sh = ss.getSheetByName(AI_TASKS_TAB);
+  if (!sh) sh = ss.insertSheet(AI_TASKS_TAB);
+  if (sh.getLastRow() < 1) {
+    sh.getRange(1, 1, 1, AI_TASK_COLS).setValues([AI_TASK_HEADERS]);
+    try { sh.setFrozenRows(1); } catch (err) { /* 무시 */ }
+  }
+  return sh;
+}
+
+/** 'claude,gemini' 문자열 또는 배열 → 허용된 담당 AI 배열 (모르는 값은 버림) */
+function parseAiAssignees_(v) {
+  const raw = Array.isArray(v) ? v : String(v == null ? '' : v).split(/[,\s|/]+/);
+  const out = [];
+  raw.forEach(function (x) {
+    const a = text_(x).toLowerCase();
+    if (a && AI_TASK_ASSIGNEES.indexOf(a) >= 0 && out.indexOf(a) < 0) out.push(a);
+  });
+  return out;
+}
+
+function parseAiBool_(v) {
+  if (v === true) return true;
+  if (v === false) return false;
+  return /^(true|1|yes|y|on|예)$/i.test(text_(v));
+}
+
+function aiTaskStatus_(v) {
+  const s = text_(v).toLowerCase();
+  return AI_TASK_STATUSES.indexOf(s) >= 0 ? s : 'pending';
+}
+
+function aiTaskProgress_(v) {
+  const n = Math.round(num_(v));
+  return n < 0 ? 0 : (n > 100 ? 100 : n);
+}
+
+/** AI작업 탭 한 줄 → 항목 객체 */
+function aiTaskFromRow_(r, tz) {
+  return {
+    id: text_(r[0]), title: text_(r[1]), prompt: r[2] == null ? '' : String(r[2]),
+    assignees: parseAiAssignees_(r[3]),
+    collaborate: parseAiBool_(r[4]),
+    status: aiTaskStatus_(r[5]),
+    progress: aiTaskProgress_(r[6]),
+    stage: text_(r[7]),
+    briefing: r[8] == null ? '' : String(r[8]),
+    summary: r[9] == null ? '' : String(r[9]),
+    created_at: cell_(r[10], tz), done_at: cell_(r[11], tz)
+  };
+}
+
+/** AI 작업 목록 — 최신순(created_at 내림차순). 탭이 없으면 [] */
+function readAiTasks_(ss, tz) {
+  const sh = ss.getSheetByName(AI_TASKS_TAB);
+  if (!sh) return [];
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return [];
+  const rows = Math.min(lastRow - 1, MAX_AI_TASKS);
+  const values = sh.getRange(2, 1, rows, AI_TASK_COLS).getValues();
+  const out = [];
+  values.forEach(function (r) {
+    if (!text_(r[0]) && !text_(r[1])) return;
+    out.push(aiTaskFromRow_(r, tz));
+  });
+  out.sort(function (a, b) {
+    return String(b.created_at || '').localeCompare(String(a.created_at || '')) || String(b.id || '').localeCompare(String(a.id || ''));
+  });
+  return out;
+}
+
+function findAiTaskRow_(sh, id) {
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return 0;
+  const ids = sh.getRange(2, 1, Math.min(lastRow - 1, MAX_AI_TASKS), 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (text_(ids[i][0]) === id) return i + 2;
+  return 0;
+}
+
+function newAiTaskId_() {
+  return 'a_' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyMMdd-HHmmss') + '-' + Math.random().toString(36).slice(2, 5);
+}
+
+/** 항목 객체 → 시트 한 줄 (AI_TASK_HEADERS 순서) */
+function aiTaskRow_(t) {
+  return [t.id, t.title, t.prompt, (t.assignees || []).join(','), !!t.collaborate, t.status, t.progress, t.stage, t.briefing, t.summary, t.created_at, t.done_at];
+}
+
+function viewAiTasks_() {
+  const ss = openSheet_();
+  const items = readAiTasks_(ss, tzOf_(ss));
+  return { ok: true, version: API_VERSION, view: 'ai_tasks', generatedAt: kstNow_(), count: items.length, items: items };
+}
+
+/** action=addAiTask { title, prompt?, assignees?, collaborate?, who } */
+function actAddAiTask_(p) {
+  const title = text_(p.title);
+  if (!title) return { ok: false, error: 'invalid_input', message: '요청 제목(title)을 입력해 주세요.' };
+  if (title.length > AI_TASK_TITLE_MAX) return { ok: false, error: 'invalid_input', message: '요청 제목은 ' + AI_TASK_TITLE_MAX + '자까지 넣을 수 있어요.' };
+  const prompt = String(p.prompt == null ? '' : p.prompt).trim();
+  if (prompt.length > AI_TASK_PROMPT_MAX) return { ok: false, error: 'too_long', message: '요청 내용은 ' + AI_TASK_PROMPT_MAX + '자까지 넣을 수 있어요.' };
+  let assignees = [];
+  if (Array.isArray(p.assignees) || (p.assignees != null && text_(p.assignees) !== '')) {
+    const rawList = Array.isArray(p.assignees) ? p.assignees : String(p.assignees).split(/[,\s|/]+/);
+    const bad = [];
+    rawList.forEach(function (x) {
+      const a = text_(x).toLowerCase();
+      if (!a) return;
+      if (AI_TASK_ASSIGNEES.indexOf(a) < 0) { bad.push(a); return; }
+      if (assignees.indexOf(a) < 0) assignees.push(a);
+    });
+    if (bad.length) return { ok: false, error: 'invalid_input', message: '담당 AI 는 claude·gemini·chatgpt 중에서 골라 주세요: ' + bad.join(', ') };
+  }
+  if (!assignees.length) assignees = AI_TASK_ASSIGNEES.slice();
+  let collaborate = parseAiBool_(p.collaborate);
+  if (assignees.length < 2) collaborate = false; // 1개 이하면 교차검증은 의미 없음
+  return withLock_(function () {
+    const ss = openSheet_();
+    const sh = ensureAiTasksTab_(ss);
+    const t = { id: newAiTaskId_(), title: title, prompt: prompt, assignees: assignees, collaborate: collaborate,
+      status: 'pending', progress: 0, stage: '대기 중', briefing: '', summary: '', created_at: kstNow_(), done_at: '' };
+    sh.appendRow(aiTaskRow_(t));
+    audit_(ss, p.__who, 'addAiTask', t.id, '', title);
+    bustCache_();
+    return { ok: true, action: 'addAiTask', task: t, aiTasks: readAiTasks_(ss, tzOf_(ss)) };
+  });
+}
+
+/** action=updateAiTask { id, status?, progress?, stage?, briefing?, summary?, who } */
+function actUpdateAiTask_(p) {
+  const id = text_(p.id);
+  if (!id) return { ok: false, error: 'invalid_input', message: 'id 가 필요합니다.' };
+  const has = function (k) { return p[k] !== undefined && p[k] !== null; };
+  const next = {};
+  if (has('status')) {
+    const st = text_(p.status).toLowerCase();
+    if (AI_TASK_STATUSES.indexOf(st) < 0) return { ok: false, error: 'invalid_input', message: 'status 는 pending·doing·done 중 하나여야 합니다.' };
+    next.status = st;
+  }
+  if (has('progress')) {
+    const n = Number(String(p.progress).replace(/[^0-9.-]/g, ''));
+    if (!isFinite(n) || n < 0 || n > 100) return { ok: false, error: 'invalid_input', message: 'progress 는 0~100 숫자여야 합니다.' };
+    next.progress = Math.round(n);
+  }
+  if (has('stage')) {
+    const v = text_(p.stage);
+    if (v.length > AI_TASK_STAGE_MAX) return { ok: false, error: 'too_long', message: 'stage 는 ' + AI_TASK_STAGE_MAX + '자까지예요.' };
+    next.stage = v;
+  }
+  if (has('briefing')) {
+    const v = String(p.briefing);
+    if (v.length > AI_TASK_BRIEFING_MAX) return { ok: false, error: 'too_long', message: 'briefing 은 ' + AI_TASK_BRIEFING_MAX + '자까지예요.' };
+    next.briefing = v;
+  }
+  if (has('summary')) {
+    const v = String(p.summary);
+    if (v.length > AI_TASK_SUMMARY_MAX) return { ok: false, error: 'too_long', message: 'summary 는 ' + AI_TASK_SUMMARY_MAX + '자까지예요.' };
+    next.summary = v;
+  }
+  if (!Object.keys(next).length) return { ok: false, error: 'invalid_input', message: '바꿀 필드(status·progress·stage·briefing·summary)가 하나 이상 있어야 합니다.' };
+  return withLock_(function () {
+    const ss = openSheet_();
+    const sh = ss.getSheetByName(AI_TASKS_TAB);
+    if (!sh) return { ok: false, error: 'not_found', message: 'AI 작업을 찾지 못했어요. 아직 작업이 없을 수 있어요.', aiTasks: [] };
+    const row = findAiTaskRow_(sh, id);
+    if (!row) return { ok: false, error: 'not_found', message: '해당 AI 작업을 찾지 못했어요. 이미 삭제됐을 수 있어요.', aiTasks: readAiTasks_(ss, tzOf_(ss)) };
+    const before = aiTaskFromRow_(sh.getRange(row, 1, 1, AI_TASK_COLS).getValues()[0], tzOf_(ss));
+    const t = shallow_(before);
+    Object.keys(next).forEach(function (k) { t[k] = next[k]; });
+    if (t.status === 'done') { if (!before.done_at) t.done_at = kstNow_(); }
+    else t.done_at = '';
+    sh.getRange(row, 1, 1, AI_TASK_COLS).setValues([aiTaskRow_(t)]);
+    audit_(ss, p.__who, 'updateAiTask', id,
+      JSON.stringify({ status: before.status, progress: before.progress, stage: before.stage }),
+      JSON.stringify({ status: t.status, progress: t.progress, stage: t.stage }));
+    bustCache_();
+    return { ok: true, action: 'updateAiTask', task: t, aiTasks: readAiTasks_(ss, tzOf_(ss)) };
+  });
+}
+
+/** action=deleteAiTask { id, who } — 관리 키만. 삭제 전 내용을 변경이력에 통째로 남긴다. */
+function actDeleteAiTask_(p) {
+  const id = text_(p.id);
+  if (!id) return { ok: false, error: 'invalid_input', message: 'id 가 필요합니다.' };
+  return withLock_(function () {
+    const ss = openSheet_();
+    const sh = ss.getSheetByName(AI_TASKS_TAB);
+    if (!sh) return { ok: false, error: 'not_found', message: 'AI 작업을 찾지 못했어요.', aiTasks: [] };
+    const row = findAiTaskRow_(sh, id);
+    if (!row) return { ok: false, error: 'not_found', message: '해당 AI 작업을 찾지 못했어요. 이미 삭제됐을 수 있어요.', aiTasks: readAiTasks_(ss, tzOf_(ss)) };
+    const before = JSON.stringify(sh.getRange(row, 1, 1, AI_TASK_COLS).getValues()[0]);
+    sh.deleteRow(row);
+    audit_(ss, p.__who, 'deleteAiTask', id, before, '');
+    bustCache_();
+    return { ok: true, action: 'deleteAiTask', deleted: id, aiTasks: readAiTasks_(ss, tzOf_(ss)) };
   });
 }
 
