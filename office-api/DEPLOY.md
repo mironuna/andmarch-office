@@ -92,3 +92,13 @@ var dup = UrlFetchApp.fetch(OFFICE_API + '?key=' + READ_KEY + '&view=checkorder'
   + '&code=' + encodeURIComponent(row.code) + '&opt=' + encodeURIComponent(row.option));
 if (JSON.parse(dup.getContentText()).salesRow) throw new Error('이미 판매내역에 있는 주문상품입니다.');
 ```
+
+## 7. 결론 승인 버튼 (v6)
+
+- 결론(`who=결론`) 본문 끝에 `결정할 일:` 칸을 두고 한 줄에 하나씩, 승인/승인 안 함으로 답할 수 있게 적습니다. 결정할 것이 없으면 `결정할 일: 없음`.
+  칸이 없으면 결론 전체가 한 항목이 됩니다.
+- 읽기(AI용 키): `view=meeting` 의 안건마다 `decisions`(지금 결론)·`pastDecisions`(바뀌기 전 결론에서 고른 것). `choice` 가 `approve`·`reject`, 빈 값이면 아직 안 고름.
+- 쓰기: `setDecision {id, decision, choice}` 는 관리 키(화면)만. AI용 키는 `forbidden`.
+- 메모에 `[대표님]` 이라고 적힌 글은 AI용 키로도 쓸 수 있으므로 승인으로 보지 않습니다. `decisions` 만 봅니다.
+- 결론을 새로 올리면 버튼이 다시 '안 고름'이 됩니다. 이미 고른 결론은 바꿀 일이 있을 때만 다시 올립니다.
+- 기록은 `결재` 탭에 한 줄씩 쌓입니다. 되돌리기는 배포 관리에서 이전 버전 선택(탭은 남아도 무해).

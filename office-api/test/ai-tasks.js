@@ -20,10 +20,10 @@ const fresh = (opts) => load(build(), PROPS, opts);
 const P = (g, body, key) => g.post(Object.assign({ key: key || ADMIN, who: '화면' }, body));
 const tab = (g, name) => g.ss.getSheetByName(name);
 
-test('v5: view=ai_tasks — 탭이 없어도 ok, 빈 목록 (version 5)', () => {
+test('v5: view=ai_tasks — 탭이 없어도 ok, 빈 목록 (version 6)', () => {
   const g = fresh();
   const r = P(g, { view: 'ai_tasks' }, READER);
-  assert.strictEqual(r.ok, true); assert.strictEqual(r.version, 5); assert.strictEqual(r.view, 'ai_tasks');
+  assert.strictEqual(r.ok, true); assert.strictEqual(r.version, 6); assert.strictEqual(r.view, 'ai_tasks');
   assert.strictEqual(r.count, 0); assert.deepStrictEqual(r.items, []);
   assert.strictEqual(tab(g, 'AI작업'), null); // 읽기만으로는 탭을 만들지 않는다
 });

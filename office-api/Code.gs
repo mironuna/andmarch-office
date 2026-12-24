@@ -1,5 +1,5 @@
 /**
- * 앤드마치 본부 사무실 · 시트 웹 API (v5 — 데이터 구조 개선 + AI 작업실)
+ * 앤드마치 본부 사무실 · 시트 웹 API (v6 — 데이터 구조 개선 + AI 작업실 + 결론 승인 버튼)
  * ───────────────────────────────────────────────────────────────
  * 이 파일은 구글 시트(앤드마치_판매내역)에 붙여서 쓰는 Apps Script입니다.
  * 자세한 설치·배포·롤백 순서는 같은 폴더의 DEPLOY.md 를 보세요.
@@ -30,6 +30,12 @@
  *     탭이 없으면 첫 쓰기(addAiTask) 때 만들고, 읽기는 탭이 없으면 [].
  *  2. view=ai_tasks → {ok, version, view, generatedAt, count, items}. view=dashboard 응답에 aiTasks 포함.
  *  3. action addAiTask·updateAiTask(AI 키도 가능) · deleteAiTask(관리 키만).
+ *
+ * [v6 에서 추가된 것]
+ *  1. 새 탭 `결재`(시각·안건id·결정키·결정할 일·선택·작성자·안건). 첫 승인 때 만들어지고, 누를 때마다 한 줄씩 쌓인다(마지막 줄이 유효).
+ *  2. 회의 안건(tasks·meeting·dashboard)에 decisions·pastDecisions 가 붙는다. 마지막 [결론] 블록에서 읽는다.
+ *     decisions: [{key, n, text, detail, whole, choice:'approve'|'reject'|'', at}]
+ *  3. action setDecision { id, decision, choice } — 관리 키(화면)만. AI용 키는 forbidden.
  */
 
 /* ===== 설정 ===== */
@@ -37,7 +43,7 @@
 // 시트에 붙여 만든 스크립트라면 비워 두세요. (다른 시트를 읽을 때만 시트 ID 입력)
 const SPREADSHEET_ID = '';
 
-const API_VERSION = 5;
+const API_VERSION = 6;
 
 // 같은 응답을 몇 초 동안 재사용할지 (view 별로 캐시)
 const CACHE_SECONDS = 60;
@@ -79,6 +85,13 @@ const AI_TASK_STAGE_MAX = 200;
 const AI_TASK_BRIEFING_MAX = 4000;
 const AI_TASK_SUMMARY_MAX = 20000;
 const MAX_AI_TASKS = 1000;
+
+// v6: 회의 결론의 '결정할 일' 승인 기록
+const DECISION_TAB = '결재';
+const DECISION_HEADERS = ['시각', '안건id', '결정키', '결정할 일', '선택', '작성자', '안건'];
+const DECISION_LABELS = { approve: '승인', reject: '승인 안 함', clear: '취소' };
+const MAX_DECISION_ROWS = 2000;
+const MAX_DECISION_ITEMS = 10;
 
 // 새 탭
 const SKU_TAB  = 'SKU원본';
@@ -179,7 +192,8 @@ const WRITE_ACTIONS = {
   addTask: actAddTask_, toggleTask: actToggleTask_, deleteTask: actDeleteTask_, addOpinion: actAddOpinion_,
   upsertTask: actUpsertTask_, scanStock: actScanStock_, intakeOrders: actIntakeOrders_,
   resolveHold: actResolveHold_, addMapping: actAddMapping_, addAdjust: actAddAdjust_, rebuildLedger: actRebuildLedger_,
-  reconcileQueue: actReconcileQueue_, addAiTask: actAddAiTask_, updateAiTask: actUpdateAiTask_, deleteAiTask: actDeleteAiTask_
+  reconcileQueue: actReconcileQueue_, addAiTask: actAddAiTask_, updateAiTask: actUpdateAiTask_, deleteAiTask: actDeleteAiTask_,
+  setDecision: actSetDecision_ // 관리 키만 (READER_ACTIONS 에 넣지 않는다)
 };
 // 예전 화면·프롬프트가 쓰던 GET 쓰기 (전환 기간에만 허용)
 const LEGACY_GET_WRITES = { addTask: 1, toggleTask: 1, deleteTask: 1, addOpinion: 1 };
@@ -1466,7 +1480,7 @@ function readTasks_(ss, tz) {
       key: text_(r[7]) || taskKeyFromTitle_(title)
     });
   });
-  return out;
+  return attachDecisions_(ss, tz, out);
 }
 
 /**
@@ -1683,6 +1697,128 @@ function actDeleteTask_(p) {
     audit_(ss, p.__who, 'deleteTask', id, before, '');
     bustCache_();
     return { ok: true, action: 'deleteTask', deleted: id, tasks: readTasks_(ss, tzOf_(ss)) };
+  });
+}
+
+/* ===== 결론 승인 (v6) ===== */
+
+/** 메모에서 마지막 [결론|시각|id] 블록 → { head, text } (없으면 null) */
+function lastConclusion_(note) {
+  let cur = null, last = null;
+  String(note || '').split(/\r?\n/).forEach(function (line) {
+    const m = line.match(/^\s*\[(대표님|삐끌|구름이|클로드|GPT|결론)((?:\|[^\]]*)?)\]\s?(.*)$/);
+    if (m) {
+      cur = { head: m[1] + m[2], text: m[3] };
+      if (m[1] === '결론') last = cur;
+    } else if (cur) cur.text += '\n' + line;
+  });
+  return last && last.text.trim() ? last : null;
+}
+
+/** 결론 본문을 '결론:/담당:/다음 행동:/완료 기준:/결정할 일:' 칸으로 나눈다 */
+function conclusionFields_(text) {
+  const out = {};
+  let k = '결론';
+  String(text || '').replace(/^\s*【[^】]*】\s*/, '').split('\n').forEach(function (line) {
+    const m = line.match(/^\s*(결론|담당|다음\s*행동|완료\s*기준|결정할\s*일)\s*[::]\s*(.*)$/);
+    if (m) { k = m[1].replace(/\s+/g, ''); line = m[2]; }
+    out[k] = (out[k] === undefined ? '' : out[k] + '\n') + line;
+  });
+  return out;
+}
+
+function hash_(v) {
+  let a = 5381, b = 52711;
+  for (let i = 0; i < v.length; i++) { const c = v.charCodeAt(i); a = (Math.imul(a, 33) ^ c) >>> 0; b = (Math.imul(b, 31) + c) >>> 0; }
+  return 'd_' + a.toString(36) + b.toString(36);
+}
+
+/**
+ * 마지막 결론에서 대표님이 고를 항목을 뽑는다.
+ *  '결정할 일:' 칸이 있으면 줄(또는 1) ①)마다 한 항목, '없음'이면 항목 없음.
+ *  칸이 없으면 결론 전체를 한 항목으로 본다. 이미 '대표님 승인(12/22)' 처럼 적힌 결론은 항목을 만들지 않는다.
+ *  키에 결론 본문 전체가 들어가므로, 결론이 바뀌면 예전 승인은 새 결론에 옮겨 가지 않는다.
+ */
+function decisionItems_(note) {
+  const c = lastConclusion_(note);
+  if (!c) return [];
+  const f = conclusionFields_(c.text);
+  const make = function (text, i, whole) {
+    return { key: hash_(c.head + '\n' + c.text.trim() + '\n' + i + '\n' + text), n: i + 1, text: text.slice(0, 400),
+      detail: whole ? String(f['다음행동'] || '').trim().slice(0, 600) : '', whole: whole, choice: '', at: '' };
+  };
+  if (f['결정할일'] !== undefined) {
+    return f['결정할일'].replace(/(^|\s)(?=[①-⑩]|\d{1,2}\)\s)/g, '\n').split('\n')
+      .map(function (x) { return x.replace(/^\s*(?:[①-⑩]|\d{1,2}[).]|[-·•])\s*/, '').trim(); })
+      .filter(function (x) { return x && !/^없음[.]?$/.test(x); })
+      .slice(0, MAX_DECISION_ITEMS)
+      .map(function (x, i) { return make(x, i, false); });
+  }
+  const main = String(f['결론'] || '').trim();
+  if (!main) return [];
+  if (/대표님\s*(승인|결정)\s*\(\s*\d|\(\s*대표님\s*\d{1,2}\/\d{1,2}\s*(승인|결정)/.test(main)) return [];
+  return [make(main.replace(/\(?\s*대표님\s*승인\s*대기\s*\)?\s*/g, '').trim() || main, 0, true)];
+}
+
+/** 결재 탭 → { 안건id: { 결정키: {key, text, choice, at} } } (같은 키는 마지막 줄이 유효) */
+function readDecisions_(ss, tz) {
+  const sh = ss.getSheetByName(DECISION_TAB);
+  const last = sh ? sh.getLastRow() : 0;
+  const out = {};
+  if (last < 2) return out;
+  const n = Math.min(last - 1, MAX_DECISION_ROWS);
+  sh.getRange(last - n + 1, 1, n, DECISION_HEADERS.length).getValues().forEach(function (r) {
+    const id = text_(r[1]), key = text_(r[2]), label = text_(r[4]);
+    if (!id || !key) return;
+    const choice = label === DECISION_LABELS.approve ? 'approve' : (label === DECISION_LABELS.reject ? 'reject' : '');
+    (out[id] = out[id] || {})[key] = { key: key, text: text_(r[3]), choice: choice, at: cell_(r[0], tz) };
+  });
+  return out;
+}
+
+/** 회의 안건마다 decisions(지금 결론) · pastDecisions(바뀌기 전 결론에서 고른 것) 를 붙인다 */
+function attachDecisions_(ss, tz, tasks) {
+  let all = null;
+  tasks.forEach(function (t) {
+    if (!isMeeting_(t)) return;
+    if (!all) all = readDecisions_(ss, tz);
+    const saved = all[t.id] || {}, now = {};
+    t.decisions = decisionItems_(t.note);
+    t.decisions.forEach(function (d) {
+      now[d.key] = 1;
+      if (saved[d.key]) { d.choice = saved[d.key].choice; d.at = d.choice ? saved[d.key].at : ''; }
+    });
+    t.pastDecisions = Object.keys(saved).filter(function (k) { return !now[k] && saved[k].choice; }).map(function (k) { return saved[k]; });
+  });
+  return tasks;
+}
+
+/** action=setDecision { id, decision(결정키), choice: approve|reject|clear } — 대표님이 화면에서 누르는 버튼. 관리 키만. */
+function actSetDecision_(p) {
+  const id = text_(p.id), key = text_(p.decision), label = DECISION_LABELS[text_(p.choice)];
+  if (p.__who !== '화면' && p.__who !== '대표님') return { ok: false, error: 'forbidden', message: '승인은 대표님만 할 수 있어요.' };
+  if (!id || !key || !label) return { ok: false, error: 'invalid_input', message: 'id·decision·choice(approve/reject/clear)가 필요합니다.' };
+  return withLock_(function () {
+    const ss = openSheet_(), tz = tzOf_(ss);
+    const find = function () { return (readTasks_(ss, tz) || []).filter(function (x) { return x.id === id; })[0]; };
+    const t = find();
+    if (!t) return { ok: false, error: 'not_found', message: '해당 안건을 찾지 못했어요. 삭제됐을 수 있습니다.' };
+    if (t.status === 'done') return { ok: false, error: 'closed', message: '이미 완료된 안건이에요. 다시 연 뒤 골라 주세요.' };
+    const d = (t.decisions || []).filter(function (x) { return x.key === key; })[0];
+    if (!d) return { ok: false, error: 'changed', message: '그사이 결론이 바뀌었어요. 새 결론을 보고 다시 골라 주세요.' };
+    if ((d.choice || 'clear') !== text_(p.choice)) {
+      let sh = ss.getSheetByName(DECISION_TAB);
+      if (!sh) sh = ss.insertSheet(DECISION_TAB);
+      if (sh.getLastRow() < 1) {
+        sh.getRange(1, 1, 1, DECISION_HEADERS.length).setValues([DECISION_HEADERS]);
+        try { sh.setFrozenRows(1); } catch (err) { /* 무시 */ }
+      }
+      const plain = function (v) { return /^[=+\-@']/.test(v) ? "'" + v : v; }; // AI 가 쓴 글이 수식이 되지 않게
+      appendRows_(sh, [[kstNow_(), id, key, plain(d.text), label, '대표님', plain(t.title)]]);
+      audit_(ss, '대표님', 'setDecision', id, DECISION_LABELS[d.choice || 'clear'], label + ': ' + d.text);
+      bustCache_();
+    }
+    return { ok: true, action: 'setDecision', task: find(), tasks: readTasks_(ss, tz) };
   });
 }
 

@@ -690,6 +690,29 @@ footer .acts{justify-content:center;margin-top:4px}
 .mt-chip.done{color:var(--ok);border-color:rgba(21,128,61,.28);background:var(--ok-bg)}
 .mt-chip.next{color:#B45309;border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.1)}
 .mt-actions{display:flex;flex-wrap:wrap;gap:6px}
+/* 결정할 일 — 승인 / 승인 안 함 */
+.dec-panel{margin:0 0 12px;padding:12px;border:2px solid #4F46E5;border-radius:14px;background:rgba(79,70,229,.05)}
+.dec-panel[hidden]{display:none}
+.dec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.dec-h small{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.dec-list{display:flex;flex-direction:column;gap:8px}
+.dec-box{padding:10px;border:1px solid rgba(79,70,229,.3);border-radius:10px;background:rgba(79,70,229,.04)}
+.dec-box .dec-h{font-size:12.5px}
+.dec{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.dec-from{font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:3px}
+.dec-tx{font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.dec-more{font-size:12px;line-height:1.55;color:var(--ink3);margin-top:5px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.dec-btns{display:grid;max-width:440px;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dec-btn{font:inherit;font-size:14px;font-weight:800;min-height:44px;padding:8px 10px;border-radius:10px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.dec-btn.yes{background:#15803D;border-color:#15803D;color:#fff}
+.dec-btn.no{border-color:var(--bad);color:var(--bad)}
+.dec-btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.dec-btn:disabled{opacity:.5;cursor:default}
+.dec-res{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12.5px;font-weight:800}
+.dec-res.yes{color:var(--ok)}.dec-res.no{color:var(--bad)}
+.dec-res span{font-weight:600;color:var(--ink3)}
+.dec-undo{font:inherit;font-size:12px;font-weight:700;min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.dec-past{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:8px}
 .mt-act{font:inherit;font-size:11px;font-weight:800;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
 .mt-act:hover{border-color:var(--link);color:var(--link)}
 .mt-empty-note{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:10px;word-break:keep-all;overflow-wrap:anywhere}
@@ -1095,6 +1118,7 @@ footer .acts{justify-content:center;margin-top:4px}
     <div class="sec-b">
       <div class="mt-people" id="mtPeople" aria-label="회의실 참여자"></div>
       <div id="mtNotice"></div>
+      <div class="dec-panel" id="decPanel" hidden></div>
       <div class="mt-composer" id="mtComposer">
         <div class="tc-top">
           <span class="tc-label">영역</span>
@@ -2162,6 +2186,8 @@ function normalizeTasks(v){
     const o={id:s(t.id),team:s(t.team),title:s(t.title),note:s(t.note),
       status:s(t.status).toLowerCase()==="done"?"done":"open",
       created_at:s(t.created_at),done_at:s(t.done_at)};
+    if(Array.isArray(t.decisions))o.decisions=t.decisions;
+    if(Array.isArray(t.pastDecisions))o.pastDecisions=t.pastDecisions;
     if(o.id||o.title)out.push(o);
   });
   return out;
@@ -3036,10 +3062,62 @@ function meetingFlow(x){
   const stale=!done&&!hasConclusion&&isFinite(created)&&(Date.now()-created>24*3600e3);
   let state="waiting",label="의견 수집 중",next=waiting[0]||"";
   if(done){state="done";label="완료";next=""}
-  else if(hasConclusion){state="ready";label="결론 있음 · 완료 확인";next="대표님"}
+  else if(hasConclusion){
+    const pend=pendingDecisions(x.t).length,all=(x.t.decisions||[]).length;
+    state="ready";next="대표님";
+    label=pend?"결정할 일 "+pend+"건":(all?"결정 끝 · 진행 중":"결론 있음 · 완료 확인");
+  }
   else if(!waiting.length){state="ready";label="전원 의견 완료 · 결론 필요";next="대표님"}
   else if(stale){state="stale";label="24시간 넘게 대기 중"}
   return {answered:answered,waiting:waiting,hasConclusion:hasConclusion,done:done,stale:stale,state:state,label:label,next:next};
+}
+/* ---- 결정할 일: 승인 / 승인 안 함 (Code.gs v6 가 decisions 를 내려줄 때만 보인다) ---- */
+let DEC_BUSY="";
+function pendingDecisions(t){
+  return (t&&t.status!=="done"&&Array.isArray(t.decisions))?t.decisions.filter(function(d){return !d.choice}):[];
+}
+function decHtml(t,d,from){
+  const attr=function(c){return ' data-dec="'+escAttr(d.key)+'" data-dec-id="'+escAttr(t.id)+'" data-dec-go="'+c+'"'+(DEC_BUSY?" disabled":"")};
+  const label=" aria-label=\""+escAttr(d.text.slice(0,80))+": ";
+  let act="";
+  if(d.choice){
+    const yes=d.choice==="approve";
+    act='<div class="dec-res '+(yes?"yes":"no")+'">'+(yes?"✓ 승인함":"✕ 승인 안 함")+(d.at?"<span>"+esc(fmtDT(d.at))+"</span>":"")+
+      (t.status==="done"?"":'<button type="button" class="dec-undo"'+attr("clear")+label+'다시 고르기">다시 고르기</button>')+"</div>";
+  }else if(t.status!=="done"){
+    act='<div class="dec-btns"><button type="button" class="dec-btn yes"'+attr("approve")+label+'승인">'+(DEC_BUSY===d.key?"저장 중…":"승인")+
+      '</button><button type="button" class="dec-btn no"'+attr("reject")+label+'승인 안 함">승인 안 함</button></div>';
+  }
+  return '<div class="dec">'+(from?'<div class="dec-from">'+esc(from)+"</div>":"")+'<div class="dec-tx">'+esc(d.text)+"</div>"+
+    (d.detail?'<div class="dec-more"><b>승인하면</b> '+esc(d.detail)+"</div>":"")+act+"</div>";
+}
+function decBoxHtml(t){
+  const ds=t.decisions||[],past=t.pastDecisions||[];
+  if(!ds.length&&!past.length)return "";
+  return '<div class="dec-box">'+(ds.length?'<div class="dec-h">대표님이 결정할 일</div><div class="dec-list">'+ds.map(function(d){return decHtml(t,d,"")}).join("")+"</div>":"")+
+    (past.length?'<div class="dec-past"><b>이전 결론에서 고른 것</b><br>'+past.map(function(d){return (d.choice==="approve"?"✓ 승인":"✕ 승인 안 함")+" · "+esc(d.text)}).join("<br>")+"</div>":"")+"</div>";
+}
+function renderDecPanel(items){
+  const box=$("decPanel");if(!box)return;
+  const rows=[];
+  items.forEach(function(x){pendingDecisions(x.t).forEach(function(d){rows.push(decHtml(x.t,d,x.title))})});
+  box.hidden=!rows.length;
+  box.innerHTML=rows.length?'<div class="dec-h">결정할 일 '+rows.length+'건<small>누르면 바로 저장되고, 나중에 다시 고를 수 있어요.</small></div><div class="dec-list">'+rows.join("")+"</div>":"";
+}
+async function sendDecision(id,key,choice){
+  if(DEC_BUSY)return;
+  DEC_BUSY=key;renderMeeting();
+  let msg="",opt;
+  try{
+    applyTasks(await callAction("setDecision",{id:id,decision:key,choice:choice}));
+    msg=choice==="approve"?"승인했어요.":choice==="reject"?"승인 안 함으로 저장했어요. 이유는 안건의 의견칸에 적어 주세요.":"다시 고를 수 있게 했어요.";
+    if(choice!=="clear")opt={label:"되돌리기",on:function(){sendDecision(id,key,"clear")}};
+  }catch(e){
+    const k=e&&e.kind;
+    msg=k==="post_required"||k==="network"?"저장됐는지 확인하지 못했어요. 새로고침해서 확인해 주세요.":((e&&e.message)||"저장하지 못했어요.");
+    if(k==="changed"||k==="closed"||k==="not_found"){MEET_LAST_POLL=0;setTimeout(refreshMeetingOnly,0)}
+  }finally{DEC_BUSY="";renderMeeting();renderScopeCounts()}
+  toast(msg,opt);
 }
 function meetFlowHtml(x){
   const f=x.flow||meetingFlow(x);
@@ -3088,7 +3166,7 @@ function meetItemHtml(x){
         (t.created_at?"<span>"+esc(fmtDT(t.created_at))+" 등록</span>":"")+
         (done&&t.done_at?"<span>"+esc(fmtDT(t.done_at))+" 완료</span>":"")+'<span class="mt-state '+(x.flow?x.flow.state:"")+'">'+esc(x.flow?x.flow.label:"")+"</span><span>의견 "+x.bubbles.length+"개</span></div></div>"+
       '<button class="tx" type="button" data-task-del="'+escAttr(t.id)+'" aria-label="'+escAttr("안건 삭제: "+x.title)+'" title="삭제">×</button>'+
-    '</div>'+meetFlowHtml(x)+'<div class="mt-bubbles">'+bubs+"</div>"+'<div class="mt-actions"><button class="mt-act" type="button" data-meet-copy="'+escAttr(t.id)+'">다음 AI에게 전달문 복사</button><button class="mt-act" type="button" data-meet-conclusion="'+escAttr(t.id)+'">결론 작성</button></div>'+opHtml(t.id)+"</article>";
+    '</div>'+meetFlowHtml(x)+decBoxHtml(t)+'<div class="mt-bubbles">'+bubs+"</div>"+'<div class="mt-actions"><button class="mt-act" type="button" data-meet-copy="'+escAttr(t.id)+'">다음 AI에게 전달문 복사</button><button class="mt-act" type="button" data-meet-conclusion="'+escAttr(t.id)+'">결론 작성</button></div>'+opHtml(t.id)+"</article>";
 }
 
 function renderMeetAreas(){
@@ -3148,7 +3226,7 @@ function renderMeeting(){
       :(!MODEL?"시트를 불러오는 중이에요. 불러오면 회의실이 열립니다."
       :"시트 <code>업무</code> 탭 연결이 필요해요 · <b>새 Code.gs</b> 배포 후 새로고침하면 바로 열립니다.");
     notice.innerHTML='<div class="tslim"><span class="tsdot" aria-hidden="true"></span><span class="ts-txt">'+msg+"</span></div>";
-    cnt.innerHTML="";
+    cnt.innerHTML="";renderDecPanel([]);
     box.innerHTML=emptyTasks("회의실을 열 준비가 됐어요","업무 탭을 연결하면 대표님 안건과 참여자 의견이 말풍선으로 보여요.");
     return;
   }
@@ -3156,6 +3234,7 @@ function renderMeeting(){
   renderMeetAreas();
   renderMeetFilter();
   const all=meetingItems();
+  renderDecPanel(all);
   const open=all.filter(function(x){return x.t.status!=="done"}).length;
   const waitingN=all.filter(function(x){return x.flow.state==="waiting"||x.flow.state==="stale"}).length;
   const readyN=all.filter(function(x){return x.flow.state==="ready"}).length;
@@ -3219,7 +3298,7 @@ function startConclusion(id){
   const who=row.querySelector(".mt-op-who"),kind=row.querySelector(".mt-op-kind"),tx=row.querySelector(".mt-op-tx");
   if(who)who.value="결론";
   if(kind)kind.value="결론";
-  if(tx&&!s(tx.value))tx.value="결론: \n담당: \n다음 행동: \n완료 기준: ";
+  if(tx&&!s(tx.value))tx.value="결론: \n담당: \n다음 행동: \n완료 기준: \n결정할 일: ";
   if(tx)tx.focus();
 }
 async function sendOpinion(id){
@@ -4027,6 +4106,8 @@ document.addEventListener("click",e=>{
   if(gt){e.preventDefault();goTaskFilter(gt.getAttribute("data-gotask"));return}
   const ma=e.target.closest("[data-marea]");
   if(ma){e.preventDefault();const sel=$("mtArea");if(sel){sel.value=ma.getAttribute("data-marea")||"공통";syncMeetPills()}return}
+  const dg=e.target.closest("[data-dec-go]");
+  if(dg){e.preventDefault();sendDecision(dg.getAttribute("data-dec-id"),dg.getAttribute("data-dec"),dg.getAttribute("data-dec-go"));return}
   const os=e.target.closest("[data-op-send]");
   if(os){e.preventDefault();sendOpinion(os.getAttribute("data-op-send"));return}
   const mf=e.target.closest("[data-mfilter]");
