@@ -696,6 +696,7 @@ footer .acts{justify-content:center;margin-top:4px}
 .dec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px}
 .dec-h small{font-size:11.5px;font-weight:600;color:var(--ink3)}
 .dec-list{display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.dec-panel>.dec-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dec-box{padding:10px;border:1px solid rgba(79,70,229,.3);border-radius:10px;background:rgba(79,70,229,.04)}
 .dec-box .dec-h{font-size:12.5px}
 .dec{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
@@ -981,6 +982,8 @@ footer .acts{justify-content:center;margin-top:4px}
   </nav>
 
   <div id="note"></div>
+  <!-- 결정할 일: 어느 탭에서든 맨 위에 보이게 -->
+  <div class="dec-panel" id="decPanel" hidden></div>
 
   <section class="zone zone-and" id="zone-and" aria-label="전사 상황실">
   <div class="zone-h zone-h-sum" id="zoneSumH" data-tabs="all andmarch">
@@ -1118,7 +1121,6 @@ footer .acts{justify-content:center;margin-top:4px}
     <div class="sec-b">
       <div class="mt-people" id="mtPeople" aria-label="회의실 참여자"></div>
       <div id="mtNotice"></div>
-      <div class="dec-panel" id="decPanel" hidden></div>
       <div class="mt-composer" id="mtComposer">
         <div class="tc-top">
           <span class="tc-label">영역</span>
