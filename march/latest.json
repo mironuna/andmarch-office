@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T09:35:27.754Z",
+ "generatedAt": "2026-12-24T23:44:00.059Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 3771,
-   "lecture": 24,
-   "support": 2100,
-   "retest": 3136,
-   "presurge": 243,
-   "pattern": 3343,
-   "patternbuy": 849,
-   "patterncore": 2530,
+   "saved": 3772,
+   "lecture": 23,
+   "support": 2305,
+   "retest": 3141,
+   "presurge": 214,
+   "pattern": 3354,
+   "patternbuy": 763,
+   "patterncore": 2613,
    "qualified_ind": 6,
-   "qualified": 7,
-   "priority": 7,
-   "recommended": 7,
+   "qualified": 6,
+   "priority": 6,
+   "recommended": 6,
    "stale": 0
   },
   {
@@ -73,10 +73,10 @@
  "jobs": [
   {
    "market": "NASDAQ",
-   "reportedTotal": 5579,
-   "processed": 2978,
-   "success": 2974,
-   "errors": 4,
+   "reportedTotal": 5578,
+   "processed": 2989,
+   "success": 2984,
+   "errors": 5,
    "errorSamples": [
     {
      "symbol": "CORZW",
@@ -84,6 +84,10 @@
     },
     {
      "symbol": "DJTWW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
+     "symbol": "KYIVW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
@@ -96,10 +100,10 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-23T23:33:17.664Z",
-   "updatedAt": "2026-12-23T23:35:56.685Z",
+   "startedAt": "2026-12-24T23:41:20.044Z",
+   "updatedAt": "2026-12-24T23:43:49.676Z",
    "trigger": "close",
-   "total": 2978,
+   "total": 2989,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -189,23 +193,6 @@
  ],
  "top": [
   {
-   "market": "NASDAQ",
-   "symbol": "OVID",
-   "name": "Ovid Therapeutics Inc. - Common Stock",
-   "score": 130,
-   "grade": "A",
-   "price": 2.56,
-   "qualified": true,
-   "entryLow": 2.55667,
-   "entryHigh": 2.63337,
-   "stop": 2.5183166643182435,
-   "target": 2.940000057220459,
-   "riskPct": 0.01655204011945899,
-   "rr": 9.116368204908458,
-   "barDate": "2026-12-23",
-   "horizonDays": 12
-  },
-  {
    "market": "KOSDAQ",
    "symbol": "451250.KQ",
    "name": "삐아",
@@ -241,20 +228,20 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "ENTG",
-   "name": "Entegris, Inc. - Common Stock",
-   "score": 93,
+   "symbol": "ASND",
+   "name": "Ascendis Pharma A/S - Ordinary Share",
+   "score": 86,
    "grade": "A",
-   "price": 146.22,
+   "price": 264.86,
    "qualified": true,
-   "entryLow": 143.995,
-   "entryHigh": 148.315,
-   "stop": 141.83499328740436,
-   "target": 170.99000549316406,
-   "riskPct": 0.03091626284645632,
-   "rr": 5.64879349119601,
-   "barDate": "2026-12-23",
-   "horizonDays": 16
+   "entryLow": 263.93,
+   "entryHigh": 270.443,
+   "stop": 259.9710427856445,
+   "target": 286.1499938964844,
+   "riskPct": 0.01880571971990408,
+   "rr": 4.354726662845186,
+   "barDate": "2026-12-24",
+   "horizonDays": 13
   },
   {
    "market": "KOSPI",
@@ -275,20 +262,20 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "POWW",
-   "name": "Outdoor Holding Company - Common Stock",
-   "score": 72,
+   "symbol": "NDSN",
+   "name": "Nordson Corporation - Common Stock",
+   "score": 80,
    "grade": "A",
-   "price": 2.82,
+   "price": 326.45,
    "qualified": true,
-   "entryLow": 2.77,
-   "entryHigh": 2.83707,
-   "stop": 2.728449981212616,
-   "target": 3,
-   "riskPct": 0.03355383190477035,
-   "rr": 1.966140481404734,
-   "barDate": "2026-12-23",
-   "horizonDays": 8
+   "entryLow": 325.595,
+   "entryHigh": 328.699,
+   "stop": 320.71107520039874,
+   "target": 340.67999267578125,
+   "riskPct": 0.017894414787660518,
+   "rr": 2.479549863032885,
+   "barDate": "2026-12-24",
+   "horizonDays": 14
   },
   {
    "market": "KOSDAQ",
@@ -306,23 +293,6 @@
    "rr": 2.2520602443876125,
    "barDate": "2026-12-24",
    "horizonDays": 12
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "FSV",
-   "name": "FirstService Corporation - Common Shares",
-   "score": 63,
-   "grade": "A",
-   "price": 153.39,
-   "qualified": true,
-   "entryLow": 151.421,
-   "entryHigh": 155.23,
-   "stop": 149.1496901702881,
-   "target": 164.35000610351562,
-   "riskPct": 0.028429889559402177,
-   "rr": 2.5847187426393696,
-   "barDate": "2026-12-23",
-   "horizonDays": 13
   },
   {
    "market": "KOSDAQ",
@@ -343,36 +313,53 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "PHO",
-   "name": "Invesco Water Resources ETF",
-   "score": 58,
+   "symbol": "SBLK",
+   "name": "Star Bulk Carriers Corp. - Common Shares",
+   "score": 59,
    "grade": "A",
-   "price": 75.23,
+   "price": 28.76,
    "qualified": true,
-   "entryLow": 73.811,
-   "entryHigh": 75.3823,
-   "stop": 72.7038354358673,
-   "target": 79.4000015258789,
-   "riskPct": 0.034746006258427053,
-   "rr": 1.65072089395592,
-   "barDate": "2026-12-23",
-   "horizonDays": 29
+   "entryLow": 28.626,
+   "entryHigh": 28.806,
+   "stop": 28.19660995992025,
+   "target": 29.719999313354492,
+   "riskPct": 0.019980780305235646,
+   "rr": 1.7039681680020466,
+   "barDate": "2026-12-24",
+   "horizonDays": 4
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "TNGX",
+   "name": "Tango Therapeutics, Inc. - Common Stock",
+   "score": 56,
+   "grade": "A",
+   "price": 26.33,
+   "qualified": true,
+   "entryLow": 25.1015,
+   "entryHigh": 25.8545,
+   "stop": 24.7249775651296,
+   "target": 30.149999618530273,
+   "riskPct": 0.06491501779318365,
+   "rr": 2.3800289599780378,
+   "barDate": "2026-12-24",
+   "horizonDays": 9
   },
   {
    "market": "NASDAQ",
    "symbol": "PRVA",
    "name": "Privia Health Group, Inc. - Common Stock",
-   "score": 57,
+   "score": 55,
    "grade": "A",
-   "price": 26.47,
+   "price": 26.49,
    "qualified": true,
    "entryLow": 26.38,
    "entryHigh": 26.6486,
    "stop": 25.9842991733551,
    "target": 27.645000457763672,
-   "riskPct": 0.018692062339608517,
-   "rr": 2.4191904585628747,
-   "barDate": "2026-12-23",
+   "riskPct": 0.019461775527954916,
+   "rr": 2.283961481862164,
+   "barDate": "2026-12-24",
    "horizonDays": 9
   },
   {
@@ -411,20 +398,20 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "CBIO",
-   "name": "Crescent Biopharma, Inc. - Common Stock",
-   "score": 47,
+   "symbol": "FSV",
+   "name": "FirstService Corporation - Common Shares",
+   "score": 46,
    "grade": "A",
-   "price": 21.69,
+   "price": 153.92,
    "qualified": true,
-   "entryLow": 21.69,
-   "entryHigh": 22.3407,
-   "stop": 20.48799924850464,
-   "target": 27.030000686645508,
-   "riskPct": 0.058668553770115484,
-   "rr": 4.442591049419083,
-   "barDate": "2026-12-23",
-   "horizonDays": 14
+   "entryLow": 151.421,
+   "entryHigh": 155.23,
+   "stop": 149.1496901702881,
+   "target": 164.35000610351562,
+   "riskPct": 0.031983358418048446,
+   "rr": 2.186443294124034,
+   "barDate": "2026-12-24",
+   "horizonDays": 12
   },
   {
    "market": "UPBIT",
@@ -447,14 +434,6 @@
  "watchCount": 4,
  "paper": null,
  "runs": [
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 120,
-   "success": 120,
-   "errors": 0,
-   "seconds": 61
-  },
   {
    "market": "NASDAQ",
    "status": "partial",
@@ -486,7 +465,15 @@
    "success": 93,
    "errors": 0,
    "seconds": 44
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2989,
+   "success": 2984,
+   "errors": 5,
+   "seconds": 152
   }
  ],
- "topCount": 15
+ "topCount": 14
 }
