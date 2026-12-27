@@ -3915,11 +3915,14 @@ function weeklyData(m){
     .sort(function(a,b){return b.rev-a.rev}).slice(0,5)
     .map(function(o){return {code:o.code,name:o.name,qty:o.qty,rev:Math.round(o.rev),n:o.n}});
 
-  /* 재고 경고 — 현재고 0~1 인데 최근 8주 판매 이력 있음 */
+  /* 재고 경고 — 현재고 0~1 이고 최근 8주 판매 이력이 있으며, 최근 4주(+이번 주) 안에도 팔린 상품.
+     4주 넘게 안 팔린 상품은 재고 0을 그대로 두기로 해서 뺀다. 다시 팔리면 자동으로 다시 나온다. */
   const st=(m&&m.stock)||{};
   const sold8={}, from8=CORE.addDays(weeks[1],-49), to8=CORE.addDays(weeks[1],6);
   valid.filter(function(x){return x.date>=from8&&x.date<=to8}).forEach(function(x){if(x.code)sold8[x.code]=(sold8[x.code]||0)+x.qty});
-  const warn=Object.keys(st).filter(function(c){return Number(st[c].cur)<=1&&(sold8[c]||0)>0})
+  const sold4={};
+  valid.filter(function(x){return x.date>=f4from}).forEach(function(x){if(x.code)sold4[x.code]=(sold4[x.code]||0)+x.qty});
+  const warn=Object.keys(st).filter(function(c){return Number(st[c].cur)<=1&&(sold8[c]||0)>0&&(sold4[c]||0)>0})
     .map(function(c){return {code:c,name:st[c].name||"",cur:Number(st[c].cur||0),sold:sold8[c]||0}})
     .sort(function(a,b){return a.cur-b.cur||b.sold-a.sold});
 
@@ -3929,7 +3932,7 @@ function weeklyData(m){
     const head=warn.slice(0,3).map(function(w){return (w.name||w.code)+"("+w.cur+")"}).join(" · ");
     todo.push("<b>재고 경고 "+warn.length+"종</b> — "+esc(head)+(warn.length>3?" 외":"")+". 매입·실사로 먼저 막아 주세요.");
   }else{
-    todo.push("<b>재고 경고 없음</b> — 현재고 0~1 품목 중 최근 8주 판매가 있는 상품이 없어요.");
+    todo.push("<b>재고 경고 없음</b> — 현재고 0~1 품목 중 최근 4주 안에 팔린 상품이 없어요.");
   }
   const openTasks=((m&&Array.isArray(m.tasks))?m.tasks:[]).filter(function(t){return !meetingOf(t)&&t.status!=="done"});
   const thisWeekTasks=openTasks.filter(function(t){return String(t.created_at||"")>=weeks[0]});
@@ -4023,7 +4026,7 @@ function weeklyHtml(d,snapAt){
   h+="</section>";
 
   /* ⑤ 재고 경고 */
-  h+='<section class="wk-block"><h4>재고 경고 <small>현재고 0~1 · 최근 8주 판매 이력 '+(d.warnN)+'종</small></h4>';
+  h+='<section class="wk-block"><h4>재고 경고 <small>현재고 0~1 · 최근 4주 안에 팔린 상품 '+(d.warnN)+'종</small></h4>';
   if(d.warn.length){
     h+='<div class="wk-tblwrap"><table class="wk-tbl"><thead><tr><th>코드</th><th>상품</th><th class="num">현재고</th><th class="num">8주 판매</th></tr></thead><tbody>'+
       d.warn.map(function(w){
