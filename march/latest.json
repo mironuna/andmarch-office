@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T09:43:48.283Z",
+ "generatedAt": "2026-12-27T23:43:24.629Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
@@ -9,11 +9,11 @@
    "market": "NASDAQ",
    "saved": 3772,
    "lecture": 23,
-   "support": 2305,
-   "retest": 3141,
+   "support": 2303,
+   "retest": 3142,
    "presurge": 214,
    "pattern": 3354,
-   "patternbuy": 763,
+   "patternbuy": 728,
    "patterncore": 2613,
    "qualified_ind": 6,
    "qualified": 6,
@@ -57,7 +57,7 @@
    "market": "UPBIT",
    "saved": 214,
    "lecture": 2,
-   "support": 48,
+   "support": 49,
    "retest": 143,
    "presurge": 8,
    "pattern": 184,
@@ -74,9 +74,9 @@
   {
    "market": "NASDAQ",
    "reportedTotal": 5578,
-   "processed": 2989,
-   "success": 2984,
-   "errors": 5,
+   "processed": 2984,
+   "success": 2980,
+   "errors": 4,
    "errorSamples": [
     {
      "symbol": "CORZW",
@@ -84,10 +84,6 @@
     },
     {
      "symbol": "DJTWW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "KYIVW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
@@ -100,10 +96,10 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-24T23:41:20.044Z",
-   "updatedAt": "2026-12-24T23:43:49.676Z",
+   "startedAt": "2026-12-27T23:41:10.334Z",
+   "updatedAt": "2026-12-27T23:42:58.516Z",
    "trigger": "close",
-   "total": 2989,
+   "total": 2984,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -435,14 +431,6 @@
  "paper": null,
  "runs": [
   {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 93,
-   "success": 93,
-   "errors": 0,
-   "seconds": 44
-  },
-  {
    "market": "NASDAQ",
    "status": "partial",
    "total": 2989,
@@ -473,6 +461,14 @@
    "success": 114,
    "errors": 0,
    "seconds": 50
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2984,
+   "success": 2980,
+   "errors": 4,
+   "seconds": 110
   }
  ],
  "topCount": 14
