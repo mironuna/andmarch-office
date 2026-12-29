@@ -935,6 +935,16 @@ footer .acts{justify-content:center;margin-top:4px}
 .wk-empty{padding:26px 18px;text-align:center;font-size:12.5px;color:#64748B;line-height:1.7}
 .wk-foot{padding:12px 22px 15px;background:#F7F9FC;border-top:1px solid #E6ECF3;font-size:10.5px;color:#64748B;line-height:1.7}
 .wk-foot b{color:#334155;font-weight:800}
+/* ── 📄 주간보고 > 제안서 탭 ── */
+.wk-p{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:#16233A;word-break:keep-all;overflow-wrap:anywhere}
+.wk-p:last-child{margin-bottom:0}
+.wk-note{margin:10px 0 0;padding:9px 12px;border-left:3px solid #B45309;border-radius:6px;background:#FFF7ED;font-size:12px;line-height:1.65;color:#7C2D12;word-break:keep-all;overflow-wrap:anywhere}
+.wk-call{margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#F1F5F9;border:1px solid #DCE4EE;font-size:13px;font-weight:800;line-height:1.6;color:#14243D;word-break:keep-all;overflow-wrap:anywhere}
+.wk-call small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:#64748B}
+.wk-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:#DCE9F8;font-size:10px;font-weight:800;letter-spacing:.02em}
+.wk-tag.go{background:rgba(52,211,153,.25);color:#A7F3D0}
+.wk-tag.no{background:rgba(248,113,113,.25);color:#FECACA}
+.wk-prop+.wk-prop{margin-top:16px}
 @media (max-width:640px){
   .wk-seg button{font-size:14px;min-height:40px;padding:9px 14px}
   .wk-top{padding:16px 15px 14px}
@@ -3857,6 +3867,9 @@ async function load(opts){
 
 /* ---------- 9-f. 📊 주간보고 — 시트 판매내역을 런타임에 집계 (월~일) ---------- */
 let WK_VIEW="last";            /* last = 지난주 완결 주(기본) · this = 이번 주(진행 중) */
+let WK_TAB="report";           /* report = 주간 실적 · proposal = 제안서 */
+let WK_PROP=null, WK_PROP_TRIED=false;
+const WK_PROP_URL="weekly/proposals.json";
 let WK_SNAP=null, WK_SNAP_TRIED=false;
 const WK_CH=["쿠팡","에이블리","스마트스토어","당근","기타"];
 const WK_CH_COLOR={"쿠팡":"#1E3A5F","에이블리":"#3B6FA8","스마트스토어":"#5B8FC9","당근":"#7EA6D4","기타":"#B6C4D6"};
@@ -3971,6 +3984,41 @@ function loadWeeklySnapshot(){
     .catch(function(){});
 }
 
+function loadProposals(){
+  if(WK_PROP_TRIED)return;
+  WK_PROP_TRIED=true;
+  fetch(WK_PROP_URL+"?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){WK_PROP=(j&&Array.isArray(j.items))?j:(WK_PROP||{items:[]});if(WK_TAB==="proposal")renderWeekly();})
+    .catch(function(){WK_PROP=WK_PROP||{items:[]};if(WK_TAB==="proposal")renderWeekly();});
+}
+
+function propBlocksHtml(secs){
+  return (secs||[]).map(function(s){
+    let h='<section class="wk-block"><h4>'+esc(s.h||"")+(s.small?' <small>'+esc(s.small)+"</small>":"")+"</h4>";
+    if(s.call)h+='<div class="wk-call">'+esc(s.call)+(s.callsub?"<small>"+esc(s.callsub)+"</small>":"")+"</div>";
+    if(s.p)h+='<p class="wk-p">'+esc(s.p)+"</p>";
+    if(s.list)h+='<ul class="wk-todo">'+s.list.map(function(t,i){return '<li><span class="n">'+(i+1)+"</span><span>"+esc(t)+"</span></li>"}).join("")+"</ul>";
+    if(s.table){
+      h+='<div class="wk-tblwrap"><table class="wk-tbl"><thead><tr>'+s.table.head.map(function(c,i){return '<th'+(i?' class="num"':'')+">"+esc(c)+"</th>"}).join("")+"</tr></thead><tbody>"+
+        s.table.rows.map(function(r){return "<tr>"+r.map(function(c,i){return '<td'+(i?' class="num"':'')+">"+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>";
+    }
+    if(s.note)h+='<div class="wk-note">'+esc(s.note)+"</div>";
+    return h+"</section>";
+  }).join("");
+}
+
+function proposalHtml(it){
+  let h='<article class="wk-sheet wk-prop">';
+  h+='<div class="wk-top"><div class="wk-eyebrow"><span class="wk-flag">ANDMARCH</span>'+
+     '<span class="wk-flag">'+(esc(it.kind||"제안서"))+'</span>'+(it.status?'<span class="wk-tag">'+esc(it.status)+"</span>":"")+
+     '<span>'+esc(it.date||"")+"</span></div>"+
+     '<h3>'+esc(it.title||"")+"</h3>"+(it.subtitle?'<p>'+esc(it.subtitle)+"</p>":"")+"</div>";
+  h+='<div class="wk-body">'+propBlocksHtml(it.sections)+"</div>";
+  h+='<div class="wk-prop-foot">'+(it.foot?esc(it.foot):"")+"</div></article>";
+  return h;
+}
+
 function wkKpi(label,value,unit,delta,note){
   return '<div class="wk-kpi"><span>'+esc(label)+'</span><b>'+value+(unit?'<i>'+esc(unit)+"</i>":"")+"</b>"+
     (delta!=null?wkDelta(delta):"")+(note?'<em>'+esc(note)+"</em>":"")+"</div>";
@@ -4055,9 +4103,25 @@ function renderWeekly(){
   const box=$("wkBody"),acts=$("wkActs"),zn=$("zoneWeekN");
   if(!box)return;
   if(acts){
-    acts.innerHTML='<div class="wk-seg" role="group" aria-label="주 선택">'+
-      '<button type="button" data-wkview="last" aria-pressed="'+(WK_VIEW==="last"?"true":"false")+'">지난주</button>'+
-      '<button type="button" data-wkview="this" aria-pressed="'+(WK_VIEW==="this"?"true":"false")+'">이번 주</button></div>';
+    acts.innerHTML='<div class="wk-seg" role="group" aria-label="주간보고 보기">'+
+      '<button type="button" data-wktab="report" aria-pressed="'+(WK_TAB==="report"?"true":"false")+'">주간 실적</button>'+
+      '<button type="button" data-wktab="proposal" aria-pressed="'+(WK_TAB==="proposal"?"true":"false")+'">제안서</button></div>'+
+      (WK_TAB==="report"?'<div class="wk-seg" role="group" aria-label="주 선택">'+
+        '<button type="button" data-wkview="last" aria-pressed="'+(WK_VIEW==="last"?"true":"false")+'">지난주</button>'+
+        '<button type="button" data-wkview="this" aria-pressed="'+(WK_VIEW==="this"?"true":"false")+'">이번 주</button></div>':"");
+  }
+  if(WK_TAB==="proposal"){
+    if(!WK_PROP){
+      loadProposals();
+      box.innerHTML='<div class="wk-empty">제안서를 불러오는 중…</div>';
+      if(zn)zn.textContent="제안서";
+      return;
+    }
+    const items=WK_PROP.items||[];
+    if(!items.length){box.innerHTML='<div class="wk-empty">아직 올라온 제안서가 없어요.</div>';if(zn)zn.textContent="제안서 0건";return}
+    if(zn)zn.textContent="제안서 "+items.length+"건";
+    box.innerHTML=items.map(proposalHtml).join("");
+    return;
   }
   const d=MODEL?weeklyData(MODEL):(WK_SNAP?WK_SNAP.data:null);
   if(!d){
@@ -4107,6 +4171,8 @@ document.addEventListener("click",e=>{
   if(at){e.preventDefault();useAutomationTask(at.getAttribute("data-auto-task"));return}
   const sc=e.target.closest("#scopeBar [data-scope]");
   if(sc){e.preventDefault();setScope(sc.getAttribute("data-scope"));return}
+  const wt=e.target.closest("[data-wktab]");
+  if(wt){e.preventDefault();WK_TAB=wt.getAttribute("data-wktab")==="proposal"?"proposal":"report";renderWeekly();return}
   const wv=e.target.closest("[data-wkview]");
   if(wv){e.preventDefault();WK_VIEW=wv.getAttribute("data-wkview")==="this"?"this":"last";renderWeekly();return}
   const gz=e.target.closest("[data-goscope]");
