@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T09:43:17.699Z",
+ "generatedAt": "2026-12-29T23:41:47.186Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 3768,
-   "lecture": 24,
-   "support": 2361,
-   "retest": 3145,
-   "presurge": 190,
-   "pattern": 3360,
-   "patternbuy": 769,
-   "patterncore": 2610,
-   "qualified_ind": 8,
-   "qualified": 8,
-   "priority": 8,
-   "recommended": 8,
+   "saved": 3767,
+   "lecture": 21,
+   "support": 2356,
+   "retest": 3151,
+   "presurge": 194,
+   "pattern": 3362,
+   "patternbuy": 793,
+   "patterncore": 2604,
+   "qualified_ind": 4,
+   "qualified": 4,
+   "priority": 4,
+   "recommended": 4,
    "stale": 0
   },
   {
@@ -73,10 +73,10 @@
  "jobs": [
   {
    "market": "NASDAQ",
-   "reportedTotal": 5577,
-   "processed": 2984,
-   "success": 2980,
-   "errors": 4,
+   "reportedTotal": 5573,
+   "processed": 2982,
+   "success": 2977,
+   "errors": 5,
    "errorSamples": [
     {
      "symbol": "CORZW",
@@ -91,15 +91,19 @@
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
+     "symbol": "SVREW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
      "symbol": "WLDSW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-28T23:40:41.214Z",
-   "updatedAt": "2026-12-28T23:43:08.953Z",
+   "startedAt": "2026-12-29T23:39:08.052Z",
+   "updatedAt": "2026-12-29T23:41:37.154Z",
    "trigger": "close",
-   "total": 2984,
+   "total": 2982,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -207,36 +211,19 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "SGMT",
-   "name": "Sagimet Biosciences Inc. - Series A Common Stock",
-   "score": 101,
+   "symbol": "NDSN",
+   "name": "Nordson Corporation - Common Stock",
+   "score": 79,
    "grade": "A",
-   "price": 9.66,
+   "price": 325.11,
    "qualified": true,
-   "entryLow": 9.57221,
-   "entryHigh": 9.85937,
-   "stop": 9.428625243246556,
-   "target": 11,
-   "riskPct": 0.024539590682244983,
-   "rr": 5.791474640964011,
-   "barDate": "2026-12-28",
-   "horizonDays": 14
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "MITK",
-   "name": "Mitek Systems, Inc. - Common Stock",
-   "score": 81,
-   "grade": "A",
-   "price": 17.35,
-   "qualified": true,
-   "entryLow": 16.8,
-   "entryHigh": 17.304,
-   "stop": 16.547999248504638,
-   "target": 19.850000381469727,
-   "riskPct": 0.04846514197404028,
-   "rr": 3.1172025789505042,
-   "barDate": "2026-12-28",
+   "entryLow": 322.21,
+   "entryHigh": 326.698,
+   "stop": 317.376841583252,
+   "target": 340.67999267578125,
+   "riskPct": 0.024365809835819485,
+   "rr": 2.013412370273359,
+   "barDate": "2026-12-29",
    "horizonDays": 15
   },
   {
@@ -257,40 +244,6 @@
    "horizonDays": 97
   },
   {
-   "market": "NASDAQ",
-   "symbol": "NDSN",
-   "name": "Nordson Corporation - Common Stock",
-   "score": 75,
-   "grade": "A",
-   "price": 323.58,
-   "qualified": true,
-   "entryLow": 322.21,
-   "entryHigh": 326.698,
-   "stop": 317.376841583252,
-   "target": 340.67999267578125,
-   "riskPct": 0.019545046065960303,
-   "rr": 2.7566671638018025,
-   "barDate": "2026-12-28",
-   "horizonDays": 18
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "TNGX",
-   "name": "Tango Therapeutics, Inc. - Common Stock",
-   "score": 73,
-   "grade": "A",
-   "price": 25.89,
-   "qualified": true,
-   "entryLow": 25.0619,
-   "entryHigh": 25.8138,
-   "stop": 24.685987981796263,
-   "target": 30.149999618530273,
-   "riskPct": 0.048773069513767364,
-   "rr": 3.5381726461223595,
-   "barDate": "2026-12-28",
-   "horizonDays": 10
-  },
-  {
    "market": "KOSDAQ",
    "symbol": "067280.KQ",
    "name": "멀티캠퍼스",
@@ -309,20 +262,37 @@
   },
   {
    "market": "NASDAQ",
-   "symbol": "SBLK",
-   "name": "Star Bulk Carriers Corp. - Common Shares",
+   "symbol": "TIPT",
+   "name": "Tiptree Inc. - Common Stock",
    "score": 71,
    "grade": "A",
-   "price": 28.78,
+   "price": 17.67,
    "qualified": true,
-   "entryLow": 28.6453,
-   "entryHigh": 28.8174,
-   "stop": 28.215653306404747,
-   "target": 29.719999313354492,
-   "riskPct": 0.020001216137450095,
-   "rr": 1.6656383277759936,
-   "barDate": "2026-12-28",
-   "horizonDays": 4
+   "entryLow": 17.5556,
+   "entryHigh": 17.6993,
+   "stop": 17.292249646584192,
+   "target": 18.309999465942383,
+   "riskPct": 0.02184507148752446,
+   "rr": 1.6942386806553347,
+   "barDate": "2026-12-29",
+   "horizonDays": 11
+  },
+  {
+   "market": "NASDAQ",
+   "symbol": "POWW",
+   "name": "Outdoor Holding Company - Common Stock",
+   "score": 69,
+   "grade": "A",
+   "price": 2.8,
+   "qualified": true,
+   "entryLow": 2.77,
+   "entryHigh": 2.83707,
+   "stop": 2.728449981212616,
+   "target": 3,
+   "riskPct": 0.026223669701237906,
+   "rr": 2.7952498736014473,
+   "barDate": "2026-12-29",
+   "horizonDays": 9
   },
   {
    "market": "KOSPI",
@@ -342,6 +312,23 @@
    "horizonDays": 11
   },
   {
+   "market": "NASDAQ",
+   "symbol": "FSV",
+   "name": "FirstService Corporation - Common Shares",
+   "score": 65,
+   "grade": "A",
+   "price": 154.31,
+   "qualified": true,
+   "entryLow": 151.421,
+   "entryHigh": 155.23,
+   "stop": 149.1496901702881,
+   "target": 164.35000610351562,
+   "riskPct": 0.034598177055641166,
+   "rr": 1.9456221867082288,
+   "barDate": "2026-12-29",
+   "horizonDays": 12
+  },
+  {
    "market": "KOSDAQ",
    "symbol": "011560.KQ",
    "name": "세보엠이씨",
@@ -357,57 +344,6 @@
    "rr": 1.7353301094235087,
    "barDate": "2026-12-29",
    "horizonDays": 7
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "FSV",
-   "name": "FirstService Corporation - Common Shares",
-   "score": 58,
-   "grade": "A",
-   "price": 154.5,
-   "qualified": true,
-   "entryLow": 151.421,
-   "entryHigh": 155.23,
-   "stop": 149.1496901702881,
-   "target": 164.35000610351562,
-   "riskPct": 0.03587208142104292,
-   "rr": 1.8410160190752942,
-   "barDate": "2026-12-28",
-   "horizonDays": 11
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "ELVN",
-   "name": "Enliven Therapeutics, Inc.  - Common Stock",
-   "score": 55,
-   "grade": "A",
-   "price": 49.18,
-   "qualified": true,
-   "entryLow": 46.8799,
-   "entryHigh": 48.2863,
-   "stop": 46.17671801185608,
-   "target": 55,
-   "riskPct": 0.0650388858850599,
-   "rr": 1.9378796684447004,
-   "barDate": "2026-12-28",
-   "horizonDays": 13
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "EOLS",
-   "name": "Evolus, Inc. - Common Stock",
-   "score": 55,
-   "grade": "A",
-   "price": 7.37,
-   "qualified": true,
-   "entryLow": 7.25417,
-   "entryHigh": 7.39921,
-   "stop": 7.145354182322819,
-   "target": 7.78000020980835,
-   "riskPct": 0.03143940769122722,
-   "rr": 1.825097557365987,
-   "barDate": "2026-12-28",
-   "horizonDays": 9
   },
   {
    "market": "KOSPI",
@@ -458,10 +394,10 @@
    {
     "cur": "KRW",
     "seed": 10000000,
-    "total": 10000000,
-    "unrealized": 0,
+    "total": 10007350,
+    "unrealized": 7350,
     "realized": 0,
-    "retPct": 0,
+    "retPct": 0.0735,
     "holding": 5,
     "closed": 0,
     "win": 0,
@@ -470,19 +406,19 @@
    {
     "cur": "USD",
     "seed": 10000,
-    "total": 10000,
-    "unrealized": 0,
-    "realized": 0,
-    "retPct": 0,
+    "total": 10063.878587642748,
+    "unrealized": 31.21699550120919,
+    "realized": 32.66159214154049,
+    "retPct": 0.6387858764274967,
     "holding": 5,
-    "closed": 0,
-    "win": 0,
+    "closed": 1,
+    "win": 1,
     "lose": 0
    }
   ],
   "stats": {
    "open": 10,
-   "closed": 0
+   "closed": 1
   },
   "open": [
    {
@@ -500,11 +436,11 @@
     "invested": 978450,
     "stop": 28762,
     "target": 33900,
-    "lastPrice": 29650,
+    "lastPrice": 29800,
     "lastBarDate": "2026-12-29",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "unrealized": 4950,
+    "retPct": 0.5059021922428331,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_SGMT_2026-12-28",
@@ -521,11 +457,11 @@
     "invested": 1000.000302,
     "stop": 9.428625243246556,
     "target": 11,
-    "lastPrice": 9.66,
-    "lastBarDate": "2026-12-28",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "lastPrice": 9.8100004196167,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 15.527998438594803,
+    "retPct": 1.5527993749140692,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_MITK_2026-12-28",
@@ -542,11 +478,11 @@
     "invested": 1000.000215,
     "stop": 16.547999248504638,
     "target": 19.850000381469727,
-    "lastPrice": 17.35,
-    "lastBarDate": "2026-12-28",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "lastPrice": 18.149999618530273,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 46.109498013267434,
+    "retPct": 4.610948809972749,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_214980.KS_2026-12-29",
@@ -567,7 +503,7 @@
     "lastBarDate": "2026-12-29",
     "unrealized": 0,
     "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_NDSN_2026-12-28",
@@ -584,11 +520,11 @@
     "invested": 999.9916319999999,
     "stop": 317.376841583252,
     "target": 340.67999267578125,
-    "lastPrice": 323.58,
-    "lastBarDate": "2026-12-28",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "lastPrice": 325.1099853515625,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 4.728266730468799,
+    "retPct": 0.47283062969358924,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_TNGX_2026-12-28",
@@ -605,11 +541,11 @@
     "invested": 1000.00125,
     "stop": 24.685987981796263,
     "target": 30.149999618530273,
-    "lastPrice": 25.89,
-    "lastBarDate": "2026-12-28",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "lastPrice": 24.979999542236328,
+    "lastBarDate": "2026-12-29",
+    "unrealized": -35.148767681121846,
+    "retPct": -3.5148723745217167,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
    },
    {
     "id": "p_067280.KQ_2026-12-29",
@@ -626,12 +562,77 @@
     "invested": 994950,
     "stop": 29303.75,
     "target": 32400,
-    "lastPrice": 30150,
+    "lastPrice": 30050,
+    "lastBarDate": "2026-12-29",
+    "unrealized": -3300,
+    "retPct": -0.33167495854063017,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
+   },
+   {
+    "id": "p_244920.KS_2026-12-29",
+    "market": "KOSPI",
+    "cur": "KRW",
+    "symbol": "244920.KS",
+    "name": "에이플러스에셋",
+    "grade": "A",
+    "score": 67,
+    "entryPrice": 14190,
+    "entryBarDate": "2026-12-29",
+    "entryAt": "2026-12-29T13:02:03.603Z",
+    "qty": 70,
+    "invested": 993300,
+    "stop": 13593,
+    "target": 15900,
+    "lastPrice": 14210,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 1400,
+    "retPct": 0.14094432699083861,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
+   },
+   {
+    "id": "p_011560.KQ_2026-12-29",
+    "market": "KOSDAQ",
+    "cur": "KRW",
+    "symbol": "011560.KQ",
+    "name": "세보엠이씨",
+    "grade": "A",
+    "score": 63,
+    "entryPrice": 22900,
+    "entryBarDate": "2026-12-29",
+    "entryAt": "2026-12-29T13:02:03.603Z",
+    "qty": 43,
+    "invested": 984700,
+    "stop": 21833.920416666668,
+    "target": 24750,
+    "lastPrice": 23000,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 4300,
+    "retPct": 0.43668122270742354,
+    "updatedAt": "2026-12-29T23:41:52.516Z"
+   },
+   {
+    "id": "p_TIPT_2026-12-29",
+    "market": "NASDAQ",
+    "cur": "USD",
+    "symbol": "TIPT",
+    "name": "Tiptree Inc. - Common Stock",
+    "grade": "A",
+    "score": 71,
+    "entryPrice": 17.67,
+    "entryBarDate": "2026-12-29",
+    "entryAt": "2026-12-29T23:41:52.516Z",
+    "qty": 56.5931,
+    "invested": 1000.0000770000001,
+    "stop": 17.292249646584192,
+    "target": 18.309999465942383,
+    "lastPrice": 17.67,
     "lastBarDate": "2026-12-29",
     "unrealized": 0,
     "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
-   },
+    "updatedAt": "2026-12-29T23:41:52.516Z"
+   }
+  ],
+  "closed": [
    {
     "id": "p_SBLK_2026-12-28",
     "market": "NASDAQ",
@@ -650,68 +651,22 @@
     "lastPrice": 28.78,
     "lastBarDate": "2026-12-28",
     "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
-   },
-   {
-    "id": "p_244920.KS_2026-12-29",
-    "market": "KOSPI",
-    "cur": "KRW",
-    "symbol": "244920.KS",
-    "name": "에이플러스에셋",
-    "grade": "A",
-    "score": 67,
-    "entryPrice": 14190,
-    "entryBarDate": "2026-12-29",
-    "entryAt": "2026-12-29T13:02:03.603Z",
-    "qty": 70,
-    "invested": 993300,
-    "stop": 13593,
-    "target": 15900,
-    "lastPrice": 14190,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
-   },
-   {
-    "id": "p_011560.KQ_2026-12-29",
-    "market": "KOSDAQ",
-    "cur": "KRW",
-    "symbol": "011560.KQ",
-    "name": "세보엠이씨",
-    "grade": "A",
-    "score": 63,
-    "entryPrice": 22900,
-    "entryBarDate": "2026-12-29",
-    "entryAt": "2026-12-29T13:02:03.603Z",
-    "qty": 43,
-    "invested": 984700,
-    "stop": 21833.920416666668,
-    "target": 24750,
-    "lastPrice": 22900,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T13:02:03.603Z"
+    "retPct": 3.2661546676667514,
+    "updatedAt": "2026-12-29T13:02:03.603Z",
+    "exitPrice": 29.719999313354492,
+    "exitAt": "2026-12-29T23:41:52.516Z",
+    "exitBarDate": "2026-12-29",
+    "reason": "목표 도달",
+    "pnl": 32.66159214154049
    }
   ],
-  "closed": [],
   "grids": [],
   "meta": {
-   "lastCheck": 1798549323603,
+   "lastCheck": 1798587712516,
    "fails": 0
   }
  },
  "runs": [
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 106,
-   "success": 106,
-   "errors": 0,
-   "seconds": 55
-  },
   {
    "market": "NASDAQ",
    "status": "partial",
@@ -743,7 +698,15 @@
    "success": 86,
    "errors": 0,
    "seconds": 39
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2982,
+   "success": 2977,
+   "errors": 5,
+   "seconds": 151
   }
  ],
- "topCount": 15
+ "topCount": 11
 }

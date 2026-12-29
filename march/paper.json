@@ -25,11 +25,11 @@
    "invested": 978450,
    "stop": 28762,
    "target": 33900,
-   "lastPrice": 29650,
+   "lastPrice": 29800,
    "lastBarDate": "2026-12-29",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "unrealized": 4950,
+   "retPct": 0.5059021922428331,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_SGMT_2026-12-28",
@@ -46,11 +46,11 @@
    "invested": 1000.000302,
    "stop": 9.428625243246556,
    "target": 11,
-   "lastPrice": 9.66,
-   "lastBarDate": "2026-12-28",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "lastPrice": 9.8100004196167,
+   "lastBarDate": "2026-12-29",
+   "unrealized": 15.527998438594803,
+   "retPct": 1.5527993749140692,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_MITK_2026-12-28",
@@ -67,11 +67,11 @@
    "invested": 1000.000215,
    "stop": 16.547999248504638,
    "target": 19.850000381469727,
-   "lastPrice": 17.35,
-   "lastBarDate": "2026-12-28",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "lastPrice": 18.149999618530273,
+   "lastBarDate": "2026-12-29",
+   "unrealized": 46.109498013267434,
+   "retPct": 4.610948809972749,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_214980.KS_2026-12-29",
@@ -92,7 +92,7 @@
    "lastBarDate": "2026-12-29",
    "unrealized": 0,
    "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_NDSN_2026-12-28",
@@ -109,11 +109,11 @@
    "invested": 999.9916319999999,
    "stop": 317.376841583252,
    "target": 340.67999267578125,
-   "lastPrice": 323.58,
-   "lastBarDate": "2026-12-28",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "lastPrice": 325.1099853515625,
+   "lastBarDate": "2026-12-29",
+   "unrealized": 4.728266730468799,
+   "retPct": 0.47283062969358924,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_TNGX_2026-12-28",
@@ -130,11 +130,11 @@
    "invested": 1000.00125,
    "stop": 24.685987981796263,
    "target": 30.149999618530273,
-   "lastPrice": 25.89,
-   "lastBarDate": "2026-12-28",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "lastPrice": 24.979999542236328,
+   "lastBarDate": "2026-12-29",
+   "unrealized": -35.148767681121846,
+   "retPct": -3.5148723745217167,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
   },
   {
    "id": "p_067280.KQ_2026-12-29",
@@ -151,12 +151,77 @@
    "invested": 994950,
    "stop": 29303.75,
    "target": 32400,
-   "lastPrice": 30150,
+   "lastPrice": 30050,
+   "lastBarDate": "2026-12-29",
+   "unrealized": -3300,
+   "retPct": -0.33167495854063017,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
+  },
+  {
+   "id": "p_244920.KS_2026-12-29",
+   "market": "KOSPI",
+   "cur": "KRW",
+   "symbol": "244920.KS",
+   "name": "에이플러스에셋",
+   "grade": "A",
+   "score": 67,
+   "entryPrice": 14190,
+   "entryBarDate": "2026-12-29",
+   "entryAt": "2026-12-29T13:02:03.603Z",
+   "qty": 70,
+   "invested": 993300,
+   "stop": 13593,
+   "target": 15900,
+   "lastPrice": 14210,
+   "lastBarDate": "2026-12-29",
+   "unrealized": 1400,
+   "retPct": 0.14094432699083861,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
+  },
+  {
+   "id": "p_011560.KQ_2026-12-29",
+   "market": "KOSDAQ",
+   "cur": "KRW",
+   "symbol": "011560.KQ",
+   "name": "세보엠이씨",
+   "grade": "A",
+   "score": 63,
+   "entryPrice": 22900,
+   "entryBarDate": "2026-12-29",
+   "entryAt": "2026-12-29T13:02:03.603Z",
+   "qty": 43,
+   "invested": 984700,
+   "stop": 21833.920416666668,
+   "target": 24750,
+   "lastPrice": 23000,
+   "lastBarDate": "2026-12-29",
+   "unrealized": 4300,
+   "retPct": 0.43668122270742354,
+   "updatedAt": "2026-12-29T23:41:52.516Z"
+  },
+  {
+   "id": "p_TIPT_2026-12-29",
+   "market": "NASDAQ",
+   "cur": "USD",
+   "symbol": "TIPT",
+   "name": "Tiptree Inc. - Common Stock",
+   "grade": "A",
+   "score": 71,
+   "entryPrice": 17.67,
+   "entryBarDate": "2026-12-29",
+   "entryAt": "2026-12-29T23:41:52.516Z",
+   "qty": 56.5931,
+   "invested": 1000.0000770000001,
+   "stop": 17.292249646584192,
+   "target": 18.309999465942383,
+   "lastPrice": 17.67,
    "lastBarDate": "2026-12-29",
    "unrealized": 0,
    "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
-  },
+   "updatedAt": "2026-12-29T23:41:52.516Z"
+  }
+ ],
+ "closed": [
   {
    "id": "p_SBLK_2026-12-28",
    "market": "NASDAQ",
@@ -175,52 +240,14 @@
    "lastPrice": 28.78,
    "lastBarDate": "2026-12-28",
    "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
-  },
-  {
-   "id": "p_244920.KS_2026-12-29",
-   "market": "KOSPI",
-   "cur": "KRW",
-   "symbol": "244920.KS",
-   "name": "에이플러스에셋",
-   "grade": "A",
-   "score": 67,
-   "entryPrice": 14190,
-   "entryBarDate": "2026-12-29",
-   "entryAt": "2026-12-29T13:02:03.603Z",
-   "qty": 70,
-   "invested": 993300,
-   "stop": 13593,
-   "target": 15900,
-   "lastPrice": 14190,
-   "lastBarDate": "2026-12-29",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
-  },
-  {
-   "id": "p_011560.KQ_2026-12-29",
-   "market": "KOSDAQ",
-   "cur": "KRW",
-   "symbol": "011560.KQ",
-   "name": "세보엠이씨",
-   "grade": "A",
-   "score": 63,
-   "entryPrice": 22900,
-   "entryBarDate": "2026-12-29",
-   "entryAt": "2026-12-29T13:02:03.603Z",
-   "qty": 43,
-   "invested": 984700,
-   "stop": 21833.920416666668,
-   "target": 24750,
-   "lastPrice": 22900,
-   "lastBarDate": "2026-12-29",
-   "unrealized": 0,
-   "retPct": 0,
-   "updatedAt": "2026-12-29T13:02:03.603Z"
+   "retPct": 3.2661546676667514,
+   "updatedAt": "2026-12-29T13:02:03.603Z",
+   "exitPrice": 29.719999313354492,
+   "exitAt": "2026-12-29T23:41:52.516Z",
+   "exitBarDate": "2026-12-29",
+   "reason": "목표 도달",
+   "pnl": 32.66159214154049
   }
  ],
- "closed": [],
- "updatedAt": "2026-12-29T13:02:03.603Z"
+ "updatedAt": "2026-12-29T23:41:52.516Z"
 }
