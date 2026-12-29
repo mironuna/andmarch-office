@@ -651,6 +651,13 @@ footer .acts{justify-content:center;margin-top:4px}
 .mk-v{font-size:11.5px;color:var(--ink);font-weight:700;white-space:nowrap}
 .mk-v.stop{color:#DC2626}
 .mk-v.tgt{color:#059669}
+.mk-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;padding-top:6px;border-top:1px dashed var(--line)}
+.mk-act{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px;line-height:1.5}
+.mk-act:hover{border-color:var(--accent);color:var(--accent)}
+.mk-act.pri{background:var(--accent-soft);border-color:rgba(30,58,95,.22);color:var(--accent)}
+.mk-act.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mk-chart-wrap{margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.mk-chart-frame{display:block;width:100%;height:340px;border:0}
 .mk-grid-card.k-b{--gc:#4F46E5}
 .mk-grid-card.k-c{--gc:#0F766E}
 .mg-top{display:flex;align-items:center;gap:6px}
@@ -3024,6 +3031,41 @@ function mktFmtPrice(mkt,n){
   }
   return Math.round(v).toLocaleString()+"원";
 }
+function mktChartInfo(mkt,sym){
+  const s=String(sym||"").trim();
+  if(!s)return null;
+  if(mkt==="KOSPI"||mkt==="KOSDAQ"){
+    const code=s.replace(/\.(KS|KQ)$/i,"");
+    return {
+      tvSym:"KRX:"+code,
+      tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent("KRX:"+code),
+      extUrl:"https://finance.naver.com/item/main.naver?code="+encodeURIComponent(code),
+      extLabel:"네이버증권 ↗"
+    };
+  }
+  if(mkt==="UPBIT"){
+    const coin=s.replace(/^KRW-/i,"");
+    const tv="UPBIT:"+coin+"KRW";
+    return {
+      tvSym:tv,
+      tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent(tv),
+      extUrl:"https://upbit.com/exchange?code=CRIX.UPBIT."+encodeURIComponent(s),
+      extLabel:"업비트 ↗"
+    };
+  }
+  return {
+    tvSym:"NASDAQ:"+s,
+    tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent("NASDAQ:"+s),
+    extUrl:"https://finance.yahoo.com/quote/"+encodeURIComponent(s),
+    extLabel:"야후파이낸스 ↗"
+  };
+}
+function mktTvEmbedUrl(tvSym){
+  const dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return "https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(tvSym)+
+    "&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&studies=[]&theme="+(dark?"dark":"light")+
+    "&style=1&timezone=Asia%2FSeoul&locale=kr";
+}
 function mktTopHtml(topList){
   const all=Array.isArray(topList)?topList:[];
   if(!all.length)return '<div class="empty" style="margin:6px 0">조건을 충족한 종목이 아직 없어요.</div>';
@@ -3040,6 +3082,12 @@ function mktTopHtml(topList){
     const entry=(x.entryLow!=null&&x.entryHigh!=null)?(mktFmtPrice(mkt,x.entryLow)+" ~ "+mktFmtPrice(mkt,x.entryHigh)):"—";
     const rr=(x.rr!=null&&isFinite(Number(x.rr)))?(Number(x.rr).toFixed(2)+":1"):"—";
     const grade=x.grade?('<span class="pill p-ok">'+esc(x.grade)+"</span>"):"";
+    const ci=mktChartInfo(mkt,x.symbol);
+    const acts=ci?('<div class="mk-acts">'+
+      '<button type="button" class="mk-act pri" data-tvsym="'+esc(ci.tvSym)+'">차트 보기</button>'+
+      '<a class="mk-act" href="'+esc(ci.tvUrl)+'" target="_blank" rel="noopener">TradingView ↗</a>'+
+      '<a class="mk-act" href="'+esc(ci.extUrl)+'" target="_blank" rel="noopener">'+esc(ci.extLabel)+"</a>"+
+    "</div>"):"";
     return '<div class="mk-item">'+
       '<div class="mk-item-h">'+
         '<div class="mk-item-l">'+
@@ -3060,6 +3108,7 @@ function mktTopHtml(topList){
         '<div class="mk-kv"><span class="mk-k">목표</span><span class="mk-v tgt">'+esc(mktFmtPrice(mkt,x.target))+"</span></div>"+
         '<div class="mk-kv"><span class="mk-k">손익비</span><span class="mk-v">'+esc(rr)+"</span></div>"+
       "</div>"+
+      acts+
     "</div>";
   }).join("");
   return '<div class="sub-h">조건 충족 종목 목록 <span class="faint" style="font-weight:600">· 점수순</span></div>'+
@@ -3106,6 +3155,27 @@ function renderMarch(){
     ((mm.meta&&mm.meta.lastCheck)?'<div class="hint">서버 시세 확인 '+esc(fmtDT(new Date(Number(mm.meta.lastCheck)+9*3600e3).toISOString()))+" · 실패 "+Number(mm.meta.fails||0)+"회</div>":"");
   body.querySelectorAll("[data-mkf]").forEach(function(b){
     b.onclick=function(){MKT_FILTER=b.getAttribute("data-mkf")||"ALL";renderMarch()};
+  });
+  body.querySelectorAll("[data-tvsym]").forEach(function(b){
+    b.onclick=function(){
+      const item=b.closest(".mk-item");
+      if(!item)return;
+      const old=item.querySelector(".mk-chart-wrap");
+      if(old){old.remove();b.classList.remove("on");b.textContent="차트 보기";return}
+      const sym=b.getAttribute("data-tvsym");
+      if(!sym)return;
+      const w=document.createElement("div");
+      w.className="mk-chart-wrap";
+      const ifr=document.createElement("iframe");
+      ifr.className="mk-chart-frame";
+      ifr.loading="lazy";
+      ifr.referrerPolicy="no-referrer-when-downgrade";
+      ifr.src=mktTvEmbedUrl(sym);
+      w.appendChild(ifr);
+      item.appendChild(w);
+      b.classList.add("on");
+      b.textContent="차트 닫기";
+    };
   });
 }
 
