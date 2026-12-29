@@ -3037,6 +3037,7 @@ function mktChartInfo(mkt,sym){
   if(mkt==="KOSPI"||mkt==="KOSDAQ"){
     const code=s.replace(/\.(KS|KQ)$/i,"");
     return {
+      canEmbed:false,
       tvSym:"KRX:"+code,
       tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent("KRX:"+code),
       extUrl:"https://finance.naver.com/item/main.naver?code="+encodeURIComponent(code),
@@ -3047,6 +3048,7 @@ function mktChartInfo(mkt,sym){
     const coin=s.replace(/^KRW-/i,"");
     const tv="UPBIT:"+coin+"KRW";
     return {
+      canEmbed:true,
       tvSym:tv,
       tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent(tv),
       extUrl:"https://upbit.com/exchange?code=CRIX.UPBIT."+encodeURIComponent(s),
@@ -3054,6 +3056,7 @@ function mktChartInfo(mkt,sym){
     };
   }
   return {
+    canEmbed:true,
     tvSym:"NASDAQ:"+s,
     tvUrl:"https://www.tradingview.com/chart/?symbol="+encodeURIComponent("NASDAQ:"+s),
     extUrl:"https://finance.yahoo.com/quote/"+encodeURIComponent(s),
@@ -3084,8 +3087,8 @@ function mktTopHtml(topList){
     const grade=x.grade?('<span class="pill p-ok">'+esc(x.grade)+"</span>"):"";
     const ci=mktChartInfo(mkt,x.symbol);
     const acts=ci?('<div class="mk-acts">'+
-      '<button type="button" class="mk-act pri" data-tvsym="'+esc(ci.tvSym)+'">차트 보기</button>'+
-      '<a class="mk-act" href="'+esc(ci.tvUrl)+'" target="_blank" rel="noopener">TradingView ↗</a>'+
+      (ci.canEmbed?'<button type="button" class="mk-act pri" data-tvsym="'+esc(ci.tvSym)+'">차트 보기</button>':"")+
+      '<a class="mk-act'+(ci.canEmbed?"":" pri")+'" href="'+esc(ci.tvUrl)+'" target="_blank" rel="noopener">'+(ci.canEmbed?"TradingView ↗":"TradingView 차트 ↗")+"</a>"+
       '<a class="mk-act" href="'+esc(ci.extUrl)+'" target="_blank" rel="noopener">'+esc(ci.extLabel)+"</a>"+
     "</div>"):"";
     return '<div class="mk-item">'+
