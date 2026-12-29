@@ -69,9 +69,9 @@ const TASK_TITLE_MAX = 200;
 const TASK_NOTE_MAX  = 2000;
 const TASK_NOTE_OPINION_MAX = 12000; // 의견이 쌓여도 잘리지 않게 (v3.1 값 유지)
 const OPINION_TEXT_MAX = 2000;
-const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '결론'];
+const OPINION_WHOS = ['대표님', '삐끌', '구름이', '클로드', 'GPT', '버드', '결론'];
 // 쓰기 요청의 who(작성자)로 받을 수 있는 이름
-const WRITERS = ['대표님', '삐끌', '클로드', 'GPT', '뮤즈', '구름이', '주문관리', '아침보고', '비서실장', '화면'];
+const WRITERS = ['대표님', '삐끌', '클로드', 'GPT', '뮤즈', '구름이', '버드', '주문관리', '아침보고', '비서실장', '화면'];
 
 // AI 작업실 탭 (v5)
 const AI_TASKS_TAB = 'AI작업';
@@ -1706,7 +1706,7 @@ function actDeleteTask_(p) {
 function lastConclusion_(note) {
   let cur = null, last = null;
   String(note || '').split(/\r?\n/).forEach(function (line) {
-    const m = line.match(/^\s*\[(대표님|삐끌|구름이|클로드|GPT|결론)((?:\|[^\]]*)?)\]\s?(.*)$/);
+    const m = line.match(/^\s*\[(대표님|삐끌|구름이|클로드|GPT|버드|결론)((?:\|[^\]]*)?)\]\s?(.*)$/);
     if (m) {
       cur = { head: m[1] + m[2], text: m[3] };
       if (m[1] === '결론') last = cur;
