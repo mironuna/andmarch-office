@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T23:41:47.186Z",
+ "generatedAt": "2026-12-30T09:41:35.442Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
@@ -23,46 +23,46 @@
   },
   {
    "market": "KOSPI",
-   "saved": 716,
-   "lecture": 15,
-   "support": 541,
-   "retest": 682,
-   "presurge": 76,
-   "pattern": 682,
-   "patternbuy": 114,
-   "patterncore": 583,
+   "saved": 715,
+   "lecture": 16,
+   "support": 567,
+   "retest": 680,
+   "presurge": 75,
+   "pattern": 676,
+   "patternbuy": 126,
+   "patterncore": 589,
    "qualified_ind": 2,
-   "qualified": 5,
-   "priority": 5,
-   "recommended": 5,
+   "qualified": 3,
+   "priority": 3,
+   "recommended": 3,
    "stale": 0
   },
   {
    "market": "KOSDAQ",
-   "saved": 921,
-   "lecture": 3,
-   "support": 533,
-   "retest": 857,
+   "saved": 922,
+   "lecture": 2,
+   "support": 508,
+   "retest": 854,
    "presurge": 81,
-   "pattern": 847,
-   "patternbuy": 42,
-   "patterncore": 649,
-   "qualified_ind": 2,
-   "qualified": 2,
-   "priority": 2,
-   "recommended": 2,
+   "pattern": 844,
+   "patternbuy": 50,
+   "patterncore": 640,
+   "qualified_ind": 1,
+   "qualified": 1,
+   "priority": 1,
+   "recommended": 1,
    "stale": 0
   },
   {
    "market": "UPBIT",
-   "saved": 216,
+   "saved": 214,
    "lecture": 1,
-   "support": 67,
+   "support": 69,
    "retest": 147,
-   "presurge": 7,
-   "pattern": 186,
-   "patternbuy": 8,
-   "patterncore": 71,
+   "presurge": 6,
+   "pattern": 185,
+   "patternbuy": 6,
+   "patterncore": 75,
    "qualified_ind": 0,
    "qualified": 0,
    "priority": null,
@@ -119,8 +119,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-29T09:40:43.902Z",
-   "updatedAt": "2026-12-29T09:41:24.811Z",
+   "startedAt": "2026-12-30T09:38:50.022Z",
+   "updatedAt": "2026-12-30T09:39:32.551Z",
    "trigger": "close",
    "total": 700,
    "universeNote": "시가총액 상위 700종목"
@@ -170,8 +170,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-29T09:41:28.899Z",
-   "updatedAt": "2026-12-29T09:42:19.098Z",
+   "startedAt": "2026-12-30T09:39:36.672Z",
+   "updatedAt": "2026-12-30T09:40:25.791Z",
    "trigger": "close",
    "total": 900,
    "universeNote": "시가총액 상위 900종목"
@@ -179,36 +179,19 @@
   {
    "market": "UPBIT",
    "reportedTotal": 309,
-   "processed": 86,
-   "success": 86,
+   "processed": 91,
+   "success": 91,
    "errors": 0,
    "errorSamples": [],
    "status": "complete",
-   "startedAt": "2026-12-29T09:42:20.437Z",
-   "updatedAt": "2026-12-29T09:42:57.926Z",
+   "startedAt": "2026-12-30T09:40:27.093Z",
+   "updatedAt": "2026-12-30T09:41:15.088Z",
    "trigger": "close",
-   "total": 86,
+   "total": 91,
    "universeNote": "24시간 거래대금 10억 이상"
   }
  ],
  "top": [
-  {
-   "market": "KOSPI",
-   "symbol": "003490.KS",
-   "name": "대한항공",
-   "score": 111,
-   "grade": "A",
-   "price": 29650,
-   "qualified": true,
-   "entryLow": 29200,
-   "entryHigh": 30076,
-   "stop": 28762,
-   "target": 33900,
-   "riskPct": 0.030874069953410688,
-   "rr": 4.786036036036036,
-   "barDate": "2026-12-29",
-   "horizonDays": 25
-  },
   {
    "market": "NASDAQ",
    "symbol": "NDSN",
@@ -230,35 +213,35 @@
    "market": "KOSPI",
    "symbol": "214980.KS",
    "name": "KODEX 단기채권PLUS",
-   "score": 76,
+   "score": 75,
    "grade": "A",
-   "price": 114825,
+   "price": 114865,
    "qualified": true,
-   "entryLow": 114243,
-   "entryHigh": 117656,
-   "stop": 112529.60124999999,
+   "entryLow": 114262,
+   "entryHigh": 117667,
+   "stop": 112548.03716666666,
    "target": 125346,
-   "riskPct": 0.020398177230722236,
-   "rr": 4.583517351832646,
-   "barDate": "2026-12-29",
+   "riskPct": 0.020586434838506085,
+   "rr": 4.5235943577572755,
+   "barDate": "2026-12-30",
    "horizonDays": 97
   },
   {
-   "market": "KOSDAQ",
-   "symbol": "067280.KQ",
-   "name": "멀티캠퍼스",
-   "score": 71,
+   "market": "KOSPI",
+   "symbol": "001800.KS",
+   "name": "오리온홀딩스",
+   "score": 72,
    "grade": "A",
-   "price": 30150,
+   "price": 25900,
    "qualified": true,
-   "entryLow": 30100,
-   "entryHigh": 30542.3,
-   "stop": 29303.75,
-   "target": 32400,
-   "riskPct": 0.028878556498741714,
-   "rr": 2.658788774002954,
-   "barDate": "2026-12-29",
-   "horizonDays": 33
+   "entryLow": 25850,
+   "entryHigh": 26157.3,
+   "stop": 25462.25,
+   "target": 27200,
+   "riskPct": 0.017192117742933055,
+   "rr": 2.9697315819531696,
+   "barDate": "2026-12-30",
+   "horizonDays": 6
   },
   {
    "market": "NASDAQ",
@@ -295,21 +278,21 @@
    "horizonDays": 9
   },
   {
-   "market": "KOSPI",
-   "symbol": "244920.KS",
-   "name": "에이플러스에셋",
-   "score": 67,
+   "market": "KOSDAQ",
+   "symbol": "067280.KQ",
+   "name": "멀티캠퍼스",
+   "score": 65,
    "grade": "A",
-   "price": 14190,
+   "price": 30250,
    "qualified": true,
-   "entryLow": 13800,
-   "entryHigh": 14214,
-   "stop": 13593,
-   "target": 15900,
-   "riskPct": 0.04391966453321561,
-   "rr": 2.864321608040201,
-   "barDate": "2026-12-29",
-   "horizonDays": 11
+   "entryLow": 30100,
+   "entryHigh": 30512.7,
+   "stop": 29254.5,
+   "target": 32400,
+   "riskPct": 0.03402895281067875,
+   "rr": 2.1597187343043696,
+   "barDate": "2026-12-30",
+   "horizonDays": 30
   },
   {
    "market": "NASDAQ",
@@ -329,55 +312,21 @@
    "horizonDays": 12
   },
   {
-   "market": "KOSDAQ",
-   "symbol": "011560.KQ",
-   "name": "세보엠이씨",
-   "score": 63,
-   "grade": "A",
-   "price": 22900,
-   "qualified": true,
-   "entryLow": 22166.4,
-   "entryHigh": 22831.4,
-   "stop": 21833.920416666668,
-   "target": 24750,
-   "riskPct": 0.04882675960106342,
-   "rr": 1.7353301094235087,
-   "barDate": "2026-12-29",
-   "horizonDays": 7
-  },
-  {
    "market": "KOSPI",
-   "symbol": "451540.KS",
-   "name": "TIGER 종합채권(AA-이상)액티브",
-   "score": 51,
+   "symbol": "003240.KS",
+   "name": "태광산업",
+   "score": 56,
    "grade": "A",
-   "price": 53505,
+   "price": 983000,
    "qualified": true,
-   "entryLow": 53450,
-   "entryHigh": 53548.9,
-   "stop": 52648.25,
-   "target": 54900,
-   "riskPct": 0.0162730954970014,
-   "rr": 1.6282462795447914,
-   "barDate": "2026-12-29",
-   "horizonDays": 79
-  },
-  {
-   "market": "KOSPI",
-   "symbol": "273130.KS",
-   "name": "KODEX 종합채권(AA-이상)액티브",
-   "score": 50,
-   "grade": "A",
-   "price": 111270,
-   "qualified": true,
-   "entryLow": 111115,
-   "entryHigh": 111549,
-   "stop": 109448.275,
-   "target": 114700,
-   "riskPct": 0.01664462048396831,
-   "rr": 1.8828308334133796,
-   "barDate": "2026-12-29",
-   "horizonDays": 101
+   "entryLow": 940000,
+   "entryHigh": 968200,
+   "stop": 925900,
+   "target": 1098000,
+   "riskPct": 0.06166972675234916,
+   "rr": 2.0140105078809105,
+   "barDate": "2026-12-30",
+   "horizonDays": 8
   }
  ],
  "watchCount": 4,
@@ -394,22 +343,22 @@
    {
     "cur": "KRW",
     "seed": 10000000,
-    "total": 10007350,
-    "unrealized": 7350,
-    "realized": 0,
-    "retPct": 0.0735,
+    "total": 9964016,
+    "unrealized": -6680,
+    "realized": -29304,
+    "retPct": -0.35984,
     "holding": 5,
-    "closed": 0,
+    "closed": 1,
     "win": 0,
-    "lose": 0
+    "lose": 1
    },
    {
     "cur": "USD",
     "seed": 10000,
-    "total": 10063.878587642748,
-    "unrealized": 31.21699550120919,
+    "total": 10063.87859196046,
+    "unrealized": 31.21699981891997,
     "realized": 32.66159214154049,
-    "retPct": 0.6387858764274967,
+    "retPct": 0.6387859196046046,
     "holding": 5,
     "closed": 1,
     "win": 1,
@@ -418,30 +367,9 @@
   ],
   "stats": {
    "open": 10,
-   "closed": 1
+   "closed": 2
   },
   "open": [
-   {
-    "id": "p_003490.KS_2026-12-29",
-    "market": "KOSPI",
-    "cur": "KRW",
-    "symbol": "003490.KS",
-    "name": "대한항공",
-    "grade": "A",
-    "score": 111,
-    "entryPrice": 29650,
-    "entryBarDate": "2026-12-29",
-    "entryAt": "2026-12-29T13:02:03.603Z",
-    "qty": 33,
-    "invested": 978450,
-    "stop": 28762,
-    "target": 33900,
-    "lastPrice": 29800,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 4950,
-    "retPct": 0.5059021922428331,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
-   },
    {
     "id": "p_SGMT_2026-12-28",
     "market": "NASDAQ",
@@ -461,7 +389,7 @@
     "lastBarDate": "2026-12-29",
     "unrealized": 15.527998438594803,
     "retPct": 1.5527993749140692,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_MITK_2026-12-28",
@@ -482,7 +410,7 @@
     "lastBarDate": "2026-12-29",
     "unrealized": 46.109498013267434,
     "retPct": 4.610948809972749,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_214980.KS_2026-12-29",
@@ -499,11 +427,11 @@
     "invested": 918600,
     "stop": 112529.60124999999,
     "target": 125346,
-    "lastPrice": 114825,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "lastPrice": 114865,
+    "lastBarDate": "2026-12-30",
+    "unrealized": 320,
+    "retPct": 0.034835619420857826,
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_NDSN_2026-12-28",
@@ -524,7 +452,7 @@
     "lastBarDate": "2026-12-29",
     "unrealized": 4.728266730468799,
     "retPct": 0.47283062969358924,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_TNGX_2026-12-28",
@@ -545,7 +473,7 @@
     "lastBarDate": "2026-12-29",
     "unrealized": -35.148767681121846,
     "retPct": -3.5148723745217167,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_067280.KQ_2026-12-29",
@@ -562,11 +490,11 @@
     "invested": 994950,
     "stop": 29303.75,
     "target": 32400,
-    "lastPrice": 30050,
-    "lastBarDate": "2026-12-29",
-    "unrealized": -3300,
-    "retPct": -0.33167495854063017,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "lastPrice": 30350,
+    "lastBarDate": "2026-12-30",
+    "unrealized": 6600,
+    "retPct": 0.6633499170812603,
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_244920.KS_2026-12-29",
@@ -583,11 +511,11 @@
     "invested": 993300,
     "stop": 13593,
     "target": 15900,
-    "lastPrice": 14210,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 1400,
-    "retPct": 0.14094432699083861,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "lastPrice": 13750,
+    "lastBarDate": "2026-12-30",
+    "unrealized": -30800,
+    "retPct": -3.10077519379845,
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_011560.KQ_2026-12-29",
@@ -604,11 +532,11 @@
     "invested": 984700,
     "stop": 21833.920416666668,
     "target": 24750,
-    "lastPrice": 23000,
-    "lastBarDate": "2026-12-29",
-    "unrealized": 4300,
-    "retPct": 0.43668122270742354,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "lastPrice": 23300,
+    "lastBarDate": "2026-12-30",
+    "unrealized": 17200,
+    "retPct": 1.7467248908296942,
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    },
    {
     "id": "p_TIPT_2026-12-29",
@@ -625,14 +553,61 @@
     "invested": 1000.0000770000001,
     "stop": 17.292249646584192,
     "target": 18.309999465942383,
-    "lastPrice": 17.67,
+    "lastPrice": 17.670000076293945,
     "lastBarDate": "2026-12-29",
+    "unrealized": 0.000004317710779956485,
+    "retPct": 4.317710447492781e-7,
+    "updatedAt": "2026-12-30T09:41:46.974Z"
+   },
+   {
+    "id": "p_001800.KS_2026-12-30",
+    "market": "KOSPI",
+    "cur": "KRW",
+    "symbol": "001800.KS",
+    "name": "오리온홀딩스",
+    "grade": "A",
+    "score": 72,
+    "entryPrice": 25900,
+    "entryBarDate": "2026-12-30",
+    "entryAt": "2026-12-30T09:41:46.974Z",
+    "qty": 38,
+    "invested": 984200,
+    "stop": 25462.25,
+    "target": 27200,
+    "lastPrice": 25900,
+    "lastBarDate": "2026-12-30",
     "unrealized": 0,
     "retPct": 0,
-    "updatedAt": "2026-12-29T23:41:52.516Z"
+    "updatedAt": "2026-12-30T09:41:46.974Z"
    }
   ],
   "closed": [
+   {
+    "id": "p_003490.KS_2026-12-29",
+    "market": "KOSPI",
+    "cur": "KRW",
+    "symbol": "003490.KS",
+    "name": "대한항공",
+    "grade": "A",
+    "score": 111,
+    "entryPrice": 29650,
+    "entryBarDate": "2026-12-29",
+    "entryAt": "2026-12-29T13:02:03.603Z",
+    "qty": 33,
+    "invested": 978450,
+    "stop": 28762,
+    "target": 33900,
+    "lastPrice": 29800,
+    "lastBarDate": "2026-12-29",
+    "unrealized": 4950,
+    "retPct": -2.994940978077572,
+    "updatedAt": "2026-12-29T23:41:52.516Z",
+    "exitPrice": 28762,
+    "exitAt": "2026-12-30T09:41:46.974Z",
+    "exitBarDate": "2026-12-30",
+    "reason": "손절",
+    "pnl": -29304
+   },
    {
     "id": "p_SBLK_2026-12-28",
     "market": "NASDAQ",
@@ -662,35 +637,11 @@
   ],
   "grids": [],
   "meta": {
-   "lastCheck": 1798587712516,
+   "lastCheck": 1798623706974,
    "fails": 0
   }
  },
  "runs": [
-  {
-   "market": "NASDAQ",
-   "status": "partial",
-   "total": 2984,
-   "success": 2980,
-   "errors": 4,
-   "seconds": 150
-  },
-  {
-   "market": "KOSPI",
-   "status": "partial",
-   "total": 700,
-   "success": 699,
-   "errors": 1,
-   "seconds": 46
-  },
-  {
-   "market": "KOSDAQ",
-   "status": "partial",
-   "total": 900,
-   "success": 891,
-   "errors": 9,
-   "seconds": 54
-  },
   {
    "market": "UPBIT",
    "status": "complete",
@@ -706,7 +657,31 @@
    "success": 2977,
    "errors": 5,
    "seconds": 151
+  },
+  {
+   "market": "KOSPI",
+   "status": "partial",
+   "total": 700,
+   "success": 699,
+   "errors": 1,
+   "seconds": 47
+  },
+  {
+   "market": "KOSDAQ",
+   "status": "partial",
+   "total": 900,
+   "success": 891,
+   "errors": 9,
+   "seconds": 53
+  },
+  {
+   "market": "UPBIT",
+   "status": "complete",
+   "total": 91,
+   "success": 91,
+   "errors": 0,
+   "seconds": 49
   }
  ],
- "topCount": 11
+ "topCount": 8
 }
