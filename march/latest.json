@@ -1,24 +1,24 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T09:37:07.665Z",
+ "generatedAt": "2026-12-31T23:42:49.298Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
  "counts": [
   {
    "market": "NASDAQ",
-   "saved": 3766,
-   "lecture": 20,
-   "support": 2371,
-   "retest": 3149,
-   "presurge": 187,
-   "pattern": 3367,
+   "saved": 3762,
+   "lecture": 19,
+   "support": 2270,
+   "retest": 3141,
+   "presurge": 190,
+   "pattern": 3362,
    "patternbuy": 901,
-   "patterncore": 2602,
-   "qualified_ind": 7,
-   "qualified": 8,
-   "priority": 8,
-   "recommended": 8,
+   "patterncore": 2605,
+   "qualified_ind": 6,
+   "qualified": 6,
+   "priority": 6,
+   "recommended": 6,
    "stale": 0
   },
   {
@@ -73,17 +73,13 @@
  "jobs": [
   {
    "market": "NASDAQ",
-   "reportedTotal": 5569,
-   "processed": 2981,
-   "success": 2976,
+   "reportedTotal": 5570,
+   "processed": 2979,
+   "success": 2974,
    "errors": 5,
    "errorSamples": [
     {
      "symbol": "CORZW",
-     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
-    },
-    {
-     "symbol": "CRMLW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
@@ -95,15 +91,19 @@
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     },
     {
+     "symbol": "SVREW",
+     "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
+    },
+    {
      "symbol": "WLDSW",
      "error": "일봉 데이터를 받지 못했습니다. 종목 코드 또는 공급원 상태를 확인하세요"
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-30T23:33:34.654Z",
-   "updatedAt": "2026-12-30T23:35:30.084Z",
+   "startedAt": "2026-12-31T23:40:48.835Z",
+   "updatedAt": "2026-12-31T23:42:39.738Z",
    "trigger": "close",
-   "total": 2981,
+   "total": 2979,
    "universeNote": "시가총액 $300M 이상"
   },
   {
@@ -196,35 +196,35 @@
    "market": "NASDAQ",
    "symbol": "SWBI",
    "name": "Smith & Wesson Brands, Inc. - Common Stock",
-   "score": 92,
+   "score": 130,
    "grade": "A",
-   "price": 16.28,
+   "price": 16.06,
    "qualified": true,
    "entryLow": 15.96,
    "entryHigh": 16.4388,
    "stop": 15.720600037574767,
    "target": 18.8799991607666,
-   "riskPct": 0.035583924769645,
-   "rr": 4.647828847607047,
-   "barDate": "2026-12-30",
-   "horizonDays": 32
+   "riskPct": 0.021589470348230666,
+   "rr": 8.308793295225525,
+   "barDate": "2026-12-31",
+   "horizonDays": 33
   },
   {
    "market": "NASDAQ",
    "symbol": "NDSN",
    "name": "Nordson Corporation - Common Stock",
-   "score": 80,
+   "score": 78,
    "grade": "A",
-   "price": 322.94,
+   "price": 317.18,
    "qualified": true,
-   "entryLow": 322.21,
-   "entryHigh": 326.698,
-   "stop": 317.376841583252,
+   "entryLow": 314.44,
+   "entryHigh": 322.106,
+   "stop": 309.72340240478513,
    "target": 340.67999267578125,
-   "riskPct": 0.01752856582226392,
-   "rr": 3.1888328751760566,
-   "barDate": "2026-12-30",
-   "horizonDays": 20
+   "riskPct": 0.024074997927508557,
+   "rr": 3.1515745328542324,
+   "barDate": "2026-12-31",
+   "horizonDays": 32
   },
   {
    "market": "UPBIT",
@@ -266,101 +266,67 @@
    "name": "DocuSign, Inc. - Common Stock",
    "score": 74,
    "grade": "A",
-   "price": 82.49,
+   "price": 82.63,
    "qualified": true,
-   "entryLow": 79.3367,
-   "entryHigh": 81.7168,
-   "stop": 78.14661686706543,
+   "entryLow": 79.5768,
+   "entryHigh": 81.9641,
+   "stop": 78.3831809686025,
    "target": 93.33999633789062,
-   "riskPct": 0.05557989802799246,
-   "rr": 2.498053585986224,
-   "barDate": "2026-12-30",
+   "riskPct": 0.054180198256008394,
+   "rr": 2.521888955443249,
+   "barDate": "2026-12-31",
    "horizonDays": 23
   },
   {
    "market": "NASDAQ",
-   "symbol": "EOLS",
-   "name": "Evolus, Inc. - Common Stock",
-   "score": 71,
+   "symbol": "TIPT",
+   "name": "Tiptree Inc. - Common Stock",
+   "score": 70,
    "grade": "A",
-   "price": 7.15,
+   "price": 17.68,
    "qualified": true,
-   "entryLow": 7.07,
-   "entryHigh": 7.2821,
-   "stop": 6.9639501690864565,
-   "target": 7.78000020980835,
-   "riskPct": 0.026716148416291885,
-   "rr": 3.3861884658287,
-   "barDate": "2026-12-30",
-   "horizonDays": 19
+   "entryLow": 17.5455,
+   "entryHigh": 17.6934,
+   "stop": 17.282317570765816,
+   "target": 18.309999465942383,
+   "riskPct": 0.023010960930533564,
+   "rr": 1.5841752891317242,
+   "barDate": "2026-12-31",
+   "horizonDays": 10
   },
   {
    "market": "NASDAQ",
-   "symbol": "POWW",
-   "name": "Outdoor Holding Company - Common Stock",
-   "score": 65,
+   "symbol": "MPWR",
+   "name": "Monolithic Power Systems, Inc. - Common Stock",
+   "score": 61,
    "grade": "A",
-   "price": 2.72,
+   "price": 1383.47,
    "qualified": true,
-   "entryLow": 2.67,
-   "entryHigh": 2.7501,
-   "stop": 2.629950075149536,
-   "target": 3,
-   "riskPct": 0.03424017600622076,
-   "rr": 3.1093849650015573,
-   "barDate": "2026-12-30",
-   "horizonDays": 22
+   "entryLow": 1320.85,
+   "entryHigh": 1360.47,
+   "stop": 1301.0351217651366,
+   "target": 1545.9300537109375,
+   "riskPct": 0.0633609712443024,
+   "rr": 1.9707694634101063,
+   "barDate": "2026-12-31",
+   "horizonDays": 16
   },
   {
    "market": "NASDAQ",
-   "symbol": "FSV",
-   "name": "FirstService Corporation - Common Shares",
-   "score": 64,
+   "symbol": "FWRG",
+   "name": "First Watch Restaurant Group, Inc. - Common Stock",
+   "score": 48,
    "grade": "A",
-   "price": 153.03,
+   "price": 13.595,
    "qualified": true,
-   "entryLow": 151.421,
-   "entryHigh": 155.23,
-   "stop": 149.1496901702881,
-   "target": 164.35000610351562,
-   "riskPct": 0.026016202947378053,
-   "rr": 2.917295623842258,
-   "barDate": "2026-12-30",
-   "horizonDays": 17
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "FTXH",
-   "name": "First Trust Nasdaq Pharmaceuticals ETF",
-   "score": 58,
-   "grade": "A",
-   "price": 43.38,
-   "qualified": true,
-   "entryLow": 43.1991,
-   "entryHigh": 43.6027,
-   "stop": 42.55109732882182,
-   "target": 45.18000030517578,
-   "riskPct": 0.019480196547879913,
-   "rr": 2.171541943573476,
-   "barDate": "2026-12-30",
-   "horizonDays": 19
-  },
-  {
-   "market": "NASDAQ",
-   "symbol": "TSAT",
-   "name": "Telesat Corporation - Class A Common Shares and Class B Variable Voting Shares",
-   "score": 41,
-   "grade": "A",
-   "price": 55,
-   "qualified": true,
-   "entryLow": 54.6,
-   "entryHigh": 55.0886,
-   "stop": 53.78099849700928,
-   "target": 57.04999923706055,
-   "riskPct": 0.022666025865222705,
-   "rr": 1.6817036172892648,
-   "barDate": "2026-12-30",
-   "horizonDays": 1
+   "entryLow": 12.837,
+   "entryHigh": 13.2221,
+   "stop": 12.64444498872757,
+   "target": 15.270000457763672,
+   "riskPct": 0.075175721761505,
+   "rr": 1.7621281254976533,
+   "barDate": "2026-12-31",
+   "horizonDays": 16
   }
  ],
  "watchCount": 4,
@@ -389,19 +355,19 @@
    {
     "cur": "USD",
     "seed": 10000,
-    "total": 10095.830296588138,
-    "unrealized": -10.466757930326565,
-    "realized": 106.29705451846394,
-    "retPct": 0.9583029658813738,
+    "total": 10049.855403961104,
+    "unrealized": -11.250461829689131,
+    "realized": 61.10586579079457,
+    "retPct": 0.4985540396110544,
     "holding": 5,
-    "closed": 4,
+    "closed": 6,
     "win": 2,
-    "lose": 2
+    "lose": 4
    }
   ],
   "stats": {
    "open": 10,
-   "closed": 5
+   "closed": 7
   },
   "open": [
    {
@@ -423,28 +389,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 320,
     "retPct": 0.034835619420857826,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
-   },
-   {
-    "id": "p_NDSN_2026-12-28",
-    "market": "NASDAQ",
-    "cur": "USD",
-    "symbol": "NDSN",
-    "name": "Nordson Corporation - Common Stock",
-    "grade": "A",
-    "score": 75,
-    "entryPrice": 323.58,
-    "entryBarDate": "2026-12-28",
-    "entryAt": "2026-12-29T13:02:03.603Z",
-    "qty": 3.0904,
-    "invested": 999.9916319999999,
-    "stop": 317.376841583252,
-    "target": 340.67999267578125,
-    "lastPrice": 322.94000244140625,
-    "lastBarDate": "2026-12-30",
-    "unrealized": -1.9778484550780757,
-    "retPct": -0.1977865005852445,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_067280.KQ_2026-12-29",
@@ -465,7 +410,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 6600,
     "retPct": 0.6633499170812603,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_244920.KS_2026-12-29",
@@ -486,7 +431,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": -30800,
     "retPct": -3.10077519379845,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_011560.KQ_2026-12-29",
@@ -507,7 +452,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 17200,
     "retPct": 1.7467248908296942,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_TIPT_2026-12-29",
@@ -524,11 +469,11 @@
     "invested": 1000.0000770000001,
     "stop": 17.292249646584192,
     "target": 18.309999465942383,
-    "lastPrice": 17.520000457763672,
-    "lastBarDate": "2026-12-30",
-    "unrealized": -8.488939093734837,
-    "retPct": -0.8488938440086576,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "lastPrice": 17.68000030517578,
+    "lastBarDate": "2026-12-31",
+    "unrealized": 0.5659482708434094,
+    "retPct": 0.056594822726539575,
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_001800.KS_2026-12-30",
@@ -549,7 +494,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 1900,
     "retPct": 0.19305019305019305,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_SWBI_2026-12-30",
@@ -566,11 +511,11 @@
     "invested": 1000.0006280000001,
     "stop": 15.720600037574767,
     "target": 18.8799991607666,
-    "lastPrice": 16.280000686645508,
-    "lastBarDate": "2026-12-30",
-    "unrealized": 0.00004217726891210134,
-    "retPct": 0.00000421772424247931,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "lastPrice": 16.059999465942383,
+    "lastBarDate": "2026-12-31",
+    "unrealized": -13.513554804542611,
+    "retPct": -1.3513546318035523,
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
    {
     "id": "p_DOCU_2026-12-30",
@@ -587,12 +532,56 @@
     "invested": 1000.0015229999999,
     "stop": 78.14661686706543,
     "target": 93.33999633789062,
-    "lastPrice": 82.48999786376953,
-    "lastBarDate": "2026-12-30",
-    "unrealized": -0.000025896881041497012,
-    "retPct": -0.0000025896841600607256,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
+    "lastPrice": 82.62999725341797,
+    "lastBarDate": "2026-12-31",
+    "unrealized": 1.6971447040100718,
+    "retPct": 0.16971421192626243,
+    "updatedAt": "2026-12-31T23:42:56.681Z"
    },
+   {
+    "id": "p_NDSN_2026-12-31",
+    "market": "NASDAQ",
+    "cur": "USD",
+    "symbol": "NDSN",
+    "name": "Nordson Corporation - Common Stock",
+    "grade": "A",
+    "score": 78,
+    "entryPrice": 317.18,
+    "entryBarDate": "2026-12-31",
+    "entryAt": "2026-12-31T23:42:56.681Z",
+    "qty": 3.1528,
+    "invested": 1000.0051040000001,
+    "stop": 309.72340240478513,
+    "target": 340.67999267578125,
+    "lastPrice": 317.18,
+    "lastBarDate": "2026-12-31",
+    "unrealized": 0,
+    "retPct": 0,
+    "updatedAt": "2026-12-31T23:42:56.681Z"
+   },
+   {
+    "id": "p_MPWR_2026-12-31",
+    "market": "NASDAQ",
+    "cur": "USD",
+    "symbol": "MPWR",
+    "name": "Monolithic Power Systems, Inc. - Common Stock",
+    "grade": "A",
+    "score": 61,
+    "entryPrice": 1383.47,
+    "entryBarDate": "2026-12-31",
+    "entryAt": "2026-12-31T23:42:56.681Z",
+    "qty": 0.7228,
+    "invested": 999.972116,
+    "stop": 1301.0351217651366,
+    "target": 1545.9300537109375,
+    "lastPrice": 1383.47,
+    "lastBarDate": "2026-12-31",
+    "unrealized": 0,
+    "retPct": 0,
+    "updatedAt": "2026-12-31T23:42:56.681Z"
+   }
+  ],
+  "closed": [
    {
     "id": "p_EOLS_2026-12-30",
     "market": "NASDAQ",
@@ -611,11 +600,40 @@
     "lastPrice": 7.150000095367432,
     "lastBarDate": "2026-12-30",
     "unrealized": 0.000013338098476312686,
-    "retPct": 0.0000013338102277671836,
-    "updatedAt": "2026-12-31T09:37:07.826Z"
-   }
-  ],
-  "closed": [
+    "retPct": -2.602095537252362,
+    "updatedAt": "2026-12-31T09:37:07.826Z",
+    "exitPrice": 6.9639501690864565,
+    "exitAt": "2026-12-31T23:42:56.681Z",
+    "exitBarDate": "2026-12-31",
+    "reason": "손절",
+    "pnl": -26.020947956551336
+   },
+   {
+    "id": "p_NDSN_2026-12-28",
+    "market": "NASDAQ",
+    "cur": "USD",
+    "symbol": "NDSN",
+    "name": "Nordson Corporation - Common Stock",
+    "grade": "A",
+    "score": 75,
+    "entryPrice": 323.58,
+    "entryBarDate": "2026-12-28",
+    "entryAt": "2026-12-29T13:02:03.603Z",
+    "qty": 3.0904,
+    "invested": 999.9916319999999,
+    "stop": 317.376841583252,
+    "target": 340.67999267578125,
+    "lastPrice": 322.94000244140625,
+    "lastBarDate": "2026-12-30",
+    "unrealized": -1.9778484550780757,
+    "retPct": -1.91704011890352,
+    "updatedAt": "2026-12-31T09:37:07.826Z",
+    "exitPrice": 317.376841583252,
+    "exitAt": "2026-12-31T23:42:56.681Z",
+    "exitBarDate": "2026-12-31",
+    "reason": "손절",
+    "pnl": -19.17024077111805
+   },
    {
     "id": "p_TNGX_2026-12-28",
     "market": "NASDAQ",
@@ -749,19 +767,11 @@
   ],
   "grids": [],
   "meta": {
-   "lastCheck": 1798709827826,
+   "lastCheck": 1798760576681,
    "fails": 0
   }
  },
  "runs": [
-  {
-   "market": "UPBIT",
-   "status": "complete",
-   "total": 91,
-   "success": 91,
-   "errors": 0,
-   "seconds": 49
-  },
   {
    "market": "NASDAQ",
    "status": "partial",
@@ -793,7 +803,15 @@
    "success": 133,
    "errors": 0,
    "seconds": 65
+  },
+  {
+   "market": "NASDAQ",
+   "status": "partial",
+   "total": 2979,
+   "success": 2974,
+   "errors": 5,
+   "seconds": 114
   }
  ],
- "topCount": 10
+ "topCount": 8
 }
