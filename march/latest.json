@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T23:42:49.298Z",
+ "generatedAt": "2027-01-01T09:43:25.867Z",
  "source": "마치마켓 1회 스캔 (서버 없이 실행)",
  "scheduler": "서버 없이 1회 실행",
  "configVersion": "2026-11-19.track",
@@ -23,14 +23,14 @@
   },
   {
    "market": "KOSPI",
-   "saved": 713,
+   "saved": 712,
    "lecture": 14,
-   "support": 568,
-   "retest": 678,
+   "support": 567,
+   "retest": 677,
    "presurge": 74,
-   "pattern": 674,
+   "pattern": 673,
    "patternbuy": 123,
-   "patterncore": 587,
+   "patterncore": 586,
    "qualified_ind": 0,
    "qualified": 1,
    "priority": 1,
@@ -39,14 +39,14 @@
   },
   {
    "market": "KOSDAQ",
-   "saved": 919,
+   "saved": 916,
    "lecture": 1,
-   "support": 500,
-   "retest": 851,
-   "presurge": 83,
-   "pattern": 841,
+   "support": 499,
+   "retest": 848,
+   "presurge": 82,
+   "pattern": 838,
    "patternbuy": 49,
-   "patterncore": 638,
+   "patterncore": 636,
    "qualified_ind": 0,
    "qualified": 0,
    "priority": null,
@@ -55,18 +55,18 @@
   },
   {
    "market": "UPBIT",
-   "saved": 227,
-   "lecture": 2,
-   "support": 78,
-   "retest": 153,
+   "saved": 224,
+   "lecture": 0,
+   "support": 84,
+   "retest": 152,
    "presurge": 7,
-   "pattern": 196,
+   "pattern": 193,
    "patternbuy": 6,
-   "patterncore": 81,
-   "qualified_ind": 1,
-   "qualified": 1,
-   "priority": 1,
-   "recommended": 1,
+   "patterncore": 78,
+   "qualified_ind": 0,
+   "qualified": 0,
+   "priority": null,
+   "recommended": null,
    "stale": 0
   }
  ],
@@ -119,8 +119,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-31T09:34:12.509Z",
-   "updatedAt": "2026-12-31T09:34:55.181Z",
+   "startedAt": "2027-01-01T09:40:32.299Z",
+   "updatedAt": "2027-01-01T09:41:21.758Z",
    "trigger": "close",
    "total": 700,
    "universeNote": "시가총액 상위 700종목"
@@ -170,8 +170,8 @@
     }
    ],
    "status": "partial",
-   "startedAt": "2026-12-31T09:34:59.222Z",
-   "updatedAt": "2026-12-31T09:35:51.213Z",
+   "startedAt": "2027-01-01T09:41:25.976Z",
+   "updatedAt": "2027-01-01T09:42:19.636Z",
    "trigger": "close",
    "total": 900,
    "universeNote": "시가총액 상위 900종목"
@@ -179,15 +179,15 @@
   {
    "market": "UPBIT",
    "reportedTotal": 310,
-   "processed": 133,
-   "success": 133,
+   "processed": 94,
+   "success": 94,
    "errors": 0,
    "errorSamples": [],
    "status": "complete",
-   "startedAt": "2026-12-31T09:35:52.505Z",
-   "updatedAt": "2026-12-31T09:36:55.865Z",
+   "startedAt": "2027-01-01T09:42:20.530Z",
+   "updatedAt": "2027-01-01T09:43:04.691Z",
    "trigger": "close",
-   "total": 133,
+   "total": 94,
    "universeNote": "24시간 거래대금 10억 이상"
   }
  ],
@@ -225,23 +225,6 @@
    "rr": 3.1515745328542324,
    "barDate": "2026-12-31",
    "horizonDays": 32
-  },
-  {
-   "market": "UPBIT",
-   "symbol": "KRW-PEPE",
-   "name": "페페",
-   "score": 76,
-   "grade": "A",
-   "price": 0.0052,
-   "qualified": true,
-   "entryLow": 0.00529717,
-   "entryHigh": 0.00545463,
-   "stop": 0.0052177091666666675,
-   "target": 0.00581,
-   "riskPct": 0.025354198386232873,
-   "rr": 3.4771872578725227,
-   "barDate": "2026-12-30",
-   "horizonDays": 14
   },
   {
    "market": "KOSPI",
@@ -355,10 +338,10 @@
    {
     "cur": "USD",
     "seed": 10000,
-    "total": 10049.855403961104,
-    "unrealized": -11.250461829689131,
+    "total": 10049.855359693527,
+    "unrealized": -11.250506097267296,
     "realized": 61.10586579079457,
-    "retPct": 0.4985540396110544,
+    "retPct": 0.4985535969352727,
     "holding": 5,
     "closed": 6,
     "win": 2,
@@ -389,7 +372,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 320,
     "retPct": 0.034835619420857826,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_067280.KQ_2026-12-29",
@@ -410,7 +393,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 6600,
     "retPct": 0.6633499170812603,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_244920.KS_2026-12-29",
@@ -431,7 +414,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": -30800,
     "retPct": -3.10077519379845,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_011560.KQ_2026-12-29",
@@ -452,7 +435,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 17200,
     "retPct": 1.7467248908296942,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_TIPT_2026-12-29",
@@ -473,7 +456,7 @@
     "lastBarDate": "2026-12-31",
     "unrealized": 0.5659482708434094,
     "retPct": 0.056594822726539575,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_001800.KS_2026-12-30",
@@ -494,7 +477,7 @@
     "lastBarDate": "2026-12-30",
     "unrealized": 1900,
     "retPct": 0.19305019305019305,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_SWBI_2026-12-30",
@@ -515,7 +498,7 @@
     "lastBarDate": "2026-12-31",
     "unrealized": -13.513554804542611,
     "retPct": -1.3513546318035523,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_DOCU_2026-12-30",
@@ -536,7 +519,7 @@
     "lastBarDate": "2026-12-31",
     "unrealized": 1.6971447040100718,
     "retPct": 0.16971421192626243,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_NDSN_2026-12-31",
@@ -553,11 +536,11 @@
     "invested": 1000.0051040000001,
     "stop": 309.72340240478513,
     "target": 340.67999267578125,
-    "lastPrice": 317.18,
+    "lastPrice": 317.17999267578125,
     "lastBarDate": "2026-12-31",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "unrealized": -0.000023091796896505913,
+    "retPct": -0.000002309167903657611,
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    },
    {
     "id": "p_MPWR_2026-12-31",
@@ -574,11 +557,11 @@
     "invested": 999.972116,
     "stop": 1301.0351217651366,
     "target": 1545.9300537109375,
-    "lastPrice": 1383.47,
+    "lastPrice": 1383.469970703125,
     "lastBarDate": "2026-12-31",
-    "unrealized": 0,
-    "retPct": 0,
-    "updatedAt": "2026-12-31T23:42:56.681Z"
+    "unrealized": -0.000021175781269721484,
+    "retPct": -0.0000021176371751671405,
+    "updatedAt": "2027-01-01T09:43:26.646Z"
    }
   ],
   "closed": [
@@ -767,35 +750,11 @@
   ],
   "grids": [],
   "meta": {
-   "lastCheck": 1798760576681,
+   "lastCheck": 1798796606646,
    "fails": 0
   }
  },
  "runs": [
-  {
-   "market": "NASDAQ",
-   "status": "partial",
-   "total": 2981,
-   "success": 2976,
-   "errors": 5,
-   "seconds": 117
-  },
-  {
-   "market": "KOSPI",
-   "status": "partial",
-   "total": 700,
-   "success": 699,
-   "errors": 1,
-   "seconds": 47
-  },
-  {
-   "market": "KOSDAQ",
-   "status": "partial",
-   "total": 900,
-   "success": 891,
-   "errors": 9,
-   "seconds": 56
-  },
   {
    "market": "UPBIT",
    "status": "complete",
@@ -811,7 +770,31 @@
    "success": 2974,
    "errors": 5,
    "seconds": 114
+  },
+  {
+   "market": "KOSPI",
+   "status": "partial",
+   "total": 700,
+   "success": 699,
+   "errors": 1,
+   "seconds": 54
+  },
+  {
+   "market": "KOSDAQ",
+   "status": "partial",
+   "total": 900,
+   "success": 891,
+   "errors": 9,
+   "seconds": 58
+  },
+  {
+   "market": "UPBIT",
+   "status": "complete",
+   "total": 94,
+   "success": 94,
+   "errors": 0,
+   "seconds": 45
   }
  ],
- "topCount": 8
+ "topCount": 7
 }
